@@ -1,0 +1,11 @@
+.venv/
+data/
+__pycache__/
+.ipynb_checkpoints/
+_build_notebooks.py
+_run_notebooks.py
+result/**/figures/
+result/**/maps/
+result/**/*.parquet
+result/**/*.gif
+result/**/*.log
