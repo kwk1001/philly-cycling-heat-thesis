@@ -1,0 +1,214 @@
+{
+  "validated_date_local": "2026-10-25",
+  "timezone": "America/New_York",
+  "all_checks_passed": true,
+  "checks": {
+    "43 quarterly ZIP files": {
+      "passed": true,
+      "detail": null
+    },
+    "raw ZIP SHA256 unchanged": {
+      "passed": true,
+      "detail": null
+    },
+    "raw = retained + exact duplicates": {
+      "passed": true,
+      "detail": {
+        "raw": 10402979,
+        "retained": 10297517,
+        "duplicates_removed": 105462
+      }
+    },
+    "trip_key is globally unique": {
+      "passed": true,
+      "detail": null
+    },
+    "station dictionary unique valid IDs": {
+      "passed": true,
+      "detail": 394
+    },
+    "all observed station IDs in dictionary": {
+      "passed": true,
+      "detail": 391
+    },
+    "eligible flow matches quality summary": {
+      "passed": true,
+      "detail": 10153078
+    },
+    "trip schema documents all columns": {
+      "passed": true,
+      "detail": 76
+    },
+    "station-month location key unique": {
+      "passed": true,
+      "detail": null
+    },
+    "129 months covered by published files": {
+      "passed": true,
+      "detail": null
+    },
+    "network station panel unique": {
+      "passed": true,
+      "detail": null
+    },
+    "network departure mass balance": {
+      "passed": true,
+      "detail": 10153078
+    },
+    "network arrival mass balance within window": {
+      "passed": true,
+      "detail": {
+        "arrivals_in_window": 10153045,
+        "endpoints_after_window": 33
+      }
+    },
+    "network 129 months": {
+      "passed": true,
+      "detail": null
+    },
+    "population_coverage_ bounded and nondecreasing in radius": {
+      "passed": true,
+      "detail": null
+    },
+    "area_coverage_ bounded and nondecreasing in radius": {
+      "passed": true,
+      "detail": null
+    },
+    "129 monthly station maps": {
+      "passed": true,
+      "detail": null
+    },
+    "129 animation frames": {
+      "passed": true,
+      "detail": 129
+    },
+    "system different-station trips mass balance": {
+      "passed": true,
+      "detail": 9390029
+    },
+    "monthly OD trips mass balance and no loops": {
+      "passed": true,
+      "detail": null
+    },
+    "od_hour mass balance": {
+      "passed": true,
+      "detail": null
+    },
+    "od_weekday mass balance": {
+      "passed": true,
+      "detail": null
+    },
+    "od_season mass balance": {
+      "passed": true,
+      "detail": null
+    },
+    "station one-way departure/arrival mass balance": {
+      "passed": true,
+      "detail": {
+        "departures": 9390029,
+        "arrivals": 9390008
+      }
+    },
+    "Jan-Sep comparison uses matching months": {
+      "passed": true,
+      "detail": null
+    },
+    "historical flow maps include unknown-bike years": {
+      "passed": true,
+      "detail": null
+    },
+    "3600 sparse model evaluations": {
+      "passed": true,
+      "detail": 3600
+    },
+    "finite nonnegative distribution errors": {
+      "passed": true,
+      "detail": null
+    },
+    "random prior excludes all target ODs": {
+      "passed": true,
+      "detail": null
+    },
+    "temporal prior excludes all target ODs": {
+      "passed": true,
+      "detail": null
+    },
+    "01_historical_dataset code cells executed": {
+      "passed": true,
+      "detail": {
+        "code_cells": 9,
+        "pending_final_validation_cell": false
+      }
+    },
+    "01_historical_dataset has no stored execution errors": {
+      "passed": true,
+      "detail": null
+    },
+    "02_network_evolution code cells executed": {
+      "passed": true,
+      "detail": {
+        "code_cells": 7,
+        "pending_final_validation_cell": false
+      }
+    },
+    "02_network_evolution has no stored execution errors": {
+      "passed": true,
+      "detail": null
+    },
+    "03_temporal_od code cells executed": {
+      "passed": true,
+      "detail": {
+        "code_cells": 7,
+        "pending_final_validation_cell": false
+      }
+    },
+    "03_temporal_od has no stored execution errors": {
+      "passed": true,
+      "detail": null
+    },
+    "04_duration_sparse_experiment code cells executed": {
+      "passed": true,
+      "detail": {
+        "code_cells": 9,
+        "pending_final_validation_cell": false
+      }
+    },
+    "04_duration_sparse_experiment has no stored execution errors": {
+      "passed": true,
+      "detail": null
+    }
+  },
+  "notebooks": [
+    {
+      "notebook": "result\\01_historical_dataset\\01_historical_dataset.ipynb",
+      "code_cells": 9
+    },
+    {
+      "notebook": "result\\02_network_evolution\\02_network_evolution.ipynb",
+      "code_cells": 7
+    },
+    {
+      "notebook": "result\\03_temporal_od\\03_temporal_od.ipynb",
+      "code_cells": 7
+    },
+    {
+      "notebook": "result\\04_duration_sparse_experiment\\04_duration_sparse_experiment.ipynb",
+      "code_cells": 9
+    }
+  ],
+  "raw_rows": 10402979,
+  "retained_rows": 10297517,
+  "oneway_eligible_trips": 9390029,
+  "station_dictionary_rows": 394,
+  "published_zero_record_days": [
+    "2016-01-23",
+    "2016-01-24"
+  ],
+  "caveats": [
+    "Station activity is inferred from observed trips; inactivity is not confirmed closure.",
+    "ACS2024 population is held fixed across years and allocated uniformly within each tract; MOE not propagated.",
+    "Unknown bike types remain unknown; historical maps include this category.",
+    "Heat exposure is synthetic sensitivity, not measured route exposure."
+  ],
+  "validation_cell_finished_and_saved": true
+}

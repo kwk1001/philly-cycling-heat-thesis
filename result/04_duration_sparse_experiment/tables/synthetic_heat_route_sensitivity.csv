@@ -1,0 +1,19 @@
+od_key,reference_k,scenario_slow_route_heat_excess_C,fast_route_heat_excess_C,threshold_C,expected_exposure_C_min,uniform_5C_excess_exposure_C_min,relative_to_uniform_heat,route_assignment_identifiable,two_component_sensitivity_available,interpretation
+3020>3032|electric,2,2.0,5,28,25.17796665260199,26.499027519646695,0.9501468170458235,False,True,synthetic sensitivity; components are not identified routes
+3020>3032|electric,2,5.0,5,28,26.4990275196467,26.499027519646695,1.0000000000000002,False,True,synthetic sensitivity; components are not identified routes
+3020>3032|electric,2,8.0,5,28,27.820088386691406,26.499027519646695,1.0498531829541768,False,True,synthetic sensitivity; components are not identified routes
+3012>3020|electric,2,2.0,5,28,37.804964175480514,38.13525368101302,0.991338998075239,False,True,synthetic sensitivity; components are not identified routes
+3012>3020|electric,2,5.0,5,28,38.135253681013026,38.13525368101302,1.0000000000000002,False,True,synthetic sensitivity; components are not identified routes
+3012>3020|electric,2,8.0,5,28,38.46554318654554,38.13525368101302,1.0086610019247615,False,True,synthetic sensitivity; components are not identified routes
+3020>3012|electric,2,2.0,5,28,31.965510760300372,32.27762998462663,0.9903301690838232,False,True,synthetic sensitivity; components are not identified routes
+3020>3012|electric,2,5.0,5,28,32.27762998462663,32.27762998462663,1.0,False,True,synthetic sensitivity; components are not identified routes
+3020>3012|electric,2,8.0,5,28,32.58974920895289,32.27762998462663,1.009669830916177,False,True,synthetic sensitivity; components are not identified routes
+3020>3032|standard,2,2.0,5,28,28.413886066272514,29.788806530751305,0.9538443924210442,False,True,synthetic sensitivity; components are not identified routes
+3020>3032|standard,2,5.0,5,28,29.78880653075131,29.788806530751305,1.0000000000000002,False,True,synthetic sensitivity; components are not identified routes
+3020>3032|standard,2,8.0,5,28,31.1637269952301,29.788806530751305,1.0461556075789558,False,True,synthetic sensitivity; components are not identified routes
+3010>3213|standard,2,2.0,5,28,31.763814621038343,36.72330284319503,0.8649498319001092,False,True,synthetic sensitivity; components are not identified routes
+3010>3213|standard,2,5.0,5,28,36.72330284319503,36.72330284319503,1.0,False,True,synthetic sensitivity; components are not identified routes
+3010>3213|standard,2,8.0,5,28,41.682791065351715,36.72330284319503,1.1350501680998908,False,True,synthetic sensitivity; components are not identified routes
+3212>3165|standard,2,2.0,5,28,46.37843228430467,98.83321730526885,0.4692595622082639,False,True,synthetic sensitivity; components are not identified routes
+3212>3165|standard,2,5.0,5,28,98.83321730526885,98.83321730526885,1.0,False,True,synthetic sensitivity; components are not identified routes
+3212>3165|standard,2,8.0,5,28,151.288002326233,98.83321730526885,1.530740437791736,False,True,synthetic sensitivity; components are not identified routes

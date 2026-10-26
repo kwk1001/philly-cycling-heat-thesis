@@ -1,0 +1,7 @@
+file,url,retrieved_date,bytes,sha256,used_for
+data\reference\indego_data_page.html,https://www.rideindego.com/about/data/,2026-10-25,113165,e85ee605e897f99eb2088dc8032c4586ff9124c3151238d4cbcd8bae372e1cca,documented reference
+data\reference\indego_stations_2026-10-15.csv,https://www.rideindego.com/wp-content/uploads/2026/10/indego-stations-2026-10-15.csv,2026-10-25,16384,3fa5ba2efa53d384373bd8118c7d17ef754c0a660768746e5154d8892948d5ab,documented reference
+data\reference\indego_current_stations.geojson,https://www.rideindego.com/stations/json/,2026-10-25,403184,9099f0a339562957cf0416e9c0f8d980f446317a19b30adc2fcf8162356ea110,current metadata only; not historical backfill
+data\reference\cb_2024_42_tract_500k.zip,https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_42_tract_500k.zip,2026-10-25,1678131,6e26f41d57897c0fb3fc8e67ee0a297c0a94d28efddbd7e00da82e1e8c49f1ca,documented reference
+data\reference\censusreporter_acs2024_tracts.json,"https://api.censusreporter.org/1.0/data/show/acs2024_5yr?table_ids=B01003,B17001,B19013,B02001&geo_ids=140%7C05000US42101",2026-10-25,1232934,40b12e2ba0c2fd1b07088761a9c7a6e98368a2944800db818e65c9e76aa379c0,documented reference
+data\reference\paper_2512.15257v1.html,https://arxiv.org/html/2512.15257v1,2026-10-25,143146,ec18d50cdc872f00cc5a981bbbe917ce429892f92b85c8aa510ed811c98d2a9c,documented reference

@@ -1,0 +1,7 @@
+bike_type,od_key,available_n
+electric,3020>3032|electric,1135
+electric,3012>3020|electric,984
+electric,3020>3012|electric,830
+standard,3020>3032|standard,368
+standard,3010>3213|standard,350
+standard,3212>3165|standard,306
