@@ -1,0 +1,119 @@
+station_id,station_name,go_live_date,status,snapshot_date,source
+3018,12th & Filbert,2015-04-29,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3043,"18th & Fernon, Aquinas Center",2015-04-23,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3045,13th & Locust,2015-04-28,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3046,2nd & Market,2015-04-23,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3050,9th & Arch,2015-04-23,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3061,23rd & Market,2015-04-23,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3062,24th & Sansom,2015-04-23,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3070,"Spring Garden Station, MFL",2015-04-29,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3071,"32nd & Baring, Drexel Park",2015-04-23,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3105,Penn Treaty Park,2016-05-03,Inactive,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3121,27th & Girard,2016-04-26,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3153,"Thompson & Palmer, Adaire School",2017-06-07,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3167,12th & Chestnut,2018-01-24,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3168,20th & Sansom,2017-12-13,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3170,Grays Ferry & Pemberton,2017-06-05,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3182,17th & Sansom,2018-10-17,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3186,12th & Normandy,2018-06-19,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3190,17th & Locust,2018-09-14,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3195,18th & JFK Curbside,2019-04-06,Inactive,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3202,16th & Chestnut,2019-08-30,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3206,18th & Chestnut,2019-08-29,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3213,Broad & Carpenter,2020-09-16,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3214,Broad & Cecil B Moore,2020-09-22,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3234,20th & Cuthbert,2021-05-11,Active,2021-07-01,indego_trips_2021_Q2.zip::indego-stations-2021-07-01.csv
+3018,12th & Filbert,2015-04-29,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3043,"18th & Fernon, Aquinas Center",2015-04-23,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3045,13th & Locust,2015-04-28,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3046,2nd & Market,2015-04-23,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3050,9th & Arch,2015-04-23,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3061,23rd & Market,2015-04-23,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3062,24th & Sansom,2015-04-23,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3070,"Spring Garden Station, MFL",2015-04-29,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3071,"32nd & Baring, Drexel Park",2015-04-23,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3105,Penn Treaty Park,2016-05-03,Inactive,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3121,27th & Girard,2016-04-26,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3153,"Thompson & Palmer, Adaire School",2017-06-07,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3167,12th & Chestnut,2018-01-24,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3168,20th & Sansom,2017-12-13,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3170,Grays Ferry & Pemberton,2017-06-05,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3182,17th & Sansom,2018-10-17,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3186,12th & Normandy,2018-06-19,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3190,17th & Locust,2018-09-14,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3195,18th & JFK Curbside,2019-04-06,Inactive,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3202,16th & Chestnut,2019-08-30,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3206,18th & Chestnut,2019-08-29,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3213,Broad & Carpenter,2020-09-16,Inactive,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3214,Broad & Cecil B Moore,2020-09-22,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3234,20th & Cuthbert,2021-05-11,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3244,Broad & Carpenter,2021-07-15,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3245,Broad & Cecil B Moore,2021-09-21,Active,2021-10-01,indego_trips_2021_Q3.zip::indego-stations-2021-10-01.csv
+3018,12th & Filbert,2015-04-29,Active,2026-10-15,official_station_table_2026-10-15
+3043,"18th & Fernon, Aquinas Center",2015-04-23,Inactive,2026-10-15,official_station_table_2026-10-15
+3045,13th & Locust,2015-04-28,Inactive,2026-10-15,official_station_table_2026-10-15
+3046,2nd & Market,2015-04-23,Inactive,2026-10-15,official_station_table_2026-10-15
+3050,9th & Arch,2015-04-23,Inactive,2026-10-15,official_station_table_2026-10-15
+3061,23rd & Market,2015-04-23,Inactive,2026-10-15,official_station_table_2026-10-15
+3062,24th & Sansom,2015-04-23,Inactive,2026-10-15,official_station_table_2026-10-15
+3070,"Spring Garden Station, MFL",2015-04-29,Inactive,2026-10-15,official_station_table_2026-10-15
+3071,"32nd & Baring, Drexel Park",2015-04-23,Inactive,2026-10-15,official_station_table_2026-10-15
+3105,Penn Treaty Park,2016-05-03,Inactive,2026-10-15,official_station_table_2026-10-15
+3121,27th & Girard,2016-04-26,Inactive,2026-10-15,official_station_table_2026-10-15
+3153,"Thompson & Palmer, Adaire School",2017-06-07,Inactive,2026-10-15,official_station_table_2026-10-15
+3167,12th & Chestnut,2018-01-24,Inactive,2026-10-15,official_station_table_2026-10-15
+3168,20th & Sansom,2017-12-13,Inactive,2026-10-15,official_station_table_2026-10-15
+3170,Grays Ferry & Pemberton,2017-06-05,Inactive,2026-10-15,official_station_table_2026-10-15
+3182,17th & Sansom,2018-10-17,Inactive,2026-10-15,official_station_table_2026-10-15
+3186,12th & Normandy,2018-06-19,Inactive,2026-10-15,official_station_table_2026-10-15
+3190,17th & Locust,2018-09-14,Inactive,2026-10-15,official_station_table_2026-10-15
+3195,18th & JFK Curbside,2019-04-06,Inactive,2026-10-15,official_station_table_2026-10-15
+3202,16th & Chestnut,2019-08-30,Inactive,2026-10-15,official_station_table_2026-10-15
+3206,18th & Chestnut,2019-08-29,Inactive,2026-10-15,official_station_table_2026-10-15
+3213,Broad & Carpenter,2020-09-16,Active,2026-10-15,official_station_table_2026-10-15
+3214,Broad & Cecil B Moore,2020-09-22,Inactive,2026-10-15,official_station_table_2026-10-15
+3234,20th & Cuthbert,2021-05-11,Inactive,2026-10-15,official_station_table_2026-10-15
+3244,Broad & Carpenter,2021-07-15,Inactive,2026-10-15,official_station_table_2026-10-15
+3245,Broad & Cecil B Moore,2021-09-21,Active,2026-10-15,official_station_table_2026-10-15
+3257,2nd & Snyder,2021-10-19,Inactive,2026-10-15,official_station_table_2026-10-15
+3273,Ridge & Ferry,2022-05-08,Inactive,2026-10-15,official_station_table_2026-10-15
+3294,18th & Chestnut,2022-11-09,Active,2026-10-15,official_station_table_2026-10-15
+3295,12th & Chestnut,2022-11-03,Active,2026-10-15,official_station_table_2026-10-15
+3296,16th & Chestnut,2022-10-11,Active,2026-10-15,official_station_table_2026-10-15
+3308,12th & Carpenter,2023-03-02,Inactive,2026-10-15,official_station_table_2026-10-15
+3311,4th & Oregon,2023-02-17,Inactive,2026-10-15,official_station_table_2026-10-15
+3317,30th & Reed,2023-03-05,Inactive,2026-10-15,official_station_table_2026-10-15
+3319,Penn Treaty Park,2023-04-04,Active,2026-10-15,official_station_table_2026-10-15
+3321,20th & Cuthbert,2023-03-22,Active,2026-10-15,official_station_table_2026-10-15
+3339,Pencoyd Bridge,2023-06-06,Inactive,2026-10-15,official_station_table_2026-10-15
+3333,18th & JFK Curbside,2023-07-18,Active,2026-10-15,official_station_table_2026-10-15
+3343,21st & Washington,2023-07-20,Inactive,2026-10-15,official_station_table_2026-10-15
+3355,Broad & Snyder,2023-10-12,Inactive,2026-10-15,official_station_table_2026-10-15
+3356,12th & Normandy,2023-10-17,Active,2026-10-15,official_station_table_2026-10-15
+3358,"Thompson & Palmer, Adaire School",2023-10-24,Inactive,2026-10-15,official_station_table_2026-10-15
+3359,17th & Locust,2023-11-01,Active,2026-10-15,official_station_table_2026-10-15
+3361,"18th & Fernon, Aquinas Center",2023-12-05,Active,2026-10-15,official_station_table_2026-10-15
+3364,12th & Filbert,2023-11-20,Inactive,2026-10-15,official_station_table_2026-10-15
+3365,"32nd & Baring, Drexel Park",2023-11-28,Active,2026-10-15,official_station_table_2026-10-15
+3366,57th & Westminster,2023-12-08,Inactive,2026-10-15,official_station_table_2026-10-15
+3362,13th & Locust,2024-01-08,Active,2026-10-15,official_station_table_2026-10-15
+3369,Ridge & Ferry,2024-01-04,Active,2026-10-15,official_station_table_2026-10-15
+3370,Pencoyd Bridge,2024-01-05,Active,2026-10-15,official_station_table_2026-10-15
+3371,9th & Arch,2024-01-11,Active,2026-10-15,official_station_table_2026-10-15
+3375,"Spring Garden Station, MFL",2024-01-30,Active,2026-10-15,official_station_table_2026-10-15
+3377,21st & Passyunk,2024-02-20,Inactive,2026-10-15,official_station_table_2026-10-15
+3392,30th & Reed,2024-08-14,Active,2026-10-15,official_station_table_2026-10-15
+3394,Broad & Snyder,2024-09-11,Active,2026-10-15,official_station_table_2026-10-15
+3395,12th & Carpenter,2024-09-17,Active,2026-10-15,official_station_table_2026-10-15
+3396,21st & Passyunk,2024-10-03,Active,2026-10-15,official_station_table_2026-10-15
+3397,21st & Washington,2024-10-16,Active,2026-10-15,official_station_table_2026-10-15
+3398,4th & Oregon,2024-12-13,Active,2026-10-15,official_station_table_2026-10-15
+3389,Grays Ferry & Pemberton,2025-02-24,Active,2026-10-15,official_station_table_2026-10-15
+3408,2nd & Snyder,2025-03-13,Active,2026-10-15,official_station_table_2026-10-15
+3411,57th & Westminster,2025-03-14,Active,2026-10-15,official_station_table_2026-10-15
+3430,27th & Girard,2025-06-19,Active,2026-10-15,official_station_table_2026-10-15
+3447,2nd & Market,2025-12-10,Active,2026-10-15,official_station_table_2026-10-15
+3462,20th & Sansom,2026-05-04,Active,2026-10-15,official_station_table_2026-10-15
+3473,23rd & Market,2026-05-13,Active,2026-10-15,official_station_table_2026-10-15
+3478,24th & Sansom,2026-06-11,Active,2026-10-15,official_station_table_2026-10-15
+3477,17th & Sansom,2026-07-07,Active,2026-10-15,official_station_table_2026-10-15

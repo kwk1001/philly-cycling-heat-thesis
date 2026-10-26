@@ -1,0 +1,9 @@
+station_id,n_candidate_location_changes,station_name_latest,official_go_live_date,official_status_latest,name_snapshot_first,name_snapshot_last,n_observed_names,latitude,longitude,latest_coordinate_month,is_virtual,flag_no_official_name,left_censored_at_study_start,right_censored_at_study_end,first_observed_trip,last_observed_trip,observed_months,flag_no_historical_coordinates,flag_observed_before_official_go_live,suspected_technical_station,identity_evidence
+3042,0.0,,,,,,,39.94942,-75.16613,2019-12,False,True,False,False,2019-05-31 10:58:00,2019-12-13 11:29:43,6.0,False,False,False,physical_coordinate_without_official_name
+3083,0.0,,,,,,,39.97233,-75.14502,2018-01,False,True,False,False,2017-09-07 08:49:00,2018-01-03 06:56:00,5.0,False,False,False,physical_coordinate_without_official_name
+90001,,,,,,,,,,,False,True,False,False,2018-02-08 09:52:00,2018-02-08 09:52:00,1.0,True,False,True,unverified_possible_technical
+90007,,,,,,,,,,,False,True,False,False,2018-01-27 10:24:00,2018-06-30 20:43:00,6.0,True,False,True,unverified_possible_technical
+90010,,,,,,,,,,,False,True,False,False,2018-01-28 14:31:00,2018-07-01 10:16:00,7.0,True,False,True,unverified_possible_technical
+90018,,,,,,,,,,,False,True,False,False,2018-01-02 09:16:00,2018-06-30 07:01:00,6.0,True,False,True,unverified_possible_technical
+90022,,,,,,,,,,,False,True,False,False,2018-02-02 11:21:00,2018-05-25 13:43:00,4.0,True,False,True,unverified_possible_technical
+90255,,,,,,,,,,,False,True,False,False,2018-02-09 10:36:00,2018-06-19 14:08:00,4.0,True,False,True,unverified_possible_technical

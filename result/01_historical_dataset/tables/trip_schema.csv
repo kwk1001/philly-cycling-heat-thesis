@@ -1,0 +1,77 @@
+field,arrow_type,description
+trip_id,string,源骑行标识，字符串；仅在与内容一起核对后去重
+duration_source_text,string,源文件原文，不作覆盖
+start_time_source_text,string,源文件原文，不作覆盖
+end_time_source_text,string,源文件原文，不作覆盖
+start_station_source_text,string,源文件原文，不作覆盖
+start_lat_source_text,string,源文件原文，不作覆盖
+start_lon_source_text,string,源文件原文，不作覆盖
+end_station_source_text,string,源文件原文，不作覆盖
+end_lat_source_text,string,源文件原文，不作覆盖
+end_lon_source_text,string,源文件原文，不作覆盖
+bike_id,string,源车辆ID字符串，保留前导零，不视为用户标识
+plan_duration_source_text,string,源文件原文，不作覆盖
+trip_route_category,string,源One Way/Round Trip；与ID计算结果独立保留
+passholder_type,string,源会员套餐名称
+bike_type,string,electric / standard / unknown；早期未发布车型不能反推
+source_row,int64,源CSV数据行号，从1开始，不含标题
+start_time_local,timestamp[ns],源时间解析值，无时区的纽约当地时间
+end_time_local,timestamp[ns],源时间解析值，无时区的纽约当地时间
+duration_raw,int64,源duration数值，单位见duration_unit_source
+duration_unit_source,string,按文件与时间戳差比较推断 seconds/minutes
+duration_seconds,int64,源duration经单位换算的秒数
+duration_minutes,double,duration_seconds/60，主分析时长
+elapsed_local_seconds,double,naive当地end-start秒数；DST可能偏差
+start_station_id,string,start端点原站点ID字符串
+start_lat_raw,double,源WGS84坐标，度
+start_lon_raw,double,源WGS84坐标，度
+flag_start_coord_missing,bool,该端点原始lat/lon至少一个缺失
+flag_start_coord_invalid,bool,原坐标不满足39.7≤lat≤40.2且−75.5≤lon≤−74.9（含缺失/零值）
+start_time_utc,"timestamp[ns, tz=UTC]",纽约当地时间转UTC；DST歧义/不存在时NaT
+flag_start_dst_unresolved,bool,当地时间存在但纽约DST歧义/不存在，UTC未推断
+flag_start_virtual,bool,官方名称含Virtual或当前isVirtual识别的站点ID
+end_station_id,string,end端点原站点ID字符串
+end_lat_raw,double,源WGS84坐标，度
+end_lon_raw,double,源WGS84坐标，度
+flag_end_coord_missing,bool,该端点原始lat/lon至少一个缺失
+flag_end_coord_invalid,bool,原坐标不满足39.7≤lat≤40.2且−75.5≤lon≤−74.9（含缺失/零值）
+end_time_utc,"timestamp[ns, tz=UTC]",纽约当地时间转UTC；DST歧义/不存在时NaT
+flag_end_dst_unresolved,bool,当地时间存在但纽约DST歧义/不存在，UTC未推断
+flag_end_virtual,bool,官方名称含Virtual或当前isVirtual识别的站点ID
+flag_timestamp_parse_error,bool,起止时间至少一个无法解析
+flag_time_reversed,bool,当地end-start<0；DST也可能造成，不直接按此推定数据错误
+flag_duration_lt_1min,bool,源duration换算后<60秒
+flag_duration_gt_24h,bool,源duration换算后>86400秒
+flag_duration_gt_120min,bool,源duration换算后>7200秒，研究阈值而非运营错误
+flag_duration_invalid,bool,源时长为空/无法数值解析/≤0
+flag_duration_timestamp_mismatch,bool,换算源duration与当地时间戳差绝对偏差>120秒
+flag_same_station,bool,源起终点ID相同；03与04排除
+flag_route_label_mismatch,bool,ID算出的同站状态与源Round Trip标签不一致
+flag_endpoint_coords_identical,bool,不同站ID但原始两端经纬度完全相同；疑似复制错误候选
+flag_outside_source_quarter,bool,实际当地出发年/季度与ZIP归属不一致
+flag_outside_study_window,bool,"出发时间不在[2016-01-01,2026-10-01)，也包括解析失败"
+bike_type_raw,string,源车型原文
+year,int16,出发当地年
+month,string,出发当地年月 YYYY-MM
+quarter,int8,出发季度1—4
+hour,int8,出发当地小时0—23
+weekday,int8,当地星期，0=周一至6=周日
+season,string,北半球气象季节 DJF/MAM/JJA/SON
+source_archive,string,统一命名ZIP，可用manifest追溯旧文件名
+source_member,string,ZIP内部原CSV名
+trip_key,string,trip_id::统一原字段64位哈希；冲突记录可区分
+flag_trip_id_conflict,bool,同trip_id出现不同原始业务字段内容；所有版本保留，分析排除
+start_coord_deviation_m,double,原始坐标距同月代表点的EPSG:26918平面距离m
+flag_start_coord_disagrees,bool,原始端点距同月站点代表坐标>50米
+start_lat_clean,double,同月可靠共识优先的WGS84坐标，度；不跨月填补
+start_lon_clean,double,同月可靠共识优先的WGS84坐标，度；不跨月填补
+start_coord_action,string,monthly_consensus/replaced_by_monthly_consensus/raw_unverified/missing_unresolved
+end_coord_deviation_m,double,原始坐标距同月代表点的EPSG:26918平面距离m
+flag_end_coord_disagrees,bool,原始端点距同月站点代表坐标>50米
+end_lat_clean,double,同月可靠共识优先的WGS84坐标，度；不跨月填补
+end_lon_clean,double,同月可靠共识优先的WGS84坐标，度；不跨月填补
+end_coord_action,string,monthly_consensus/replaced_by_monthly_consensus/raw_unverified/missing_unresolved
+eligible_flow,bool,研究窗口内、非虚拟/冲突/空ID，时长1min—24h；仍含同站还取
+eligible_duration,bool,eligible_flow且非同站、≤120min、时间差核对通过、DST无歧义及无倒序
+flag_start_station_missing,bool,该端点ID为空或非数字（包括源#N/A）；原文保留，分析排除
+flag_end_station_missing,bool,该端点ID为空或非数字（包括源#N/A）；原文保留，分析排除
