@@ -29,6 +29,7 @@
 - [时间、OD与低频联系报告](03_temporal_od/reports/temporal_od_and_low_frequency_report.md)
 - [稀疏OD实验报告](04_duration_sparse_experiment/reports/duration_sparse_experiment_report.md)
 - [气象夏季OD异常与限制](05_summer_od_anomalies/reports/findings_and_limitations.md)
+- [05 夏季数据审计](05_summer_od_anomalies/reports/data_audit.md)
 
 ## 标准化数据
 

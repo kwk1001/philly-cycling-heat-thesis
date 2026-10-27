@@ -40,6 +40,7 @@
   "different_station_only": true,
   "bike_types_separate": true,
   "locations": "reliable station-month location_version episodes",
+  "exclude_candidate_location_transition_month": true,
   "model": "NB2 with OD-specific intercept; M1 adds DOW and linear summer trend; selected using 2023 log score",
   "demand_offset": "same-day same-type within fixed training-defined physical endpoint cohort, excluding focal OD",
   "alternative_offset": "full-system same-day same-type trips, excluding focal OD",
@@ -49,7 +50,7 @@
     "replications": 1999,
     "block_weeks": 2,
     "stratify_by": "summer_year",
-    "BH_family_size": 1640
+    "BH_family_size": 1633
   },
   "test_persistence_thresholds": {
     "days": 120,
@@ -64,5 +65,5 @@
   "python": "3.11.4",
   "pandas": "2.3.3",
   "numpy": "2.2.6",
-  "run_time_utc": "2026-10-27T14:00:39.165559+00:00"
+  "run_time_utc": "2026-10-27T14:07:46.332796+00:00"
 }

@@ -14,23 +14,23 @@
     2025,
     2026
   ],
-  "eligible_training_od_type_episodes": 1640,
-  "ranking_rows": 1640,
-  "no_test_exposure": 412,
-  "sufficient_test_support": 1160,
-  "primary_od_days": 1003996,
-  "relaxed_od_days": 1008753,
-  "observed_zero_primary_days": 729245,
+  "eligible_training_od_type_episodes": 1633,
+  "ranking_rows": 1633,
+  "no_test_exposure": 410,
+  "sufficient_test_support": 1155,
+  "primary_od_days": 1000409,
+  "relaxed_od_days": 1005161,
+  "observed_zero_primary_days": 726679,
   "selected_specification": {
     "electric": "M0",
     "standard": "M0"
   },
   "weekly_variance_calibration": {
     "electric": 2.0026797346482117,
-    "standard": 2.0173275295185924
+    "standard": 2.0040664850749277
   },
-  "bootstrap_bh_family_size": 1640,
-  "weekly_bh_family_size": 46959,
+  "bootstrap_bh_family_size": 1633,
+  "weekly_bh_family_size": 46750,
   "all_selected_nb_fits_converged": true,
   "selected_nb_coefficient_at_bound": 0,
   "trip_level_cross_checks": [

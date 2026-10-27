@@ -1,0 +1,39 @@
+{
+  "checked_on_local_date": "2026-10-27",
+  "browser": "Chrome",
+  "delivery_file": "maps/interactive_summer_OD_anomalies.html",
+  "local_read_only_preview_server_stopped": true,
+  "embedded_leaflet_and_payload_loaded": true,
+  "street_tiles_and_directed_curves_visually_checked": true,
+  "filter_checks": [
+    {
+      "year": 2026,
+      "period": "summer",
+      "bike_type": "standard",
+      "top_n": 40,
+      "minimum_expected": 10,
+      "shown_in_browser": 40
+    },
+    {
+      "year": 2025,
+      "period": "07",
+      "bike_type": "electric",
+      "top_n": 150,
+      "minimum_expected": 5,
+      "shown_in_browser": 79,
+      "matching_available_rows_in_parquet": 79
+    },
+    {
+      "year": 2026,
+      "period": "08",
+      "bike_type": "standard",
+      "direction": "negative",
+      "top_n": 5,
+      "minimum_expected": 5,
+      "shown_in_browser": 5,
+      "matching_available_rows_in_parquet": 47
+    }
+  ],
+  "application_script_errors_observed": 0,
+  "note": "Browser-extension errors were unrelated to the local map. Historical-coordinate joins are asserted in the notebook; browser checks cover rendering and filters."
+}
