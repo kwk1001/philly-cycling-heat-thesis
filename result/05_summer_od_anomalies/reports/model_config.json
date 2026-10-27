@@ -1,0 +1,68 @@
+{
+  "analysis": "meteorological_summer_directed_OD",
+  "summer_start": "06-01",
+  "summer_end": "08-31",
+  "departure_timezone": "America/New_York",
+  "descriptive_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "train_years": [
+    2019,
+    2020,
+    2021,
+    2022
+  ],
+  "validation_year": 2023,
+  "test_years": [
+    2024,
+    2025,
+    2026
+  ],
+  "training_thresholds": {
+    "trips": 100,
+    "days": 180,
+    "summers": 3
+  },
+  "primary_station_day_thresholds": {
+    "endpoints": 6,
+    "different_partner_stations": 3
+  },
+  "different_station_only": true,
+  "bike_types_separate": true,
+  "locations": "reliable station-month location_version episodes",
+  "model": "NB2 with OD-specific intercept; M1 adds DOW and linear summer trend; selected using 2023 log score",
+  "demand_offset": "same-day same-type within fixed training-defined physical endpoint cohort, excluding focal OD",
+  "alternative_offset": "full-system same-day same-type trips, excluding focal OD",
+  "uncertainty": "shared-type dispersion; Fisher coefficient covariance; approximate moment-matched weekly PI; 2023 calibration",
+  "bootstrap": {
+    "seed": 20261027,
+    "replications": 1999,
+    "block_weeks": 2,
+    "stratify_by": "summer_year",
+    "BH_family_size": 1640
+  },
+  "test_persistence_thresholds": {
+    "days": 120,
+    "years_with_at_least_45days": 2,
+    "same_sign_weeks_fraction": 0.7
+  },
+  "source_fingerprint": {
+    "bytes": 695481194,
+    "mtime_ns": 1792974237640010600,
+    "rules": "summer-v3-actual-endpoint-date-distinct-partners"
+  },
+  "python": "3.11.4",
+  "pandas": "2.3.3",
+  "numpy": "2.2.6",
+  "run_time_utc": "2026-10-27T14:00:39.165559+00:00"
+}

@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Indego summer OD anomalies</title>
+<style>__LEAFLET_CSS__
+body{margin:0;font:14px system-ui;color:#222}#controls{padding:12px;background:#f5f5f2;line-height:2.2}label{margin-right:12px;display:inline-block}#map{height:76vh;min-height:480px}.leaflet-tile-pane{filter:grayscale(.7);opacity:.55}select,input{vertical-align:middle}#n{font-size:12px}#legend{padding:8px 12px;font-size:12px}strong{font-weight:650}</style></head><body>
+<div id="controls"><strong>Summer OD redistribution | June 1–August 31</strong><br>
+<label>Year <select id="year"><option>2024</option><option>2025</option><option selected>2026</option></select></label>
+<label>Period <select id="period"><option value="summer">Whole summer</option><option value="06">June</option><option value="07">July</option><option value="08">August</option></select></label>
+<label>Bike <select id="kind"><option value="standard">Standard</option><option value="electric">Electric</option></select></label>
+<label>Direction <select id="direction"><option value="all">Both signs</option><option value="positive">Above expected</option><option value="negative">Below expected</option></select></label>
+<label>Top N <input id="top" type="range" min="5" max="150" step="5" value="40"></label>
+<label>Minimum expected <input id="minimum" type="number" min="1" max="500" value="10" style="width:65px"></label>
+<div id="n">Loading embedded data…</div></div><div id="map"></div>
+<div id="legend"><span style="color:#b64232">● Above expected</span> | <span style="color:#286b9b">● Below expected</span> | Width = 0.8 + min(5, √(|trip deviation|/50)), fixed across filters.<br>
+Rank: absolute standardized deviation. Arrows show OD direction, not routes. Historical month/version coordinates; current names are labels. Street tiles need internet.</div>
+<script>__LEAFLET_JS__</script><script id="payload" type="application/octet-stream">__PAYLOAD__</script><script>__APP__</script></body></html>

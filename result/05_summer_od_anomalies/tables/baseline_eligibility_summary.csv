@@ -1,0 +1,10 @@
+bike_type,reason,units,trips
+electric,eligible_baseline,119,34432
+electric,insufficient_2019_2022_training_support,24830,730960
+electric,new_OD_or_location_episode_after_training,48429,519361
+electric,no_reliable_physical_location_or_technical_candidate,1,1
+standard,eligible_baseline,1521,396750
+standard,insufficient_2019_2022_training_support,25261,748507
+standard,new_OD_or_location_episode_after_training,35102,274787
+unknown,no_reliable_physical_location_or_technical_candidate,158,642
+unknown,unknown_bike_type_historical_description_only,14507,524632

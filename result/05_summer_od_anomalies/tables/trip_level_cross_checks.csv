@@ -1,0 +1,4 @@
+unit,raw_valid_summer_2024_2026_trips,activity_exposed_trips,difference_not_eligible_exposure
+standard|3025@1→3034@1,255,255.0,0.0
+electric|3017@1→3078@1,0,0.0,0.0
+standard|3018@1→3049@1,75,75.0,0.0

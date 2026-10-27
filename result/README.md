@@ -6,7 +6,9 @@
 
 配套文件在 `00_key_results/`：`tables/` 为可复核聚合与拟合参数，`figures/` 为静态图，`maps/` 为可独立打开的交互 HTML，`assets/` 为内嵌地图组件及开源许可。底图使用联网的 OpenStreetMap；地图引擎与数据内嵌。旧步骤 03 中明确标为 Jan–Sep 的年际比较仍保留其原口径，**新总览不使用这些表作为全年输入**。
 
-四步分别存放在下列文件夹；**业务代码和方法说明均在 Jupyter notebook 内**。每份 notebook 同时保存执行输出，`reports` 为中文结果解读，`tables` 为可复核数据，`figures` / `maps` 为图件。
+各步骤分别存放在下列文件夹；**业务代码和方法说明均在 Jupyter notebook 内**。每份 notebook 同时保存执行输出，`reports` 为中文结果解读，`tables` 为可复核数据，`figures` / `maps` 为图件。
+
+**新增步骤 05：[气象夏季 OD 异常](05_summer_od_anomalies/05_summer_od_anomalies.ipynb)**。这一独立研究严格限于每年 **6 月 1 日至 8 月 31 日**，包含完整的 2026 夏季；按车型、有向 OD 和历史位置段分别建模，活动证据不足的站点日不补零。采用早期训练、2023 验证和 2024–2026 评价，提供负二项基线、周热图、历史地理交互图、异常排序和两种需求分母的敏感性结果。解释与限制见[05 报告](05_summer_od_anomalies/reports/findings_and_limitations.md)，复现设定见[模型配置](05_summer_od_anomalies/reports/model_config.json)。
 
 本次交付覆盖43个季度，原始10,402,979条记录，移出105,462条完全重复后，标准历史表保留**10,297,517条**；站点字典包含**394个有效ID**。流量分析去除同站还取并按质量规则筛选，保留9,390,029条。两天没有发布记录（2016-01-23、2016-01-24），未插补；6个疑似技术站未擅自确认为虚拟，其计数影响单列。
 
@@ -18,6 +20,7 @@
 | 2 网络时空演变 | [02_network_evolution.ipynb](02_network_evolution/02_network_evolution.ipynb) | 129月站点流量面板、逐月地图/GIF、增长和覆盖、ACS人口/收入分组可达性 |
 | 3 时间与OD结构 | [03_temporal_od.ipynb](03_temporal_od/03_temporal_od.ipynb) | 系统/单站/OD时间分布、流量地图、OD网络图、低频与集中度、年际结构变化 |
 | 4 时长与稀疏推断实验 | [04_duration_sparse_experiment.ipynb](04_duration_sparse_experiment/04_duration_sparse_experiment.ipynb) | 高频OD分布、下采样误差、混合成分稳定性、层级收缩、时间外推、热暴露假设敏感性 |
+| 5 气象夏季 OD 异常 | [05_summer_od_anomalies.ipynb](05_summer_od_anomalies/05_summer_od_anomalies.ipynb) | 日风险集、负二项时间验证、异常与持续性排序、周热图、历史地理交互图、基线敏感性 |
 
 ## 阅读入口
 
@@ -25,6 +28,7 @@
 - [网络演变与空间公平性报告](02_network_evolution/reports/network_evolution_report.md)
 - [时间、OD与低频联系报告](03_temporal_od/reports/temporal_od_and_low_frequency_report.md)
 - [稀疏OD实验报告](04_duration_sparse_experiment/reports/duration_sparse_experiment_report.md)
+- [气象夏季OD异常与限制](05_summer_od_anomalies/reports/findings_and_limitations.md)
 
 ## 标准化数据
 
