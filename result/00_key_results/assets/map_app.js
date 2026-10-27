@@ -42,11 +42,11 @@ window.IndegoEngine={periodDays,availableYears,positionSet,aggregateStation,aggr
  const D=JSON.parse(await new Response(stream).text());window.indegoData=D;
  const mode=D.mode;
  $('title').textContent=({evolution:'逐月站点网络｜2016–2026',station:'站点流量与单站时间分布',od:'有向 OD｜历史位置与流量',duration:'2025 高频 OD｜地理位置'})[mode];
- const map=L.map('map',{preferCanvas:true}).setView([39.965,-75.16],12);window.indegoMap=map;
+ const map=L.map('map',{preferCanvas:true,zoomSnap:.25,zoomDelta:.5}).setView([39.965,-75.16],12);window.indegoMap=map;
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
  const boundary=L.geoJSON(D.boundary,{style:{color:'#92a2af',weight:1,fillOpacity:0},interactive:false}).addTo(map);
  const layer=L.layerGroup().addTo(map),old=L.layerGroup();
- L.control.layers({'OpenStreetMap':tiles},{'费城边界':boundary,'历史位置候选（多年份）':old},{collapsed:true}).addTo(map);
+ L.control.layers({'OpenStreetMap':tiles},{'费城统计区边界':boundary,'历史位置候选（多年份）':old},{collapsed:true}).addTo(map);
  L.control.scale({imperial:false}).addTo(map);
  function name(id){return `${D.ids[id]} · ${D.names[id]}`;}
  function locInfo(id,state){const p=state.pos.get(id);return p?`显示坐标：${p.year} 年所选月，位置版本 ${p.version}<br>所选年份位置：`+(state.versions.get(id)||[]).map(v=>`${v.year}: ${v.lat.toFixed(5)}, ${v.lon.toFixed(5)}`).join('<br>'):'无可靠月坐标';}
@@ -65,12 +65,14 @@ window.IndegoEngine={periodDays,availableYears,positionSet,aggregateStation,aggr
  function color(v){const f=Math.min(1,Math.log1p(Math.max(0,v))/Math.log1p(D.scaleMax||1));return `hsl(208,70%,${94-67*f}%)`;}
  let initial=true;
  if(mode==='evolution'){
+   const allCoords=Object.values(D.positions).flat().map(r=>[r[1],r[2]]);
+   if(allCoords.length)map.fitBounds(allCoords,{padding:[25,25]});
    $('controls').innerHTML='<button id="play">▶ 播放</button><label>月份 <input id="frame" type="range" min="0" max="'+(D.months.length-1)+'" value="0" style="width:340px"></label><b id="monthlabel"></b>';
    let timer=null;
    function draw(){layer.clearLayers();const i=+$('frame').value,m=D.months[i],rows=D.positions[m]||[],active=new Set(D.active[m]||[]);$('monthlabel').textContent=m;
-     for(const r of rows){if(!active.has(r[0]))continue;L.circleMarker([r[1],r[2]],{radius:4.5,color:'#176f86',weight:1,fillColor:'#2d91a9',fillOpacity:.8}).bindPopup(esc(name(r[0]))+'<br>'+m+' 月可靠位置').addTo(layer);}
-     const s=D.metrics[m];$('status').textContent=`${m}｜观测活跃 ${s[0]} 个 ID；可靠坐标 ${s[1]}；500 m 覆盖 ${s[2].toFixed(2)} km²。活跃口径含本站还取。`;
-     $('legend').innerHTML='● 该月观测活跃且可定位的站点';window.indegoState={month:m,active:s[0],mapped:s[1]};
+     for(const r of rows){if(!active.has(r[0]))continue;L.circleMarker([r[1],r[2]],{radius:4.5,color:r[4]?'#176f86':'#777',weight:1,fillColor:r[4]?'#2d91a9':'#aaa',fillOpacity:.8}).bindPopup(esc(name(r[0]))+'<br>'+m+(r[4]?' 月可靠位置':' 月候选位置（证据不足）')).addTo(layer);}
+     const s=D.metrics[m];$('status').textContent=`${m}｜观测活跃 ${s[0]} 个 ID；有月候选坐标 ${s[1]}（其中低证据 ${s[3]}）；500 m 覆盖 ${s[2].toFixed(2)} km²。活跃口径含本站还取。`;
+     $('legend').innerHTML='蓝：可靠月位置<br>灰：低证据候选位置';window.indegoState={month:m,active:s[0],mapped:s[1],lowReliability:s[3]};
    }
    $('frame').oninput=draw;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ 播放';}else{$('play').textContent='Ⅱ 暂停';timer=setInterval(()=>{$('frame').value=(+$('frame').value+1)%D.months.length;draw();},450);}};draw();window.indegoReady=true;return;
  }
@@ -86,7 +88,7 @@ window.IndegoEngine={periodDays,availableYears,positionSet,aggregateStation,aggr
    }
    $('case').onchange=draw;draw();window.indegoReady=true;return;
  }
- $('controls').innerHTML='<div style="width:100%">年份（多选等权平均）：<span class="years">'+Array.from({length:11},(_,i)=>2016+i).map(y=>`<label><input class="yr" type="checkbox" value="${y}" ${y===2025?'checked':''}>${y}</label>`).join('')+'</span></div>'+
+ $('controls').innerHTML='<div style="width:100%">年份（多选等权平均，默认 2025 + 2026）：<span class="years">'+Array.from({length:11},(_,i)=>2016+i).map(y=>`<label><input class="yr" type="checkbox" value="${y}" ${y>=2025?'checked':''}>${y}</label>`).join('')+'</span></div>'+
  '<label>车型 <select id="type"><option value="standard">普通 standard</option><option value="electric">电动 electric</option><option value="unknown">未知 unknown</option></select></label>'+
  '<label>月份 <input id="month" type="range" min="1" max="12" value="9"><b id="monthlabel">9 月</b></label>'+
  (mode==='station'?'<label>周区间 <input id="week" type="range" min="1" max="6" value="6"><b id="weeklabel">整月（默认）</b></label><label>流量 <select id="metric"><option value="0">出发量</option><option value="1">到达量</option></select></label>':'<label>Top N <input id="top" type="range" min="1" max="500" value="100"><b id="toplabel">100</b></label>');
@@ -149,7 +151,7 @@ window.IndegoEngine={periodDays,availableYears,positionSet,aggregateStation,aggr
      $('odtable').hidden=false;$('odtable').innerHTML='<table><thead><tr><th>Rank</th><th>出发 → 到达（最新名称用于识别）</th><th>平均月次数</th><th>位置</th></tr></thead><tbody>'+top.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(name(r.a))} → ${esc(name(r.b))}</td><td>${r.n.toFixed(2)}</td><td>${state.pos.has(r.a)&&state.pos.has(r.b)?'可定位':'缺可靠坐标'}</td></tr>`).join('')+'</tbody></table>';
      window.indegoState={years,valid:state.valid,month:m,type,top:n,drawn,missing,links:state.ranked.length,total:all};
    }
-   text+=' 多年份位置取所选有效年份中该月最新可靠观测；可打开历史位置图层查看旧位置。周筛选仍使用月级位置。';
+   text+=' 多年份位置取所选有效年份中该月最新可靠观测；可打开历史位置图层查看旧位置。'+(mode==='station'?'周筛选仍使用月级位置。':'');
    $('status').textContent=text;if(initial&&state.pos.size){fit(state.pos);initial=false;}
  }
  for(const el of document.querySelectorAll('#controls input,#controls select'))el.addEventListener('input',draw);

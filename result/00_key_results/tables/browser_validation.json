@@ -1,0 +1,18 @@
+{
+  "browser": "Chrome",
+  "date": "2026-10-27",
+  "checks": {
+    "network_slider_reaches_2026_09_with_320_active_and_1_low_evidence": true,
+    "station_default_years_2025_and_2026": true,
+    "december_excludes_unpublished_2026_and_labels_actual_years": true,
+    "station_week_default_is_whole_month_at_rightmost_position": true,
+    "station_week_filter_and_arrivals_keep_same_scale_max_139_4": true,
+    "od_top_500_control_and_500_ranked_rows_render": true,
+    "od_month_filter_and_year_selection_update": true,
+    "duration_od_selector_updates_names_and_street_basemap": true
+  },
+  "notebook_numeric_check_counts": {
+    "notebook_validation.json": 14,
+    "javascript_filter_validation.json": 11
+  }
+}

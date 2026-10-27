@@ -1,0 +1,13 @@
+{
+  "december_excludes_2026": true,
+  "september_equal_year_daily_average": true,
+  "leap_february_fifth_block": true,
+  "od_mean_total_matches_python": true,
+  "zero_od_year_kept_in_denominator": true,
+  "historical_latest_selected_position": true,
+  "no_coordinate_fill_into_unpublished_month": true,
+  "empty_year_selection_safe": true,
+  "unknown_type_not_inferred": true,
+  "station_scale_fixed": true,
+  "all_animation_frame_mapped_counts": true
+}
