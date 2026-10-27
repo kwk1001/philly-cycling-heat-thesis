@@ -1,0 +1,9 @@
+station_id,station_name_latest,official_go_live_date,first_observed_trip,last_observed_trip,observed_months,n_observed_names,n_candidate_location_changes,latitude,longitude,latest_coordinate_month,is_virtual,suspected_technical_station
+3000,Virtual Station,2015-04-23,2016-01-01 13:47:00,2026-09-30 23:59:15,126.0,1.0,,,,,True,False
+3004,Municipal Services Building Plaza,2015-04-23,2016-01-01 07:48:00,2026-09-30 19:44:50,96.0,1.0,0.0,39.95371,-75.16423,2026-09,False,False
+3005,"Welcome Park, NPS",2015-04-23,2016-01-01 00:20:00,2026-09-30 23:22:04,129.0,1.0,0.0,39.94733,-75.14403,2026-09,False,False
+3006,40th & Spruce,2015-04-23,2016-01-01 01:46:00,2026-09-30 22:13:45,129.0,1.0,0.0,39.9522,-75.20311,2026-10,False,False
+3007,"11th & Pine, Kahn Park",2015-04-23,2016-01-01 00:14:00,2026-09-30 23:56:51,129.0,1.0,0.0,39.94517,-75.15993,2026-09,False,False
+3008,Temple University Station,2015-04-23,2016-01-01 13:07:00,2026-09-30 20:17:19,129.0,1.0,3.0,39.98081,-75.15067,2026-09,False,False
+3009,33rd & Market,2015-04-23,2016-01-01 02:10:00,2026-09-30 23:31:11,129.0,1.0,0.0,39.95576,-75.18982,2026-09,False,False
+3010,15th & Spruce,2015-04-23,2016-01-01 00:44:00,2026-09-30 23:51:38,129.0,1.0,0.0,39.94711,-75.16618,2026-09,False,False

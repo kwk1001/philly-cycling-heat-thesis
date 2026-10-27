@@ -1,0 +1,9 @@
+trip_id,start_time_local,end_time_local,bike_type,start_station_id,end_station_id,duration_minutes,start_lat_clean,start_lon_clean,end_lat_clean,end_lon_clean,eligible_flow,eligible_duration,flag_same_station,source_archive
+4516691,2016-01-01 00:04:00,2016-01-01 00:14:00,unknown,3046,3041,10.0,39.95012,-75.14472,39.96849,-75.13546,True,True,False,indego_trips_2016_Q1.zip
+4516692,2016-01-01 00:07:00,2016-01-01 00:29:00,unknown,3028,3019,22.0,39.94061,-75.14958,39.95403,-75.14983,True,True,False,indego_trips_2016_Q1.zip
+4516693,2016-01-01 00:14:00,2016-01-01 00:27:00,unknown,3007,3066,13.0,39.94517,-75.15993,39.94561,-75.17348,True,True,False,indego_trips_2016_Q1.zip
+4516694,2016-01-01 00:20:00,2016-01-01 00:42:00,unknown,3005,3064,22.0,39.94733,-75.14403,39.9384,-75.17327,True,True,False,indego_trips_2016_Q1.zip
+4516695,2016-01-01 00:20:00,2016-01-01 00:30:00,unknown,3045,3028,10.0,39.94792,-75.16237,39.94061,-75.14958,True,True,False,indego_trips_2016_Q1.zip
+4516696,2016-01-01 00:21:00,2016-01-01 00:42:00,unknown,3005,3064,21.0,39.94733,-75.14403,39.9384,-75.17327,True,True,False,indego_trips_2016_Q1.zip
+4516697,2016-01-01 00:26:00,2016-01-01 00:40:00,unknown,3005,3013,14.0,39.94733,-75.14403,39.96317,-75.14792,True,True,False,indego_trips_2016_Q1.zip
+4516698,2016-01-01 00:26:00,2016-01-01 00:51:00,unknown,3046,3061,25.0,39.95012,-75.14472,39.95425,-75.17761,True,True,False,indego_trips_2016_Q1.zip

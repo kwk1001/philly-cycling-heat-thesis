@@ -1,0 +1,16 @@
+{
+  "all_129_months": true,
+  "full_years_2016_2025": true,
+  "2026_jan_sep_only": true,
+  "od_total": true,
+  "weekly_total": true,
+  "station_departure_total": true,
+  "station_arrival_total": true,
+  "week_blocks_sum_to_month": true,
+  "all_12_calendar_months_in_curves": true,
+  "oct_dec_exclude_2026": true,
+  "january_standard_includes_2026": true,
+  "rounded_pmf_normalized": true,
+  "all_fits_converged": true,
+  "same_station_od_absent": true
+}
