@@ -1,0 +1,12 @@
+year,active_station_ids,first_observed_ids_in_year,last_observed_ids_in_year,candidate_shifts_in_year,last_year_right_censored
+2016,104,107,0,3,False
+2017,118,19,1,7,False
+2018,135,18,9,4,False
+2019,138,14,6,3,False
+2020,143,6,2,1,False
+2021,162,26,2,5,False
+2022,183,27,8,1,False
+2023,235,67,7,0,False
+2024,257,27,19,0,False
+2025,282,41,2,1,False
+2026,324,39,335,1,True

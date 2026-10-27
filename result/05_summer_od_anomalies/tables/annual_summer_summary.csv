@@ -1,0 +1,12 @@
+year,different_station_trips,active_station_ids,days_with_records,source_trips,q2_q3_present,published_complete_summer
+2016,206931,104,92,227371,True,True
+2017,246514,118,92,270320,True,True
+2018,217897,135,92,238608,True,True
+2019,235911,138,92,260508,True,True
+2020,221169,143,92,269372,True,True
+2021,249162,162,92,279774,True,True
+2022,269171,183,92,299471,True,True
+2023,308064,235,92,337859,True,True
+2024,375640,257,92,409647,True,True
+2025,394014,282,92,430584,True,True
+2026,505599,324,92,551333,True,True

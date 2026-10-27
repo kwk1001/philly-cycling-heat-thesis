@@ -1,0 +1,8 @@
+old_station_id,new_station_id,old_last_observed_month,new_first_observed_month,gap_months,distance_m,confirmed_id_change
+3273,3369,2023-12,2024-01,1,2.0361159115505054,False
+3377,3396,2024-09,2024-10,1,0.0,False
+3311,3398,2024-09,2024-12,3,0.0,False
+3257,3408,2024-12,2025-03,3,0.0,False
+3168,3462,2026-03,2026-05,2,2.792644280949008,False
+3062,3478,2026-04,2026-06,2,0.0,False
+3182,3477,2026-06,2026-07,1,0.0,False
