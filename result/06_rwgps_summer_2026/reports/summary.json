@@ -1,0 +1,18 @@
+{
+  "year": 2026,
+  "indexed": 35691,
+  "downloaded": 24287,
+  "parsed": 24087,
+  "clean": 23333,
+  "clean_users": 2512,
+  "points": 121984257,
+  "indego_like_trips": 2806,
+  "detour_median_all": 1.501,
+  "detour_median_direct": 1.453,
+  "daily_corr_users_vs_indego_log": 0.4928,
+  "daily_corr_users_vs_indego_after_weekday": 0.7268,
+  "station_spearman_users": 0.547,
+  "ride_share_in_service_area": 0.3695,
+  "k_users_threshold": 3,
+  "cell_m_mercator": 100.0
+}

@@ -1,0 +1,9 @@
+flag,trips,share
+flag_duplicate,268,0.0111
+flag_indoor,73,0.003
+flag_jumpy,42,0.0017
+flag_length_mismatch,163,0.0068
+flag_time_mismatch,68,0.0028
+flag_too_long,30,0.0012
+flag_outside_city,192,0.008
+clean（全部通过）,23333,0.9687

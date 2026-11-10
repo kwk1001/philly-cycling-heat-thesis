@@ -21,6 +21,7 @@
 | 3 时间与OD结构 | [03_temporal_od.ipynb](03_temporal_od/03_temporal_od.ipynb) | 系统/单站/OD时间分布、流量地图、OD网络图、低频与集中度、年际结构变化 |
 | 4 时长与稀疏推断实验 | [04_duration_sparse_experiment.ipynb](04_duration_sparse_experiment/04_duration_sparse_experiment.ipynb) | 高频OD分布、下采样误差、混合成分稳定性、层级收缩、时间外推、热暴露假设敏感性 |
 | 5 气象夏季 OD 异常 | [05_summer_od_anomalies.ipynb](05_summer_od_anomalies/05_summer_od_anomalies.ipynb) | 日风险集、负二项时间验证、异常与持续性排序、周热图、历史地理交互图、基线敏感性 |
+| 6 RWGPS 夏季轨迹验证 | [06_rwgps_summer_2026.ipynb](06_rwgps_summer_2026/06_rwgps_summer_2026.ipynb) | 公开骑行 GPS 轨迹质量、与 Indego 每日/站点/OD 对比、100 m 热力图、绕行系数与速度、代表性 |
 
 ## 阅读入口
 
@@ -30,6 +31,7 @@
 - [稀疏OD实验报告](04_duration_sparse_experiment/reports/duration_sparse_experiment_report.md)
 - [气象夏季OD异常与限制](05_summer_od_anomalies/reports/findings_and_limitations.md)
 - [05 夏季数据审计](05_summer_od_anomalies/reports/data_audit.md)
+- [06 RWGPS 轨迹验证与限制](06_rwgps_summer_2026/reports/findings_and_limitations.md)
 
 ## 标准化数据
 
