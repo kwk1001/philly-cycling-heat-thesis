@@ -7,9 +7,9 @@ a{color:#2b6cb0}li{margin:6px 0}code{background:#f1f1ef;padding:0 4px;border-rad
 <h1>费城骑行与高温：阶段性结果</h1>
 <p>研究单元：Indego OD × 时段；暴露在街道路段上度量；用 Ride with GPS（RWGPS）公开轨迹校准每个 OD 的路线分布。</p>
 <ul>
-<li><a href="report.html"><b>RWGPS 路网匹配、自行车设施图层与 OD 路线集：逐步检验报告（公开版）</b></a><br>
-<span class="note">数据时空概况 → 匹配路网 → 标准自行车设施图层 → 单行与逆行 → HMM 匹配 → 拼接与修补 → 环处理 → 锚点与子路径 → OD 路线集 → 设施使用与路线层面的设施指标 → 人群可迁移性。约 16 MB，地图需点击"加载地图"。</span></li>
+<li><a href="report.html"><b>RWGPS 路网匹配、自行车设施图层与 OD 路线集：逐步检验报告</b></a><br>
+<span class="note">数据时空概况 → 匹配路网 → 标准自行车设施图层 → 单行与逆行 → HMM 匹配 → 拼接与修补 → 环处理 → 锚点与子路径 → OD 路线集 → 设施使用与路线层面的设施指标 → 人群可迁移性。约 18 MB，地图需点击"加载地图"。</span></li>
 </ul>
-<p class="note">隐私：公开版不含任何单条行程的轨迹或元数据；所有涉及 RWGPS 的地图和统计只显示至少 3 个用户的聚合结果。原始数据和完整版报告只保存在本地（<code>data/</code>、<code>result/**/maps/</code> 不进入仓库）。<br>
-代码：<code>scripts/</code>；表格结果：<code>result/</code>。重新生成公开版：<code>RWGPS_NET=main python scripts/rwgps_report.py --public</code>。</p>
+<p class="note">数据说明：报告中的个体轨迹案例来自 RWGPS 公开（visibility = 0）记录的随机抽样，首尾各裁掉 200 m，用户编号只保留哈希的前几位；格网、路段和路线集的汇总图层只显示至少 3 个用户的结果。原始数据只保存在本地（<code>data/</code> 不进入仓库）。<br>
+代码：<code>scripts/</code>；表格结果：<code>result/</code>。重新生成网页版：<code>RWGPS_NET=main python scripts/rwgps_report.py --public</code>。</p>
 </body></html>

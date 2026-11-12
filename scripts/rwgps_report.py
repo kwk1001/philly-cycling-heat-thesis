@@ -220,8 +220,9 @@ def main():
     ap.add_argument("--prev", default="v4", help="previous tag for before/after tables")
     ap.add_argument("--prev-net", default="main_v4")
     ap.add_argument("--public", action="store_true",
-                    help="write the shareable version to docs/report.html: individual tracks, single-trip cases, "
-                         "sample rows and counts below 3 removed")
+                    help="write to docs/report.html (GitHub Pages) instead of result/07_rwgps_mapmatch/maps/")
+    ap.add_argument("--strip", action="store_true",
+                    help="remove individual tracks, single-trip cases, sample rows and counts below 3")
     ap.add_argument("--net", default="main")
     ap.add_argument("--anchor", default="75")
     args = ap.parse_args()
@@ -620,8 +621,9 @@ def main():
     N["fac_wrong_trips_pct"] = round(100 * float((tf.m_wrong_fac > 0).mean()), 1)
 
     out = OUT
-    if args.public:
+    if args.strip:
         make_public(D, N)
+    if args.public:
         out = ROOT / "docs/report.html"
     D["N"] = N
     out.parent.mkdir(parents=True, exist_ok=True)
