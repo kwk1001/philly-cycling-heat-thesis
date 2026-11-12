@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>RWGPS 路网匹配、自行车设施图层与 OD 路线集：逐步检验报告</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{--ink:#222;--mute:#666;--line:#e3e3e3;--lit:#2b6cb0;--est:#2f855a;--set:#c05621;--bg:#fbfbfa}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+nav{position:fixed;top:0;left:0;bottom:0;width:250px;overflow:auto;padding:18px 14px;border-right:1px solid var(--line);background:#fff;font-size:13px}
+nav a{display:block;color:var(--ink);text-decoration:none;padding:3px 6px;border-radius:4px}
+nav a.h3{padding-left:20px;color:var(--mute);font-size:12px}
+nav a:hover,nav a.on{background:#eef3fa}
+main{margin-left:250px;padding:24px 40px 80px;max-width:1300px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:19px;margin:46px 0 8px;padding-top:10px;border-top:2px solid #333}
+h3{font-size:15px;margin:22px 0 6px}
+.lead{color:var(--mute)}
+.warn{background:#fff4f2;border-left:4px solid #c53030;padding:8px 12px;margin:10px 0}
+.box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:10px 0}
+.lim{background:#fffaf0;border-left:4px solid #dd6b20;padding:8px 14px;margin:12px 0}
+.lim h4,.box h4{margin:0 0 4px;font-size:13.5px}
+.lim ul,.box ul{margin:4px 0;padding-left:20px}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;font-size:12.5px;margin:6px 0;background:#fff}
+td,th{border:1px solid var(--line);padding:3px 8px;text-align:right;vertical-align:top}
+th{background:#f4f4f2}td:first-child,th:first-child{text-align:left}
+table.l td,table.l th{text-align:left}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;color:#fff;white-space:nowrap}
+.lit{background:var(--lit)}.est{background:var(--est)}.set{background:var(--set)}.chk{background:#718096}.no{background:#a0aec0}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:150px}
+.card b{display:block;font-size:20px}.card span{color:var(--mute);font-size:12px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.flow a{background:#fff;border:1px solid #bbb;border-radius:5px;padding:6px 10px;color:var(--ink);text-decoration:none;font-size:12.5px}
+.flow i{color:#999;font-style:normal}
+.mapwrap{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;margin:10px 0}
+.map{flex:1;height:580px;background:#eee}
+.ctl{width:340px;max-height:580px;overflow:auto;padding:8px 10px;border-left:1px solid var(--line);font-size:12.5px}
+.ctl h5{margin:8px 0 3px;font-size:12.5px}
+.ctl label{display:block;cursor:pointer;line-height:1.5}
+.ctl select{width:100%;font-size:12px}
+.sw{display:inline-block;width:16px;height:4px;margin:0 5px 2px 2px;vertical-align:middle}
+.load{margin:200px auto;display:block;padding:8px 16px;font-size:14px;cursor:pointer}
+.chart{background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px;margin:8px 0;display:inline-block}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.info{margin-top:6px;padding:6px;background:#f7f7f5;border-radius:4px}
+code{background:#f1f1ef;padding:0 4px;border-radius:3px;font-size:12.5px}
+@media (max-width:1100px){nav{display:none}main{margin-left:0;padding:14px 18px}.mapwrap{flex-direction:column}.ctl{width:auto;max-height:320px;border-left:0;border-top:1px solid var(--line)}.map{height:460px;flex:none}}
+</style></head><body>
+<nav id="toc"></nav>
+<main>
+<h1>RWGPS 路网匹配、自行车设施图层与 OD 路线集：逐步检验报告</h1>
+<div id="pubnote"></div>
+<p class="lead">2026 年夏季（6–8 月）。每一节依次说明：目的、做法、参数（来源和是否检验）、结果、可以人工检查的地图，以及局限。</p>
+<div class="warn"><b>仅限本地使用。</b>本文件含个人 GPS 轨迹片段（匹配、补洞和子路径案例）。文件位于被 gitignore 的目录，不要发送或上传。公开结果只用至少 3 个用户的汇总。</div>
+
+<h2 id="s0">0 总览</h2>
+<p>研究框架：分析单元是 <b>Indego OD × 时段</b>；热暴露和设施属性在<b>街道路段</b>上度量；两者之间靠<b>每个 OD 的候选路线及其权重</b>连接。本报告覆盖其中三块基础工作：</p>
+<ul>
+<li>一张<b>标准的匹配路网</b>；</li>
+<li>一份挂在这张路网上的<b>标准自行车设施图层</b>（类型和方向）；</li>
+<li>用 RWGPS 轨迹得到的<b>各 OD 经验路线分布</b>，以及骑行的设施使用和逆行指标。</li></ul>
+<div class="flow" id="flow"></div>
+<div class="cards" id="cards"></div>
+<h3 id="s0a">参数来源标记</h3>
+<p><span class="tag lit">文献</span> 来自已发表方法；<span class="tag est">数据估计</span> 从本数据估计；<span class="tag set">设定</span> 由我们设定（写明理由）；<span class="tag chk">已检验</span> / <span class="tag no">未检验</span> 是否做过敏感性或数据检验。</p>
+<h3 id="s0b">版本变化</h3><table class="l" id="versions"></table>
+
+<h2 id="s1">1 数据</h2>
+<h3 id="s1z">1.0 时空概况（2026 年 6–8 月）</h3>
+<div class="box"><ul>
+<li><b>RWGPS</b>：进入匹配的 <b data-n="st.rw_trips"></b> 条行程、<b data-n="st.rw_users"></b> 个用户；每个用户行程数中位数 <b data-n="st.rw_per_user_med"></b>，最活跃的 10% 用户贡献了 <b data-n="st.rw_top10_user_share"></b>% 的行程。工作日行程占 <b data-n="st.rw_weekday"></b>%。</li>
+<li><b>Indego</b>：同期 <b data-n="st.in_trips"></b> 次行程（未做 OD 筛选），工作日占 <b data-n="st.in_weekday"></b>%。</li>
+<li>两者逐日行程数的相关系数 r = <b data-n="st.daily_r"></b>（天气对两者有共同影响；RWGPS 的周末比重明显高于 Indego，见下面两张图）。</li></ul></div>
+<h3>逐日行程数（灰色背景 = 周末）</h3>
+<div class="chart" id="ts_rw"></div><div class="chart" id="ts_in"></div>
+<h3>星期 × 小时（出发时间；颜色 = 占该数据集全部行程的比例）</h3>
+<div class="row"><div class="chart" id="hw_rw"></div><div class="chart" id="hw_in"></div></div>
+<h3>空间分布</h3>
+<p class="note">RWGPS：<b data-n="st.cell"></b> m 格网，每格统计经过的不同行程数和不同用户数（只显示 ≥ 3 个用户的格子，共 <b data-n="st.grid_cells"></b> 个；颜色为对数刻度）。另有"RWGPS 起点"图层（首尾已裁掉 200 m，所以是近似起点）。Indego：站点圆的面积 ∝ 夏季借车次数，悬停可看还车次数和电助力比例。</p>
+<div class="mapwrap"><div class="map" id="m0"></div><div class="ctl" id="c0"></div></div>
+<h3 id="s1a">1.1 Ride with GPS 轨迹</h3>
+<div class="box"><ul>
+<li><b>来源</b>：Ride with GPS 官方 API。只用公开（visibility = 0）的骑行记录；凭据只放在环境变量里，原始数据只存在被 gitignore 的 <code>data/</code> 目录中。</li>
+<li><b>采集</b>：按时间窗口在费城范围内检索公开记录，下载每条记录的逐点轨迹并解析。第 06 步做质量检查：重复设备、室内骑行、跳点、长度不一致、超长记录、基本不在城内的记录。</li>
+<li><b>粒度</b>：92.8% 的相邻点间隔为 1 秒。轨迹首尾各裁掉 200 m 以保护起终点隐私。</li>
+<li><b><code>route_id</code></b>（与计划路线的关联）：在 <b data-n="route_id_total"></b> 条记录中，非空的只有 <b data-n="route_id_nonnull"></b> 条。公开 API 不提供这个关联，所以无法直接识别"按活动或计划路线骑"的行程，只能用团骑检测间接处理。</li></ul></div>
+<table class="l" id="t_funnel1"></table>
+<div class="row"><div style="flex:1;min-width:480px"><h3>行程表 <code>data/rwgps/points/trips_2026.parquet</code>（每条记录一行）</h3><table class="l" id="t_trips_fields"></table></div>
+<div style="flex:1;min-width:420px"><h3>轨迹点 <code>points_2026.parquet</code>（共 <b data-n="inputs.raw_points"></b> 个点）</h3><table class="l" id="t_points_fields"></table>
+<h3>API 元数据 <code>state.sqlite</code> 中的 <code>meta_json</code>（示例一条）</h3><table class="l" id="t_meta"></table></div></div>
+<h3>样本行（user_hash 已截断）</h3><div class="tw"><table id="t_sample_trips"></table></div><div class="tw"><table id="t_sample_points"></table></div>
+<h3>样本轨迹地图（原始轨迹点；长轨迹为显示每 n 点取 1，n 见 plotted_every_nth_point）</h3>
+<p class="note">按类型分层各抽 1 条，再加 3 条随机。线按记录段（segment，中途暂停会分段）着色；绿点 = 起点、红点 = 终点（已裁掉首尾 200 m）。鼠标悬停小点可看时间、速度、高程、累计距离；可叠加第 5 节的匹配结果（黑线）对照。下方小图为速度（蓝）与高程（灰）随时间的变化。</p>
+<div class="mapwrap"><div class="map" id="m1"></div><div class="ctl" id="c1"></div></div>
+<h3 id="s1b">1.2 Indego</h3>
+<div class="box"><ul>
+<li><b>行程</b> <code>data/indego/trips.parquet</code>：Indego 公开季度数据清洗后的结果（前几步完成）。2026 年夏季共 <b data-n="indego.summer"></b> 次；可用于 OD 分析（eligible_flow，且不是同站借还）的有 <b data-n="indego.eligible"></b> 次。本报告用到的字段：起终站点、开始时间、时长、车型、会员类型。</li>
+<li><b>站点</b> <code>station_history_monthly.parquet</code>：每个站点每月最常出现的坐标，以及坐标是否可靠、是否疑似搬迁。本研究取 2026 年 6–8 月坐标可靠的 <b data-n="sp_stations"></b> 个站点；这三个月内疑似搬迁的站点有 <b data-n="station_moves"></b> 个。</li></ul></div>
+<div class="tw"><table id="t_sample_indego"></table></div><div class="tw"><table id="t_sample_station"></table></div>
+<h3 id="s1c">1.3 OpenStreetMap</h3>
+<div class="box"><ul>
+<li>Overpass API 一次性下载（2026-11），范围为站点外接框外扩约 1.3 km，原始 JSON 保存在 <code>data/reference/osm/overpass_raw.json</code>。</li>
+<li>每条路段（交叉口到交叉口）保留的标签：highway、name、oneway、oneway:bicycle、bicycle、foot、cycleway 及左右侧和方向、surface、maxspeed、lanes、bridge、tunnel、access、service、footway、segregated、junction、is_sidepath。另外记录 OSM way_id 和端点的 OSM 节点号。</li></ul></div>
+<div class="tw"><table id="t_sample_edges"></table></div>
+<h3 id="s1d">1.4 费城官方 Bike Network</h3>
+<div class="box"><ul>
+<li><code>data/Bike Network/Bike_Network.shp</code>：街道中心线上的路上自行车设施，共 5,225 段，Web Mercator 坐标。<b>不含离路绿道</b>。</li>
+<li>字段：SEG_ID（城市街道中心线编号）、STREETNAME、ST_CODE、CLASS（街道等级）、TYPE（设施类型）、<b>ONEWAY</b>（设施方向：B = 双向；FT = 沿线段的数字化方向；TF = 逆数字化方向）、Shape__Len。</li></ul></div>
+<div class="row"><table id="t_city_types"></table><table id="t_city_oneway"></table></div>
+<div class="tw"><table id="t_sample_city"></table></div>
+<h3 id="s1e">1.5 抽稀</h3>
+<p>匹配前，沿轨迹每走 <b data-n="params.thin_m"></b> m 保留一个点（共 <b data-n="inputs.points"></b> 个）。原始数据为 1 Hz，相邻点的误差高度相关，而 HMM 假设各点误差独立。Newson &amp; Krumm (2009) 的规则是丢弃与上一点相距不足 2σ 的点，这里取 2σ（σ 见第 5 节）。</p>
+<div class="lim"><h4>局限</h4><ul>
+<li>只用公开轨迹，以运动和休闲骑行为主；用户集中在高收入社区（见第 06 步报告）。</li>
+<li>研究范围之外的部分被截掉，出范围再回来的行程会被拆成两段。</li>
+<li>无法识别按计划路线骑的行程。</li></ul></div>
+
+<h2 id="s2">2 匹配路网</h2>
+<div class="box"><h4>原则</h4><p>骑行轨迹只匹配到<b>骑车人实际能骑的主要路网</b>上；之后再按路段属性计算各种指标。路网越"宽"，匹配器越容易在建筑前的小支路、人行横道上来回跳。路网越"窄"，越容易出现无法解释的缺口。</p>
+<h4>main 路网的规则</h4><ul>
+<li><b>保留</b>：各级街道（trunk 到 residential、living_street、unclassified 以及各类 _link）、service（不含停车场通道、车库道、得来速、紧急通道）、cycleway、path、track。</li>
+<li><b>footway 和 pedestrian 只在三种情况下保留</b>：
+  <br>(a) 有自行车许可（bicycle = yes / designated / permissive / dismount）；
+  <br>(b) 属于一个与 cycleway、path 或 track 相连的步行路网，例如绿道之间的连接段和公园步道；
+  <br>(c) 自成一个总长 ≥ 500 m 的步行路网，例如校园步道。</li>
+<li><b>去掉</b>：人行横道（除非有自行车许可）、人行道、孤立的建筑前小支路，以及对自行车不开放的私有道路。</li></ul>
+<p><b>为什么去掉人行横道</b>：v3 加入人行横道后，在 v3 的匹配结果里，人行横道占全部路段通过次数的 <b data-n="crossing_v3.share"></b>%（<b data-n="crossing_v3.trav"></b> 次）。这些路段长度中位数只有 <b data-n="crossing_v3.len_med"></b> m，每次通过平均只有 <b data-n="crossing_v3.pts"></b> 个 GPS 点，<b data-n="crossing_v3.filled"></b>% 是匹配器补出来的。也就是说，它们几乎都是匹配在马路两侧来回横跳的产物，不是真实的骑行路径。它们主要连接人行道，对主路网的连通性帮助很小，这和你的判断一致。</p></div>
+<h3>三种路网在同一批 1,000 条行程上的比较（各自重新校准 σ 和 β）</h3><table id="t_prof"></table>
+<p class="lead">采用 main：路段通过次数减少约两成，匹配器补洞的比例从约 15% 降到约 10%，点匹配率几乎不变。如果再去掉 service，点匹配率和跳跃次数都明显变差，说明 service 路是骑行确实会用到的。</p>
+<div class="row"><div><h3>路网规模</h3><table id="t_nets"></table>
+<p class="lead">main 相对 full 去掉了 <b data-n="dropped_main.crossing_km"></b> km 人行横道，以及 <b data-n="dropped_main.ped_km"></b> km（<b data-n="dropped_main.ped_ways"></b> 条 way）不连到绿道的步道。</p>
+<h3>建网时就排除的 OSM way</h3><table id="t_excl"></table></div>
+<div><h3>main 路网：各类别规模与匹配使用量</h3><table id="t_class"></table></div></div>
+<h3>人工检查：路网类别，以及被去掉的步道和人行横道</h3>
+<div class="mapwrap"><div class="map" id="m2"></div><div class="ctl" id="c2"></div></div>
+<div class="lim"><h4>局限与待定</h4><ul>
+<li>"与绿道相连"和"≥ 500 m"是结构性规则，可能保留个别建筑群内的步道网，也可能去掉个别骑车人真正会走的短捷径（这类情况会在第 6 节变成虚拟连接）。</li>
+<li>人行道是否加入，仍未决定。</li>
+<li>标有 bicycle=no 的 path、footway 仍按上面的规则处理，没有单独排除。（被删的孤岛里大多正是这类公园步道，见 2.1。）</li></ul></div>
+
+<h3 id="s2a">2.1 删除与主路网不连通的"孤岛"（v5 新增）</h3>
+<div class="box"><p><b>做法</b>：建网的最后一步，把路网看成无向图求连通分量，只保留最大的一个，其余全部删掉，然后再做匹配。<span class="tag set">结构规则</span></p>
+<p><b>理由</b>：骑车人不可能"跳"进一个和主路网不连通的孤岛。轨迹被匹配到孤岛上，进出都只能靠虚拟连接，所以孤岛只会制造错误候选和跳跃，不会增加正确匹配。</p>
+<p><b>检查中发现的问题</b>：最初的 main 路网里，第二大的连通分量是<b>整个 Camden（573 km）</b>。原因是 Ben Franklin 大桥人行道的引桥段在 OSM 中标为 <code>footway=sidewalk, bicycle=yes</code>，而建网时人行道一律排除了。现已改为保留<b>有自行车许可的人行道</b>（<code>bicycle=yes/designated</code>），Camden 因此重新连入主网，不会被当作孤岛删掉。这类人行道共 <b data-n="bike_sidewalk.km"></b> km（<b data-n="bike_sidewalk.edges"></b> 条路段），v5 中有 <b data-n="bike_sidewalk.trips"></b> 条行程经过，占匹配长度 <b data-n="bike_sidewalk.pct"></b>%。用得最多的是 <b>Falls Bridge 的人行道</b>（Schuylkill 环线的关键节点，约 5,800 条行程），其次是 Girard Avenue 桥一带和 Ben Franklin 大桥。之前这些地方只能靠虚拟连接或绕到错误的路上，所以 v5 中 footway 的占比上升（第 5 节质量表）是预期中的。</p>
+<p>其余的孤岛共 <b data-n="isl.n"></b> 个、<b data-n="isl.km"></b> km（<b data-n="isl.edges"></b> 条路段）。在 v4 结果中，有 <b data-n="isl.trips"></b> 条行程用到过孤岛，匹配长度 <b data-n="isl.trav_km"></b> km，占全部匹配长度的 <b data-n="isl.trav_pct"></b>%。被用得最多的孤岛大多是 Rittenhouse、Logan、Love Park 等广场和公园里标 <code>bicycle=no</code> 的步道网，它们只通过人行道或人行横道与街道相连。</p>
+<p><b>效果</b>：虚拟连接（无法用路网解释的跳跃）从 v4 的 <b data-n="isl_effect.jumps_prev"></b> 次降到 v5 的 <b data-n="isl_effect.jumps"></b> 次；切断从 <b data-n="isl_effect.breaks_prev"></b> 次降到 <b data-n="isl_effect.breaks"></b> 次。点匹配率和长度比基本不变（第 5 节）。</p></div>
+<div class="row"><div><h3>孤岛按规模</h3><table id="t_isl_band"></table></div>
+<div style="flex:2"><h3>v4 中用得最多的孤岛</h3><div class="tw"><table id="t_isl_top"></table></div></div></div>
+<p class="note">第 2 节地图里的"被删除的孤岛"图层：颜色越深 = v4 中经过的行程越多；悬停可看分量编号和行程数。</p>
+
+<h2 id="s3">3 标准自行车设施图层</h2>
+<div class="box"><h4>目的</h4><p>在 main 路网的每条路段上，给出一套统一、可更新的设施属性：设施类型，以及沿 u→v 和 v→u 两个方向是否有设施。之后所有指标（经过设施的比例、设施类型、在设施上逆行）都从这个图层计算。文件为 <code>data/reference/bike_facility/main/edge_facility.parquet</code>，构建脚本是 <code>scripts/bike_facility_layer.py</code>。</p>
+<h4>类型</h4><table class="l"><tr><th>fac_class</th><th>含义</th><th>官方 TYPE</th><th>OSM 标签</th></tr>
+<tr><td>protected</td><td>物理隔离</td><td>Separated、One/Two Way Separated</td><td>cycleway=track；或 is_sidepath=yes 的独立 cycleway</td></tr>
+<tr><td>buffered</td><td>画线 + 缓冲区</td><td>Paint Buffered*</td><td>（OSM 很少标注缓冲区）</td></tr>
+<tr><td>conventional</td><td>普通画线车道</td><td>Conventional*、Dashed、Contraflow</td><td>cycleway*=lane</td></tr>
+<tr><td>shared</td><td>与机动车或公交共用</td><td>Sharrow、Bus Bike Lane、Conventional w Sharrows</td><td>shared_lane、share_busway</td></tr>
+<tr><td>trail</td><td>离路绿道</td><td>—</td><td>独立的 highway=cycleway</td></tr>
+<tr><td>bike_path</td><td>允许骑车的步道</td><td>—</td><td>path/footway/pedestrian/track，且 bicycle=designated/yes/permissive</td></tr></table>
+<h4>优先级</h4><ol>
+<li><b>人工修正表</b> <code>config/bike_facility_overrides.csv</code>（放在 data/ 之外，可以版本管理）。以 OSM <code>way_id</code> 或官方 <code>SEG_ID</code> 为键，路网重建后仍然有效。可以删除设施（例如官方标了但实际没有的路段），也可以设定类型和方向。当前有 <b data-n="overrides"></b> 条。</li>
+<li><b>官方图层</b>（路上设施）优先于 OSM。挂接方法：沿 OSM 路段每 10 m 取一点，找 20 m 以内、方向差小于 30° 的官方线段；一半以上的点匹配时挂上。</li>
+<li><b>OSM 标签</b>：用于离路绿道，以及官方没有、OSM 有的路上设施。</li></ol>
+<h4>方向</h4><ul>
+<li><b>官方</b>：先比较官方线段和 OSM 路段的数字化方向是否一致，再把 FT / TF / B 换算成 u→v / v→u。</li>
+<li><b>分幅路规则</b>：官方在一条中心线上标 B，而 OSM 把这条路画成两条单向车道（分幅路）时，每条车道只在它自己的车流方向上有设施；只有官方类型是 Contraflow、或 OSM 允许自行车逆行时才不拆分。理由是自行车道一般顺着机动车方向。这条规则把方向不一致从 76 km 降到了约 12 km。</li>
+<li><b>OSM</b>：双向街道上，cycleway:right 对应 u→v，cycleway:left 对应 v→u。单向街道上，设施顺着车流方向，除非该侧标了 <code>:oneway=-1</code>（逆向）或 <code>no</code>（双向）。<code>opposite*</code> 或 <code>oneway:bicycle=no</code> 表示增加逆向。离路设施默认双向，除非标了 oneway。</li></ul></div>
+<div class="row"><div><h3>各类型里程（km）</h3><table id="t_fac_km"></table><h3>来源（km）</h3><table id="t_fac_src"></table></div>
+<div><h3>需要人工检查的标记</h3><table class="l" id="t_fac_flags"></table></div>
+<div><h3>官方类型 × OSM 类型（km）</h3><table id="t_fac_ct"></table></div></div>
+<h3>人工检查：设施类型、方向和标记路段</h3>
+<p class="lead">箭头表示单向设施的方向。打开右侧"需要检查的路段"图层后，点击路段可以看到 way_id、SEG_ID、官方和 OSM 各自的类型与方向，以及最终采用的结果。确认需要修改的，按 way_id 或 SEG_ID 写进修正表即可。</p>
+<div class="mapwrap"><div class="map" id="m3"></div><div class="ctl" id="c3"></div></div>
+<div class="lim"><h4>局限</h4><ul>
+<li>"官方有、OSM 没有"的路段可能确实没有建成，也可能只是 OSM 漏标，需要逐条确认（可以结合街景）。</li>
+<li>OSM 几乎不标缓冲区，所以 buffered 几乎全部来自官方。</li>
+<li>官方图层的更新时间未知。</li></ul></div>
+
+<h2 id="s4">4 单行与逆行</h2>
+<div class="box"><ul>
+<li><b>匹配时</b>：OSM 的 oneway（以及环岛 <code>junction=roundabout</code>）视为对自行车单行；<code>oneway:bicycle=no</code> 或 opposite 类型豁免。逆行不是绝对禁止，但要加一个代价，等于多出一个 4.5σ 的 GPS 偏移，所以只有 GPS 明确显示逆行时才会判为逆行。</li>
+<li><b>我们关心的逆行指标（按你的定义）</b>：只计<b>在单向自行车设施上的逆行</b>。条件是：路段有设施，但骑行方向上没有设施；街道对自行车是单行；骑行方向与之相反。普通单行街道上的逆行只作参考。</li></ul></div>
+<div class="cards" id="cards4"></div>
+<pre id="faclog" style="font-size:12px;background:#fff;border:1px solid var(--line);padding:8px"></pre>
+<h3>人工检查：单行街道、普通逆行和设施上的逆行</h3>
+<div class="mapwrap"><div class="map" id="m4"></div><div class="ctl" id="c4"></div></div>
+<div class="lim"><h4>局限</h4><ul>
+<li>分幅路上 GPS 偏到对向车道时，可能被误判为逆行。</li>
+<li>设施上的逆行依赖第 3 节的方向判断，所以先检查第 3 节的方向标记。</li></ul></div>
+
+<h2 id="s5">5 地图匹配（HMM）</h2>
+<div class="box"><h4>做法</h4><ul>
+<li>采用 Newson &amp; Krumm (2009) 的隐马尔可夫匹配。<b>发射代价</b>为 0.5×(偏移/σ)²，即假设 GPS 误差服从高斯分布；<b>转移代价</b>为 |路网距离 − 直线距离| / β，即指数分布。用 Viterbi 算法求最优路段序列。</li>
+<li><b>σ 和 β 从数据估计</b>：在 1,000 条随机行程上迭代"匹配 → 估计 → 再匹配"，直到收敛；抽稀距离同时取 2σ。</li>
+<li><b>β 的估计口径与原文不同</b>：原文用 中位数/ln2。在密集数据上，大多数步长都在同一条直路上，这个估计会退化到接近 0（我们实测 0.04 m）。转移概率只在"换路段"时起作用，所以改为只在换路段的步长上，用指数分布的最大似然估计（均值）。</li></ul></div>
+<h3>参数</h3><table id="t_par5"></table>
+<h3>校准迭代（main 路网）</h3><table id="t_cal"></table><p class="lead" id="caldev"></p>
+<h3>质量指标</h3><table id="t_qa"></table>
+<p class="lead">这些都是<b>内部一致性指标，不是准确率</b>。"路段长度 / GPS 长度"接近 1，有一部分是转移代价的设计本身造成的。</p>
+<div class="row"><div class="chart" id="h_ratio"></div><div class="chart" id="h_off"></div>
+<div><h3>按设备品牌</h3><table id="t_dev"></table><p class="lead" style="max-width:340px">平均偏移是每条行程平均偏移的中位数；长度比是该品牌所有行程的路段长度之和除以 GPS 长度之和。</p></div></div>
+<h3>人工检查：单条轨迹的匹配结果，以及全网的路段使用量</h3>
+<p class="lead">轨迹按四类抽样：随机、长度比最大、长度比最小、无法补齐的跳跃最多。灰点是 GPS 点（每隔一个显示）；黑线是匹配到的路段；橙线是匹配器补的洞；洋红是逆行。</p>
+<div class="mapwrap"><div class="map" id="m5"></div><div class="ctl" id="c5"></div></div>
+<div class="lim"><h4>局限</h4><ul>
+<li>没有真值，准确率未知；建议从上面的查看器里分层抽 30–50 条做人工标注。</li>
+<li>转移误差的实际分布尾部比指数分布更厚。</li>
+<li>K、CAP、NODE_CUT、逆行代价、切断阈值都是设定值，没有做敏感性检验。</li></ul></div>
+
+<h2 id="s6">6 拼接与修补</h2>
+<div class="box"><h4>做法</h4><p>匹配器输出的是可能断开的若干段，这一步把每条行程接成连续的"节点到节点"路径：</p><ul>
+<li><b>短折返</b>：进入某路段又从同一个节点出来、并且覆盖长度不超过 SPUR_M 的，删掉。更长的折返不删，而是在这里切断路径。</li>
+<li><b>路网补洞</b>：两段之间的端点相距不超过 BRIDGE_M 时，用最短路连起来（截断长度 2.5×缺口 + 150 m；优先合法方向）。</li>
+<li><b>虚拟连接</b>：OSM 本身不连通、且缺口不超过 JUMP_M 米、JUMP_S 秒时，用一条 edge_id = −1 的直线连上。</li>
+<li>其余情况切断。</li></ul></div>
+<h3>参数</h3><table id="t_par6"></table>
+<h3>修补计数（v4 → 当前 v5）</h3><table id="t_walk"></table>
+<div class="row"><div><h3>虚拟连接下面是什么（中点 8 m 内、不在匹配路网中的 OSM way）</h3><table class="l" id="t_vc"></table>
+<p class="lead" style="max-width:540px">当前共 <b data-n="vcount"></b> 处虚拟连接。分布高度集中：最多的 200 个 10 m 网格占了 <b data-n="v_top200_pct"></b>%。</p></div>
+<div class="chart" id="h_vlen"></div></div>
+<h3>人工检查：修补案例和虚拟连接热点</h3>
+<p class="lead">灰点：GPS 点。黑线：匹配到的路段。橙线：匹配器补洞。蓝线：拼接补洞。红色虚线：虚拟连接。</p>
+<div class="mapwrap"><div class="map" id="m6"></div><div class="ctl" id="c6"></div></div>
+<div class="lim"><h4>局限</h4><ul>
+<li>补洞假设骑车人在缺口里走的是最短路。</li>
+<li>虚拟连接的长度和时间上限是设定值。</li>
+<li>剩余的虚拟连接说明路网仍有缺口，最主要的来源是人行道。</li></ul></div>
+
+<h2 id="s7">7 环的处理</h2>
+<div class="box"><ul>
+<li>路径中常出现回到走过的节点的情况，即环。环的长度分成两群：很短的环来自交叉口、分幅路和环岛处的匹配假象；很长的环（> 1 km）是真的在绕公园或兜圈。</li>
+<li><b>规则</b>：
+  <br>(1) 短于 LOOP_M 的小环从路径中擦除。理由：这个长度小于一个街区的周长，骑车人不可能故意绕出这么小的圈。
+  <br>(2) 擦除之后，O 和 D 之间仍然含环的子路径整体丢弃。理由：兜了一个圈，就不是一次 O→D 的路线选择。</li></ul></div>
+<div class="row"><div class="chart" id="h_loop"></div><table id="t_loop"></table></div>
+<h3>人工检查：因含环被丢弃的子路径</h3>
+<div class="mapwrap"><div class="map" id="m7"></div><div class="ctl" id="c7"></div></div>
+<div class="lim"><h4>局限</h4><ul><li>LOOP_M = 250 m 有物理含义，但没有做敏感性检验。</li></ul></div>
+
+<h2 id="s8">8 站点锚点与子路径</h2>
+<div class="box"><ul>
+<li><b>锚点</b>：站点 ANCHOR_R 米以内的路网节点。路径经过锚点就算经过该站，并钉在离站点最近的节点上。</li>
+<li><b>子路径</b>：先经过 O、后经过 D，中间不再经过 O 或 D；两站直线距离在 MIN_SL 到 MAX_SL 之间；时长不超过 MAX_DT；不含环；路径长度不超过直线距离的 MAX_DET 倍（兜底）。</li>
+<li><b>核心假设</b>：(a) 子路径最优性：如果是在去往某个目的地，最优路径的任何一段也是最优的；但对休闲骑行，这个前提不一定成立。(b) 人群可迁移：RWGPS 用户更偏运动型、收入更高。这两点都无法直接检验，只能写作限制。</li>
+<li><b>嵌套</b>：A→C 即使中间经过 B 也保留，不切碎，所以长 OD 仍然有数据。由此带来的观测不独立，用两种方式处理：每个用户在每个 OD 上的权重为 1；后续估计按用户聚类计算标准误。</li></ul></div>
+<h3>参数</h3><table id="t_par8"></table>
+<h3>筛选过程（锚点 <b data-n="rs.anchor_m"></b> m）</h3><table id="t_funnel"></table>
+<div class="row"><div class="chart" id="h_det"></div><div class="chart" id="h_det_sl"></div></div>
+<p class="lead">左图：子路径长度 / 同一对锚点之间合法方向最短路的长度。<b data-n="sp.within5"></b>% 在最短路的 5% 以内；中位数 <b data-n="sp.det_med"></b>，p90 <b data-n="sp.det_p90"></b>；小于 1 的有 <b data-n="sp.below1"></b>%，都包含虚拟连接。右图：子路径长度 / 两站直线距离。</p>
+<h3>锚点半径的稳健性</h3><div class="tw"><table id="t_rob"></table></div>
+<p class="lead">"路线相似度"只比较去掉两端各 150 m 之后的主干部分。</p>
+<h3>人工检查：子路径案例</h3>
+<div class="mapwrap"><div class="map" id="m8"></div><div class="ctl" id="c8"></div></div>
+<div class="lim"><h4>局限</h4><ul><li>上面提到的两个核心假设；锚点两端各约一个街区的路径不可靠。</li></ul></div>
+
+<h2 id="s9">9 OD 路线集</h2>
+<div class="box"><ul>
+<li><b>权重</b>：每个用户在一个 OD 上的总权重为 1。团骑目前只做标记，没有降权。</li>
+<li><b>路线归并</b>：重合长度不少于较长那条的 80% 时，视为同一条路线。</li>
+<li><b>对照</b>：两个站点最近街道节点之间的合法方向最短路。</li></ul></div>
+<h3>覆盖率：Indego 行程中，所在 OD 至少有 k 个 RWGPS 用户的比例（直线距离 ≥ 500 m）</h3><table id="t_cov"></table>
+<h3>路线多样性（至少 3 个用户的 OD，按 Indego 行程加权）</h3><table id="t_div"></table>
+<div class="mapwrap"><div class="map" id="m9"></div><div class="ctl" id="c9"></div></div>
+<div class="lim"><h4>局限</h4><ul><li>格网街道中常有多条等长路线，"与最短路重合"会低估骑手走最短路的程度。</li><li>归并阈值 0.8 是设定值。</li></ul></div>
+
+<h2 id="s10">10 设施使用（RWGPS 骑行，全部匹配长度）</h2>
+<h3 id="s10a">10.1 全部骑行</h3>
+<p>用第 3 节的标准图层，按骑行方向判断每次路段通过是否"在设施上"。这里是对全部 RWGPS 骑行的描述。</p>
+<div class="row"><table id="t_facuse"></table><div class="chart" id="h_facshare"></div></div>
+<p class="lead">至少有一段在设施上逆行的行程占 <b data-n="fac_wrong_trips_pct"></b>%。</p>
+<h3 id="s10b">10.2 路线层面的设施指标（v5 新增）</h3>
+<div class="box"><p><b>做法</b>：对第 9 节路线集里的每条路线（站点到站点的有序路段序列），以及同一 OD 的合法方向最短路，按第 3 节的标准图层计算下列指标。骑行方向由相邻路段的共享节点推出（无法判断方向的路段占 0.03%）。OD 层面的值 = 该 OD 各路线按用户份额加权的平均。脚本：<code>scripts/rwgps_route_facility.py</code>。</p><ul>
+<li><b>设施比例</b>：骑行方向上有设施的长度 / 路线长度；按六类分别给出。</li>
+<li><b>低压力比例</b>：protected + buffered + trail + bike_path（物理隔离或不在街上）。</li>
+<li><b>无设施干道比例</b>：在 trunk / primary / secondary（含 link）上、且该方向没有设施的长度比例。</li>
+<li><b>设施逆行</b>：逆着单向自行车设施骑的长度；<b>最长无设施段</b>；<b>上下设施的切换次数</b>。</li></ul>
+<p><b>用途</b>：后续把暴露（温度）与这些路线属性一起放进 OD × 时段的分析；"实际路线 − 最短路"的差值可以作为骑手为设施绕路的描述性证据。</p></div>
+<h3>至少 3 个用户的 OD（<b data-n="rfac_misc.ods"></b> 个，按 Indego 行程加权）：实际路线 vs 最短路</h3><div class="tw"><table id="t_rfac"></table></div>
+<div class="row"><div><h3>按设施类型（占路线长度 %）</h3><table id="t_rfac_cls"></table>
+<p class="lead">设施逆行占实际路线长度 <b data-n="rfac_misc.wrong_fac_pct"></b>%（最短路上 <b data-n="rfac_misc.sp_wrong_fac_pct"></b>%）。最长无设施段中位数：实际 <b data-n="rfac_misc.gap_med"></b> m，最短路 <b data-n="rfac_misc.sp_gap_med"></b> m。切换次数中位数：实际 <b data-n="rfac_misc.sw_med"></b>，最短路 <b data-n="rfac_misc.sp_sw_med"></b>。</p></div>
+<div class="chart" id="h_dfac"></div></div>
+<p class="note">逐条查看：第 9 节地图的信息栏现在列出每条路线和最短路的这些指标。</p>
+<div class="lim"><h4>局限</h4><ul>
+<li>"最短路"连接的是离站点最近的街道节点，实际路线连接的是 75 m 内的锚点节点，两者起终点略有差别（短 OD 上影响较大）。</li>
+<li>RWGPS 骑手偏运动型，他们为设施绕路的意愿不一定代表 Indego 骑手（见第 11 节）。</li>
+<li>设施图层本身的错误（官方有但实际不存在的车道）会直接进入这些指标；修正表更新后需要重算。</li></ul></div>
+
+<h2 id="s11">11 人群可迁移性：RWGPS 骑手的路线能否代表 Indego 骑手（初步）</h2>
+<div class="box"><p><b>问题</b>：RWGPS 骑手比 Indego 骑手快得多（子路径速度中位数约 22 km/h，Indego 按直线距离推算约 8–10 km/h），也更偏休闲和运动。Indego 的实际路线观测不到，只能间接检验。脚本：<code>scripts/rwgps_transferability.py</code>。</p>
+<ul><li><b>T1 RWGPS 内部的异质性</b>：在同一个 OD 上，把用户按骑手类型分成两组（行程目的、速度、活动类型、是否团骑，以及一个"类 Indego"组合：点到点、≤ 18 km/h、非公路/砾石/山地车、非团骑）。比较两组的路段使用相似度，并和"同一批用户随机分两组"的基线比较。如果类型不同的两组和随机分组一样相似，说明骑手类型对路线影响不大，可迁移性的担忧较小；反之则说明需要按类型加权。</li>
+<li><b>T2 Indego 时长</b>：在 OD 之间，用 log(Indego 时长中位数) 对 log(最短路长度) 和 log(RWGPS 实际路线 / 最短路) 回归。如果 Indego 骑手也走类似的绕路，RWGPS 的绕路系数应为正（理想接近 1）。</li>
+<li><b>T3 速度</b>：用 RWGPS 路线长度和 Indego 时长推出的 Indego 速度是否合理。</li>
+<li><b>T4 时间分布</b>：被覆盖的 OD 上，RWGPS 子路径与 Indego 行程的小时分布和工作日比例。</li></ul></div>
+<div id="transfer"></div>
+<div class="box"><h4>初步解读（v5，具体数字见上表）</h4><ul>
+<li><b>行程目的、活动类型对同一 OD 上的路线几乎没有影响</b>：点到点 vs 环线/往返、通勤/普通 vs 公路/砾石/山地，两组的路段相似度与随机分组基线相同（约 0.65–0.69），设施比例差 ≤ 1.5 个百分点。</li>
+<li><b>速度有轻微影响</b>：≤ 18 km/h 的慢骑手与快骑手相似度 0.60，低于基线 0.64，但设施比例与绕路比没有差别。</li>
+<li><b>团骑差异最大</b>：相似度 0.61 vs 基线 0.68，设施比例低约 2.4 个百分点，低压力比例明显更低。这支持在路线集中对团骑<b>降权</b>（例如每个团骑事件算 1 个用户）。</li>
+<li><b>"类 Indego"子样本太小</b>（占子路径约 2%，两组都有 ≥ 3 个用户的 OD 只有约 450 个），与其他骑手的差别不显著；速度中位数约 15 km/h，仍高于 Indego。</li>
+<li><b>Indego 时长支持部分可迁移</b>：控制最短路长度后，RWGPS 的绕路比对 Indego 时长有显著正向作用（普通车 0.38，电助力 0.46，都明显 > 0 但 < 1）。也就是说，RWGPS 骑手绕路多的 OD，Indego 骑手也确实骑得更久，但幅度不到完全一致的程度。用 RWGPS 路线长度推出的 Indego 速度中位数为 11.2 km/h（普通车）和 13.6 km/h（电助力），在合理范围内。</li>
+<li><b>时间结构不同</b>：Indego 工作日占 72%、晚高峰 17 时最高；RWGPS 工作日只占 54%，早上 6–9 时更集中。如果路线选择随时段变化，需要按 OD × 时段重新加权。</li>
+<li><b>暂时的结论</b>：在"同一 OD 上走哪条路"这个层面，RWGPS 内部可观测的骑手类型差异不大（团骑除外），Indego 时长也给出部分支持。主要风险在于 Indego 骑手可能更偏向最短路（系数 < 1）；可以把"RWGPS 路线集"与"最短路"作为暴露的上下界做敏感性分析。</li></ul></div>
+<div class="lim"><h4>局限</h4><ul>
+<li>T1 只能检验 RWGPS 内部可观测的差异；Indego 骑手可能在 RWGPS 中根本没有对应的人群（例如不熟悉路线的游客）。</li>
+<li>T2 的 Indego 时长包含取还车、停留和寻找车桩的时间，且与路线长度之外的因素（坡度、信号灯、骑手体能）相关；只能作为弱证据。</li>
+<li>"类 Indego"组合的阈值（18 km/h）是设定值，未做敏感性检验。</li></ul></div>
+
+<h2 id="s12">12 待决定事项与下一步</h2>
+<table class="l" id="t_todo"></table>
+</main>
+<script>
+const D=__DATA__;const N=D.N;
+const fmt=v=>typeof v==='number'?(Number.isInteger(v)?v.toLocaleString():(+v.toFixed(3)).toLocaleString()):v;
+const get=p=>p.split('.').reduce((o,k)=>o==null?o:o[k],N);
+document.querySelectorAll('[data-n]').forEach(e=>{const v=get(e.dataset.n);e.textContent=v==null?'?':fmt(v)});
+function T(id,head,rows){const t=document.getElementById(id);if(!t)return;
+  t.innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>`<td>${v==null?'':fmt(v)}</td>`).join('')+'</tr>').join('')}
+const TB=(id,o)=>T(id,o.cols,o.rows);
+if(D.public)document.getElementById('pubnote').innerHTML='<div class="lim"><b>公开版</b>：为保护骑行者隐私，本版本移除了所有单条行程的 GPS 轨迹、逐条匹配/修补/子路径案例、样本行和 API 元数据；地图上的格网、路段、OD 和路线只显示至少 3 个用户的聚合结果。各节中的"查看器"在公开版中为空。完整版只保存在本地。</div>';
+const tag=(k,t)=>`<span class="tag ${k}">${t}</span>`;const OK=tag('chk','已检验'),NO=tag('no','未检验');
+// ---------- TOC
+const toc=document.getElementById('toc');toc.innerHTML='<b>目录</b>';
+document.querySelectorAll('h2,h3[id]').forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;if(h.tagName=='H3')a.className='h3';toc.appendChild(a)});
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'0px 0px -80% 0px'});
+document.querySelectorAll('h2').forEach(h=>obs.observe(h));
+// ---------- 0
+document.getElementById('flow').innerHTML=[['s1','数据'],['s2','匹配路网'],['s3','设施图层'],['s4','单行与逆行'],['s5','HMM 匹配'],['s6','拼接与修补'],['s7','环处理'],['s8','锚点与子路径'],['s9','OD 路线集'],['s10','设施使用'],['s11','可迁移性']].map(([s,t])=>`<a href="#${s}">${t}</a>`).join('<i>→</i>');
+const card=(v,t)=>`<div class="card"><b>${fmt(v)}</b><span>${t}</span></div>`;
+document.getElementById('cards').innerHTML=card(N.inputs.trips,'匹配的行程')+card(N.inputs.users,'用户')+card(N.qa[N.qa.length-1][2]+'%','点匹配率')+card(N.sp.n,'站点间子路径')+card(N.coverage[N.coverage.length-1][4]+'%','Indego 行程所在 OD 有 ≥3 个用户')+card(N.fac_class_km.reduce((s,r)=>s+r[1],0).toFixed(0)+' km','标准设施图层中有设施的里程');
+T('versions',['版本','路网','变化'],[['v1','v2 网','固定参数 σ=8 m、β=6 m，每 15 m 抽稀；道路等级先验；无单行规则'],
+ ['v2','v2 网','σ、β 从数据估计，抽稀取 2σ；去掉先验；单行规则（逆行加代价）；折返有长度上限；擦除小环、丢弃含大环的子路径；锚点半径稳健性检验'],
+ ['v3','full 网（含人行横道）','路网加入人行横道'],
+ ['v4','main 网（删孤岛之前）','匹配路网改为主要路网 + 绿道及与之相连的步道；去掉人行横道和孤立的小支路；新增标准自行车设施图层（类型和方向）以及设施上逆行的指标'],
+ ['v5（当前）','main 网','保留有自行车许可的人行道（修复 Camden 经 Ben Franklin 大桥的连接）；只保留最大连通分量，删除孤岛；新增路线层面的设施指标与人群可迁移性的初步检验']]);
+// ---------- 1
+const F_TRIPS=[['trip_id','RWGPS 行程编号'],['user_hash','用户编号的哈希（不保存原始编号）'],['summer_year','年份'],['departed_local','出发时间（本地）'],['activity_type','活动类型（cycling:road、mountain、e-bike 等）'],['device','记录设备'],['n_points_raw / n_points_kept','原始点数 / 清洗后保留的点数'],['n_segments','轨迹段数（暂停会分段）'],['track_length_m','由点计算的轨迹长度'],['share_in_city_bbox','落在费城外接框内的点的比例'],['start_utc / end_utc','首末点时间'],['median_dt_s','相邻点时间间隔的中位数']];
+const F_POINTS=[['trip_id, segment','行程与轨迹段'],['t_utc','时间（UTC，毫秒）'],['lat, lon','WGS84 坐标'],['ele_m','海拔'],['dist_m','沿轨迹的累计距离'],['in_city_bbox','是否在费城外接框内']];
+T('t_trips_fields',['字段','含义'],F_TRIPS);T('t_points_fields',['字段','含义'],F_POINTS);
+T('t_meta',['键','示例值'],Object.entries(N.sample_meta).map(([k,v])=>[k,String(v)]));
+T('t_funnel1',['数据流','行程数'],N.funnel);
+TB('t_sample_trips',N.sample_trips);TB('t_sample_points',N.sample_points);TB('t_sample_indego',N.sample_indego);TB('t_sample_station',N.sample_station);
+TB('t_sample_edges',N.sample_edges);TB('t_sample_city',N.sample_city);
+T('t_city_types',['官方 TYPE','段数'],N.city_types);T('t_city_oneway',['ONEWAY','段数'],N.city_oneway);
+// ---------- 2
+T('t_prof',['路网','σ (m)','β (m)','路段通过次数','点匹配率 %','平均偏移 m','补洞 %','跳跃 /100 段','长度比 p95'],N.profiles);
+T('t_nets',['路网','路段','节点','km'],N.nets);T('t_isl_band',['孤岛规模','个数','km','v4 有行程经过的个数','v4 行程数（按孤岛累加）'],N.isl_band);
+T('t_isl_top',['分量','km','路段','主要类别','bicycle 标签','名称','v4 行程','中心 (lat, lon)'],N.isl_top);T('t_excl',['排除的类别','way 数','km'],N.excluded);
+T('t_class',['highway','路段数','km','占匹配骑行长度 %'],N.class_table);
+// ---------- 3
+T('t_fac_km',['类型','总 km','其中单向 km'],N.fac_class_km);T('t_fac_src',['来源','km'],N.fac_source_km);
+T('t_fac_flags',['标记','路段数','km'],N.fac_flags_km);
+T('t_fac_ct',['OSM \\ 官方'].concat(N.fac_ct.cols),N.fac_ct.rows.map((r,i)=>[r].concat(N.fac_ct.vals[i])));
+// ---------- 4
+document.getElementById('cards4').innerHTML=card(N.oneway.km+' km','对自行车单行的路段')+card(N.oneway.wrong_pct+'%','单行街道上的逆行（参考）')+card(N.oneway.edges_ge3,'≥3 个用户逆行的单行路段')+card(N.oneway.fac_edges_ge3,'≥3 个用户在设施上逆行的路段')+card(N.fac_wrong_trips_pct+'%','有设施逆行的行程');
+document.getElementById('faclog').textContent=N.facility_log.join('\n');
+// ---------- 5
+const P=N.params;
+T('t_par5',['参数','取值','来源','依据 / 检验'],[
+ ['GPS 误差 σ',P.sigma+' m',tag('est','数据估计'),'1.4826 × 匹配偏移的中位数（Newson & Krumm 的稳健估计；他们的数据得到 4.07 m）'],
+ ['转移尺度 β',P.beta+' m',tag('est','数据估计'),'换路段步长上 |路网 − 直线| 的均值（指数分布 MLE）'],
+ ['抽稀间距',P.thin_m+' m',tag('lit','文献'),'= 2σ'],
+ ['候选半径','35 m',tag('set','设定'),OK+' 偏移的 p99.9 见校准表（约 31 m）'],
+ ['候选数 K','6',tag('set','设定'),NO],
+ ['不连通转移的上限代价 / 搜索距离','25 / 250 m',tag('set','设定'),NO],
+ ['逆行代价',P.wrong_cost,tag('set','设定'),NO+' 相当于多一个 4.5σ 偏移'],
+ ['道路等级先验','无',tag('set','设定'),OK+' v1 → v2 的对比'],
+ ['切断阈值','> 90 s 或 > 250 m',tag('set','设定'),NO],
+ ['删除折返 / 补洞截断','< 60 m / 2.5×缺口 + 150 m',tag('set','设定'),NO],
+ ['匹配路网','main',tag('set','结构规则'),OK+' 第 2 节三种路网的比较']]);
+T('t_cal',['迭代','σ','β','抽稀','偏移 p50','p90','p99','p99.9'],N.calib.map((r,i)=>[i+1].concat(r)));
+document.getElementById('caldev').textContent='换路段步长的 |路网距离 − 直线距离|：'+N.calib_dev.join('；');
+T('t_qa',['版本','路段通过次数','点匹配率 %','平均偏移 m','补洞 %','跳跃 /100 段','长度比 p5 / p50 / p95','footway 占比 %'],N.qa);
+T('t_dev',['设备品牌','行程','平均偏移 m','长度比'],N.device);
+// ---------- 6
+const R=N.rs.params;
+T('t_par6',['参数','取值','来源','检验'],[['SPUR_M',R.SPUR_M+' m',tag('set','设定'),NO],['BRIDGE_M',R.BRIDGE_M+' m',tag('set','设定'),NO],['JUMP_M / JUMP_S',R.JUMP_M+' m / '+R.JUMP_S+' s',tag('set','设定'),NO+' 长度分布见右图']]);
+const wl={spurs:'删除的短折返',long_excursions:'长折返（在此切断）',bridges:'拼接补洞',bridges_wrong_way:'其中只能逆行补上',bridge_edges:'补洞用到的路段数',jumps:'虚拟连接',breaks:'切断'};
+T('t_walk',['项目','v4','v5（当前）'],Object.keys(wl).map(k=>[wl[k],N.walk_v3[k]??'',N.walk[k]]));
+T('t_vc',['8 m 内最近的路网外 way','%'],N.vcause);
+// ---------- 7, 8
+T('t_loop',['项目','数值'],[['观察到的回访（环）',N.loops.loops_seen],['擦除的小环',N.loops.small_loops_erased],['擦除的里程 (km)',N.loops.erased_km],['因含大环丢弃的子路径',N.rs.dropped.loop],['LOOP_M',R.LOOP_M+' m']]);
+T('t_par8',['参数','取值','来源','检验'],[['ANCHOR_R',R.ANCHOR_R+' m',tag('set','设定'),OK+' 50/75/100/150 m'],['VISIT_GAP_M',R.VISIT_GAP_M+' m',tag('set','设定'),NO],['MIN_SL / MAX_SL',R.MIN_SL+' / '+R.MAX_SL+' m',tag('est','数据依据'),'Indego 行程距离'],['MAX_DT',R.MAX_DT+' s',tag('set','设定'),NO],['MAX_DET',R.MAX_DET+' × 直线距离',tag('set','设定'),NO],['LOOP_M',R.LOOP_M+' m',tag('set','设定'),NO]]);
+T('t_funnel',['步骤','数量'],[['连续路径',N.rs.runs],['站点经过',N.rs.station_visits],['因含大环丢弃',N.rs.dropped.loop],['因超过 MAX_DET 丢弃',N.rs.dropped.detour],['保留的子路径',N.rs.subpaths_kept]]);
+if(N.robust)T('t_rob',N.robust.columns,N.robust.data);
+// ---------- 9, 10
+T('t_cov',['直线距离','Indego 行程','占比 %','≥1 用户 %','≥3 %','≥5 %','≥10 %'],N.coverage);
+T('t_div',['直线距离','OD 数','路线数中位数','第一路线份额','绕行比中位数'],N.diversity);
+T('t_facuse',['设施（骑行方向上）','占匹配长度 %'],N.fac_use);
+T('t_rfac',['直线距离','OD','Indego 行程','设施：实际','设施：最短路','低压力：实际','低压力：最短路','无设施干道：实际','无设施干道：最短路','长度比中位数','设施多 >5 pp 的 OD %','设施少 >5 pp 的 OD %'],N.rfac);
+T('t_rfac_cls',['设施类型','实际路线 %','最短路 %'],N.rfac_cls);
+(function(){const X=N.transfer,el=document.getElementById('transfer');if(!X){el.innerHTML='<p>（未运行）</p>';return}
+  const tb=(h,rows)=>'<div class="tw"><table class="l"><tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(v=>`<td>${v==null?'':fmt(v)}</td>`).join('')+'</tr>').join('')+'</table></div>';
+  const SN={S_purpose:'行程目的',S_speed:'子路径速度',S_activity:'活动类型',S_group:'团骑',S_indego_like:'类 Indego 组合'};
+  let h='<h3>子路径构成</h3>'+tb(['分组','各组占子路径 %'],Object.entries(X.share).map(([k,v])=>[SN[k],Object.entries(v).map(([a,b])=>`${a}: ${(100*b).toFixed(1)}`).join('；')]));
+  h+='<h3>T1 同一 OD 上两组骑手的路线是否不同（两组各 ≥ 3 个用户的 OD）</h3>'+tb(['分组','A 组','B 组','OD 数','路段相似度中位数','随机分组基线','相似度低于基线的 OD %','设施比例差 A−B（均值 ± SE）','绕路比差 A−B 中位数'],
+    X.T1.map(r=>[SN[r.split],r.a,r.b,r.ods,r.sim_median,r.sim_perm_median,(100*r.share_ods_below_perm).toFixed(1),`${r.d_fac_mean} ± ${r.d_fac_se}`,r.d_det_median]));
+  h+='<p class="note">相似度 = Σ L·min(p,q) / Σ L·max(p,q)，p、q 为两组用户使用各路段的比例，起终站 150 m 内的路段不计。如果没有组间差异，"低于基线的 OD %"应在 50% 左右。</p>';
+  h+='<h3>各组水平（全部子路径，不按 OD 配对）</h3>'+Object.entries(X.T1_levels).map(([k,v])=>`<b>${SN[k]}</b>`+tb(['组','设施比例','低压力比例','绕路比中位数','速度中位数 km/h'],Object.entries(v).map(([g,r])=>[g,r.fac_share,r.lowstress,r.det_sp,r.kmh]))).join('');
+  h+='<h3>T2 Indego 时长对路线长度的回归（OD 层面，HC1 标准误；每个 OD ≥ 10 次 Indego、≥ 3 个 RWGPS 用户）</h3>';
+  Object.entries(X.T2).forEach(([bt,ms])=>{h+=`<b>${bt==='standard'?'普通车':'电助力车'}</b>`+tb(['模型','N','R²','系数（SE）'],Object.entries(ms).map(([m,r])=>[m,r.n,r.r2,Object.entries(r.coef).map(([k,v])=>`${k}: ${v[0]} (${v[1]})`).join('<br>')]))});
+  h+='<h3>T3 速度（四分位：p25 / p50 / p75，km/h）</h3>'+tb(['',''],[['RWGPS 子路径',X.T3.rwgps_kmh.join(' / ')],['RWGPS 类 Indego 子路径',X.T3.rwgps_indego_like_kmh.join(' / ')],
+    ['Indego 普通车：RWGPS 路线长度 / 时长',X.T3.standard.indego_kmh_on_rwgps_route.join(' / ')],['Indego 普通车：最短路 / 时长',X.T3.standard.indego_kmh_on_shortest.join(' / ')],
+    ['Indego 电助力：RWGPS 路线长度 / 时长',X.T3.electric.indego_kmh_on_rwgps_route.join(' / ')],['Indego 电助力：最短路 / 时长',X.T3.electric.indego_kmh_on_shortest.join(' / ')]]);
+  const T4=X.T4;h+=`<h3>T4 时间分布（被覆盖的 OD）</h3><p>工作日比例：Indego ${(100*T4.indego_weekday_share).toFixed(1)}%，RWGPS ${(100*T4.rwgps_weekday_share).toFixed(1)}%。被覆盖 OD 上 Indego 电助力车比例 ${(100*T4.indego_e_share_covered).toFixed(1)}%（全部 ${(100*T4.indego_e_share_all).toFixed(1)}%）。</p>`;
+  const W=560,Hh=150,mx=Math.max(...T4.indego_hour,...T4.rwgps_hour);const pth=a=>a.map((v,i)=>`${i?'L':'M'}${40+i*(W-50)/23},${Hh-20-(Hh-35)*v/mx}`).join('');
+  h+=`<svg width="${W}" height="${Hh}" font-size="10.5"><path d="${pth(T4.indego_hour)}" fill="none" stroke="#c53030" stroke-width="2"/><path d="${pth(T4.rwgps_hour)}" fill="none" stroke="#2b6cb0" stroke-width="2"/>`+[0,6,12,18,23].map(i=>`<text x="${40+i*(W-50)/23}" y="${Hh-5}" text-anchor="middle">${i} 时</text>`).join('')+`<text x="50" y="12" fill="#c53030">Indego</text><text x="110" y="12" fill="#2b6cb0">RWGPS 子路径（用户权重）</text></svg>`;
+  el.innerHTML=h})();
+T('t_todo',['#','事项','现状','建议'],[
+ [1,'核对"官方有、OSM 没有"的设施','第 3 节标记图层','逐条确认，必要时看街景；不存在的写进修正表'],
+ [2,'人行道是否加入路网','排除','剩余虚拟连接的主要来源；你来决定'],
+ [3,'匹配准确率','无真值','从第 5 节查看器分层抽 30–50 条人工标注'],
+ [4,'LOOP_M 的敏感性','未检验','试 150、250、400 m'],
+ [5,'团骑权重','只标记','比较三种做法：按用户、按行程、每个团骑事件算 1'],
+ [6,'路线层面的设施指标','已完成初版（10.2）','确认指标定义；设施图层修正后重算'],
+ [7,'路段过细','按交叉口切分','汇总和出图时按街道名或 way 合并'],
+ [8,'人群可迁移假设','已做初步检验（第 11 节）','决定是否按"类 Indego"子样本或按骑手类型加权构建路线集'],
+ [9,'孤岛删除','已完成（2.1）','检查被删孤岛中是否有应补连接的真实骑行通道（例如 OSM 缺一段连接）']]);
+// ---------- charts
+function H(id,h,title,xlab,opt={}){const el=document.getElementById(id);if(!el||!h)return;const W=opt.w||460,Hh=200,m={l:44,r:10,t:22,b:34};
+  const n=h.counts.length,max=Math.max(...h.counts)||1,bw=(W-m.l-m.r)/n;let s=`<svg width="${W}" height="${Hh}" font-size="10.5">`;
+  s+=`<text x="${m.l}" y="13" font-size="12" font-weight="600">${title}</text>`;
+  h.counts.forEach((c,i)=>{const hh=(Hh-m.t-m.b)*c/max;s+=`<rect x="${m.l+i*bw}" y="${Hh-m.b-hh}" width="${Math.max(bw-1,1)}" height="${hh}" fill="#4a7fb5"><title>${opt.lab?opt.lab(h.bins[i]):h.bins[i]}–${opt.lab?opt.lab(h.bins[i+1]):h.bins[i+1]}: ${c.toLocaleString()}</title></rect>`});
+  (opt.ticks||[0,Math.floor(n/4),Math.floor(n/2),Math.floor(3*n/4),n]).forEach(i=>{s+=`<text x="${m.l+i*bw}" y="${Hh-m.b+13}" text-anchor="middle">${opt.lab?opt.lab(h.bins[i]):h.bins[i]}</text>`});
+  if(opt.vline!=null){const i=h.bins.findIndex(b=>b>=opt.vline);s+=`<line x1="${m.l+i*bw}" x2="${m.l+i*bw}" y1="${m.t}" y2="${Hh-m.b}" stroke="#c53030" stroke-dasharray="4 3"/><text x="${m.l+i*bw+3}" y="${m.t+10}" fill="#c53030">${opt.vlab||''}</text>`}
+  s+=`<text x="${(W+m.l)/2}" y="${Hh-4}" text-anchor="middle">${xlab}</text></svg>`;el.innerHTML=s}
+H('h_ratio',D.h_ratio,'每条行程的路段长度 / GPS 长度','比值');H('h_off',D.h_off,'每条行程的平均匹配偏移','m');
+H('h_vlen',D.h_vlen,'虚拟连接的长度','m');
+H('h_loop',D.h_loop,'环的长度（对数刻度）','m',{lab:b=>Math.round(10**b),ticks:[10,17,20,24,27,30,34,40,45],vline:Math.log10(R.LOOP_M),vlab:'LOOP_M'});
+H('h_det',D.h_det,'子路径长度 / 合法方向最短路','比值',{vline:1.05,vlab:'1.05'});H('h_det_sl',D.h_det_sl,'子路径长度 / 两站直线距离','比值');
+H('h_facshare',D.h_facshare,'每条行程在设施上的长度比例','比例');H('h_dfac',D.h_dfac,'每个 OD：实际路线设施比例 − 最短路设施比例','差值',{vline:0,vlab:'0'});
+// ---------- maps
+const pairs=f=>{const o=[];for(let i=0;i<f.length;i+=2)o.push([f[i],f[i+1]]);return o};
+const EC={};const eg=id=>EC[id]||(EC[id]=pairs(D.E[id]));
+const ST={};D.stations.forEach(s=>ST[s[0]]=[s[1],s[2]]);
+const PAL=['#1f77b4','#ff7f0e','#2ca02c','#d62728','#9467bd','#8c564b','#e377c2','#7f7f7f','#bcbd22','#17becf','#393b79','#637939','#8c6d31','#843c39','#7b4173','#3182bd','#e6550d','#31a354'];
+function mkMap(id,build){const el=document.getElementById(id);const b=document.createElement('button');b.className='load';b.textContent='加载地图';el.appendChild(b);
+  b.onclick=()=>{el.innerHTML='';const map=L.map(el,{preferCanvas:true}).setView([39.955,-75.17],13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19,opacity:.4}).addTo(map);
+    build(map,document.getElementById('c'+id.slice(1)),L.canvas({padding:.3}))}}
+function hdr(ctl,t){const h=document.createElement('h5');h.textContent=t;ctl.appendChild(h)}
+function toggle(map,ctl,label,col,make,on){let lay=null;const lab=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';
+  cb.onchange=()=>{if(cb.checked){lay=lay||make();lay.addTo(map)}else if(lay)map.removeLayer(lay)};lab.appendChild(cb);
+  lab.insertAdjacentHTML('beforeend',`<span class="sw" style="background:${col}"></span>${label}`);ctl.appendChild(lab);if(on){cb.checked=true;cb.onchange()}}
+function layerList(map,ctl,R,title,obj,opt={}){hdr(ctl,title);let i=0;
+  Object.keys(obj).forEach(k=>{const col=(opt.colors&&opt.colors[k])||PAL[i++%PAL.length];const w=(opt.widths&&opt.widths[k])||opt.w||2;
+    toggle(map,ctl,`${k} <small>(${obj[k].length.toLocaleString()})</small>`,col,()=>L.polyline(opt.raw?obj[k].map(pairs):obj[k].map(eg),{color:col,weight:w,opacity:.85,dashArray:opt.dash,renderer:R}).bindTooltip(title+'：'+k,{sticky:true}),opt.on&&opt.on.includes(k))})}
+function stationToggle(map,ctl,R){toggle(map,ctl,'Indego 站点','#c53030',()=>L.layerGroup(D.stations.map(s=>L.circleMarker([s[1],s[2]],{radius:3,color:'#c53030',weight:1,renderer:R}).bindTooltip('Indego '+s[0]))))}
+function fitTo(map,grp){const b=grp.getBounds();if(b.isValid())map.fitBounds(b,{maxZoom:17,padding:[30,30]})}
+function browser(map,ctl,items,labelFn,draw,infoFn){if(!items.length){const p=document.createElement('p');p.className='note';p.textContent='（公开版中已移除个体轨迹案例）';ctl.appendChild(p)}const sel=document.createElement('select');sel.size=14;items.forEach((c,i)=>sel.add(new Option(labelFn(c,i),i)));ctl.appendChild(sel);
+  const info=document.createElement('div');info.className='info';ctl.appendChild(info);const grp=L.featureGroup().addTo(map);
+  sel.onchange=()=>{grp.clearLayers();const c=items[sel.value];draw(c,grp);info.innerHTML=infoFn?infoFn(c):'';fitTo(map,grp)};return sel}
+const odDots=(o,d,g)=>[[o,'#2f855a'],[d,'#c53030']].forEach(([s,c])=>{if(ST[s])L.circleMarker(ST[s],{radius:7,color:'#000',weight:1,fillColor:c,fillOpacity:1}).bindTooltip('站点 '+s).addTo(g)});
+const FC={protected:'#1a9850',buffered:'#2166ac',conventional:'#67a9cf',shared:'#f4a582',trail:'#006837',bike_path:'#a6d96a'};
+
+// ---------- 1.0 space-time
+(function(){const S=D.st,dl=S.daily,n=dl.days.length;
+  function line(id,title,series,stack){const W=860,Hh=190,m={l:48,r:12,t:24,b:28},el=document.getElementById(id);
+    const tot=dl.days.map((_,i)=>stack?series.reduce((a,s)=>a+s.v[i],0):Math.max(...series.map(s=>s.v[i])));const mx=Math.max(...tot)||1;
+    const X=i=>m.l+i*(W-m.l-m.r)/(n-1),Yv=v=>Hh-m.b-(Hh-m.t-m.b)*v/mx;let h=`<svg width="${W}" height="${Hh}" font-size="10.5"><text x="${m.l}" y="14" font-size="12" font-weight="600">${title}</text>`;
+    dl.dow.forEach((d,i)=>{if(d>=5)h+=`<rect x="${X(i)-(W-m.l-m.r)/(n-1)/2}" y="${m.t}" width="${(W-m.l-m.r)/(n-1)}" height="${Hh-m.t-m.b}" fill="#eee"/>`});
+    [0,.5,1].forEach(f=>{h+=`<text x="${m.l-4}" y="${Yv(mx*f)+3}" text-anchor="end">${Math.round(mx*f).toLocaleString()}</text><line x1="${m.l}" x2="${W-m.r}" y1="${Yv(mx*f)}" y2="${Yv(mx*f)}" stroke="#ddd"/>`});
+    if(stack){let base=dl.days.map(()=>0);series.forEach(s=>{const top=base.map((b,i)=>b+s.v[i]);
+        h+=`<path d="M${X(0)},${Yv(base[0])}`+top.map((v,i)=>`L${X(i)},${Yv(v)}`).join('')+base.map((v,i)=>[i,v]).reverse().map(([i,v])=>`L${X(i)},${Yv(v)}`).join('')+`Z" fill="${s.c}" opacity=".75"><title>${s.n}</title></path>`;base=top})}
+    else series.forEach(s=>{h+=`<path d="`+s.v.map((v,i)=>`${i?'L':'M'}${X(i)},${Yv(v)}`).join('')+`" fill="none" stroke="${s.c}" stroke-width="1.8"/>`});
+    dl.days.forEach((d,i)=>{if(d.endsWith('-01')||d.endsWith('-15'))h+=`<text x="${X(i)}" y="${Hh-10}" text-anchor="middle">${d}</text>`});
+    let lx=m.l+200;series.forEach(s=>{h+=`<rect x="${lx}" y="6" width="10" height="10" fill="${s.c}"/><text x="${lx+14}" y="15">${s.n}</text>`;lx+=150});
+    dl.days.forEach((d,i)=>{h+=`<rect x="${X(i)-3}" y="${m.t}" width="6" height="${Hh-m.t-m.b}" fill="transparent"><title>${d}（${'一二三四五六日'[dl.dow[i]]}）&#10;${series.map(s=>s.n+'：'+s.v[i].toLocaleString()).join('&#10;')}</title></rect>`});
+    el.innerHTML=h+'</svg>'}
+  line('ts_rw','RWGPS 每日行程数 / 用户数',[{n:'行程',v:dl.rw_trips,c:'#2b6cb0'},{n:'用户',v:dl.rw_users,c:'#ed8936'}],false);
+  line('ts_in','Indego 每日行程数（堆叠）',[{n:'电助力',v:dl.in_ele,c:'#c53030'},{n:'普通车',v:dl.in_std,c:'#f6ad55'}],true);
+  function hw(id,title,M){const el=document.getElementById(id),cw=17,ch=20,l=30,t=24;const tot=M.flat().reduce((a,b)=>a+b,0),mx=Math.max(...M.flat())/tot;
+    let h=`<svg width="${l+24*cw+10}" height="${t+7*ch+22}" font-size="10"><text x="${l}" y="13" font-size="12" font-weight="600">${title}</text>`;
+    M.forEach((row,d)=>{h+=`<text x="${l-4}" y="${t+d*ch+14}" text-anchor="end">${'一二三四五六日'[d]}</text>`;row.forEach((v,hr)=>{const f=v/tot/mx;
+      h+=`<rect x="${l+hr*cw}" y="${t+d*ch}" width="${cw-1}" height="${ch-1}" fill="rgb(${Math.round(255-200*f)},${Math.round(255-150*f)},${Math.round(255-60*f)})"><title>星期${'一二三四五六日'[d]} ${hr} 时：${v.toLocaleString()}（${(100*v/tot).toFixed(2)}%）</title></rect>`})});
+    [0,6,12,18,23].forEach(hr=>{h+=`<text x="${l+hr*cw+cw/2}" y="${t+7*ch+12}" text-anchor="middle">${hr}</text>`});el.innerHTML=h+'</svg>'}
+  hw('hw_rw','RWGPS（按出发时间）',S.hw_rw);hw('hw_in','Indego（按借车时间）',S.hw_in)})();
+mkMap('m0',(map,ctl,R)=>{const S=D.st;const lg=v=>Math.log10(v);
+  const mxU=lg(Math.max(...S.grid.map(g=>g[5]))),mxT=lg(Math.max(...S.grid.map(g=>g[4])));
+  const ramp=f=>{const c=[[255,255,204],[254,217,118],[253,141,60],[227,26,28],[128,0,38]];const x=Math.max(0,Math.min(.999,f))*(c.length-1),i=Math.floor(x),r=x-i;return 'rgb('+c[i].map((v,k)=>Math.round(v+(c[i+1][k]-v)*r)).join(',')+')'};
+  const grid=(k,mx,lab)=>()=>L.featureGroup(S.grid.map(g=>L.rectangle([[g[0],g[1]],[g[2],g[3]]],{stroke:false,fillColor:ramp(lg(g[k])/mx),fillOpacity:.7,renderer:R}).bindTooltip(`${g[4].toLocaleString()} 条行程｜${g[5]} 个用户`)));
+  hdr(ctl,'RWGPS');
+  toggle(map,ctl,'格网：不同用户数','#e31a1c',grid(5,mxU),true);
+  toggle(map,ctl,'格网：不同行程数','#fd8d3c',grid(4,mxT),false);
+  toggle(map,ctl,'RWGPS 近似起点（≥3 用户的格子）','#2b6cb0',()=>L.featureGroup(S.starts.map(p=>L.circleMarker([p[0],p[1]],{radius:2+2*Math.sqrt(p[2]),color:'#2b6cb0',weight:1,fillOpacity:.4,renderer:R}).bindTooltip(p[2]+' 条行程从这里出发'))),false);
+  hdr(ctl,'Indego');const mxS=Math.max(...S.stations.map(s=>s[3]));
+  toggle(map,ctl,'站点借车次数','#2f855a',()=>L.featureGroup(S.stations.filter(s=>s[3]>0).map(s=>L.circleMarker([s[1],s[2]],{radius:2+14*Math.sqrt(s[3]/mxS),color:'#22543d',weight:1,fillColor:'#38a169',fillOpacity:.6,renderer:R}).bindTooltip(`站点 ${s[0]}<br>借车 ${s[3].toLocaleString()}｜还车 ${s[4].toLocaleString()}<br>电助力 ${(100*s[5]).toFixed(0)}%`))),true);
+  toggle(map,ctl,'站点净流入（还 − 借）','#805ad5',()=>L.featureGroup(S.stations.filter(s=>s[3]+s[4]>0).map(s=>{const d=s[4]-s[3];return L.circleMarker([s[1],s[2]],{radius:2+10*Math.sqrt(Math.abs(d)/mxS*8),color:d>0?'#2b6cb0':'#c53030',weight:1,fillOpacity:.5,renderer:R}).bindTooltip(`站点 ${s[0]}：还 − 借 = ${d}`)})),false);
+  const lgd=document.createElement('div');lgd.innerHTML='<small>格网颜色（对数）：</small><div style="height:10px;width:160px;background:linear-gradient(90deg,#ffffcc,#fed976,#fd8d3c,#e31a1c,#800026)"></div><small>少 → 多</small>';ctl.appendChild(lgd);map.setView([39.96,-75.17],12)});
+mkMap('m1',(map,ctl,R)=>{hdr(ctl,'样本轨迹');let showM=false,showP=true,cur=null;const mg=L.featureGroup().addTo(map);
+  const redraw=()=>{mg.clearLayers();if(cur&&showM)cur.edges.forEach(e=>L.polyline(eg(e),{color:'#111',weight:5,opacity:.45,renderer:R}).addTo(mg))};
+  const SC=['#1f77b4','#ff7f0e','#2ca02c','#9467bd','#8c564b','#e377c2','#17becf','#bcbd22'];
+  const fmt=s=>{s=Math.round(s);return `${Math.floor(s/3600)}:${String(Math.floor(s%3600/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+  const prof=c=>{const W=300,Hh=110,n=c.t.length,T=c.t[n-1]||1;const v=c.v.filter(x=>x!=null),vm=Math.max(40,...v);const e=c.ele.filter(x=>x!=null);
+    const emn=Math.min(...e),emx=Math.max(...e,emn+1);let pv='',pe='';
+    for(let i=0;i<n;i+=Math.max(1,Math.floor(n/400))){const x=(W*c.t[i]/T).toFixed(1);if(c.v[i]!=null)pv+=`${pv?'L':'M'}${x},${(Hh-Hh*c.v[i]/vm).toFixed(1)}`;if(c.ele[i]!=null)pe+=`${pe?'L':'M'}${x},${(Hh-Hh*(c.ele[i]-emn)/(emx-emn)).toFixed(1)}`}
+    return `<svg width="${W}" height="${Hh+16}" style="font-size:10px"><path d="${pe}" fill="none" stroke="#999"/><path d="${pv}" fill="none" stroke="#2b6cb0"/><text x="0" y="${Hh+12}">0</text><text x="${W}" y="${Hh+12}" text-anchor="end">${fmt(T)}</text><text x="2" y="10" fill="#2b6cb0">速度上限 ${Math.round(vm)} km/h</text><text x="${W}" y="10" text-anchor="end" fill="#777">高程 ${Math.round(emn)}–${Math.round(emx)} m</text></svg>`};
+  browser(map,ctl,D.samples,c=>`${c.label} · ${c.meta.track_length_km} km`,(c,g)=>{cur=c;const P=pairs(c.ll);let st=0;
+    for(let i=1;i<=P.length;i++){if(i==P.length||c.seg[i]!=c.seg[st]){L.polyline(P.slice(st,i),{color:SC[c.seg[st]%SC.length],weight:3,opacity:.9}).bindTooltip('segment '+c.seg[st],{sticky:true}).addTo(g);st=i}}
+    if(showP){const k=Math.max(1,Math.floor(P.length/600));for(let i=0;i<P.length;i+=k)L.circleMarker(P[i],{radius:2.5,weight:0,fillColor:'#333',fillOpacity:.7,renderer:R}).bindTooltip(`t = ${fmt(c.t[i])}<br>速度 ${c.v[i]==null?'–':c.v[i]+' km/h'}<br>高程 ${c.ele[i]==null?'–':c.ele[i]+' m'}<br>累计 ${(c.d[i]/1000).toFixed(2)} km<br>segment ${c.seg[i]}`).addTo(g)}
+    L.circleMarker(P[0],{radius:7,color:'#000',weight:1,fillColor:'#2f855a',fillOpacity:1}).bindTooltip('起点').addTo(g);
+    L.circleMarker(P[P.length-1],{radius:7,color:'#000',weight:1,fillColor:'#c53030',fillOpacity:1}).bindTooltip('终点').addTo(g);redraw()},
+    c=>`<table class="l">${Object.entries(c.meta).map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>${prof(c)}`);
+  hdr(ctl,'叠加');const ck=(lab,on,f)=>{const l=document.createElement('label');const b=document.createElement('input');b.type='checkbox';b.checked=on;b.onchange=()=>f(b.checked);l.appendChild(b);l.append(' '+lab);ctl.appendChild(l)};
+  ck('匹配到的路段（当前版本）',false,v=>{showM=v;redraw()});ck('逐点（重选样本后生效）',true,v=>{showP=v});stationToggle(map,ctl,R)});
+mkMap('m2',(map,ctl,R)=>{layerList(map,ctl,R,'main 路网类别',D.L_class,{w:1.6,on:['primary','secondary','tertiary','cycleway','footway','path'],colors:{cycleway:'#1a9850',primary:'#08519c',secondary:'#3182bd',tertiary:'#6baed6',residential:'#bdbdbd',footway:'#fd8d3c',path:'#74c476',service:'#d9d9d9',pedestrian:'#e6550d'}});
+  layerList(map,ctl,R,'main 去掉的（full 中有）',D.dropped,{raw:true,w:2.5,on:Object.keys(D.dropped),colors:{'footway=crossing':'#e31a1c','footway / pedestrian not linked to trails':'#6a3d9a'}});
+  layerList(map,ctl,R,'v5 新加入',D.L_bike_sidewalk,{w:4,on:Object.keys(D.L_bike_sidewalk),colors:{'footway=sidewalk with bicycle=yes/designated':'#00bcd4'}});
+  hdr(ctl,'孤岛（v5 删除）');toggle(map,ctl,`被删除的孤岛 <small>(${D.islands.length.toLocaleString()} 段)</small>`,'#e7298a',()=>L.featureGroup(D.islands.map(a=>{const t=a[a.length-1],c=a[a.length-2];
+    return L.polyline(pairs(a.slice(0,-2)),{color:t>=50?'#7a0177':t>=5?'#e7298a':'#fbb4c9',weight:t>=5?4:2.5,opacity:.9,renderer:R}).bindTooltip(`孤岛 ${c}｜v4 经过行程 ${t<0?'<3':t}`,{sticky:true})})),true);
+  layerList(map,ctl,R,'建网时就排除的',D.L_excluded,{raw:true,w:2,dash:'3 3',colors:{'footway=sidewalk':'#636363','service=parking_aisle':'#fdbf6f','service=driveway':'#cab2d6'}});stationToggle(map,ctl,R)});
+mkMap('m3',(map,ctl,R)=>{layerList(map,ctl,R,'标准设施图层（采用结果）',D.L_fac,{w:3.5,on:Object.keys(D.L_fac),colors:FC});
+  toggle(map,ctl,`单向设施的方向箭头 <small>(${D.arrows.length.toLocaleString()})</small>`,'#000',()=>L.polyline(D.arrows.map(pairs),{color:'#000',weight:1.6,renderer:R}),true);
+  layerList(map,ctl,R,'官方 Bike Network 原始线（按 TYPE）',D.city,{raw:true,w:2,dash:'4 3'});
+  hdr(ctl,'需要检查的路段（点击查看属性）');const FCOL={city_only:'#d73027',osm_only:'#4575b4',class_conflict:'#984ea3',dir_conflict:'#ff7f00',city_on_sidepath:'#999999',city_B_on_oneway:'#1b7837'};
+  Object.entries(D.flag_names).forEach(([k,lab])=>{const items=D.flag_edges.filter(f=>f[1]==k);toggle(map,ctl,`${lab} <small>(${items.length})</small>`,FCOL[k],()=>L.featureGroup(items.map(f=>L.polyline(eg(f[0]),{color:FCOL[k],weight:6,opacity:.7}).bindPopup(f[2]))))});
+  stationToggle(map,ctl,R)});
+mkMap('m4',(map,ctl,R)=>{layerList(map,ctl,R,'单行',D.L_oneway,{w:1.5,colors:{'one-way for bicycles':'#e7298a'}});
+  layerList(map,ctl,R,'普通逆行（参考）',D.L_wrong,{w:4,colors:{'>= 3 users against a one-way street':'#fdae61'}});
+  layerList(map,ctl,R,'设施上的逆行',D.L_wrongfac,{w:5,on:Object.keys(D.L_wrongfac),colors:{'>= 3 users against a one-directional bike facility':'#d7191c'}});
+  layerList(map,ctl,R,'设施类型',D.L_fac,{w:2.5,colors:FC});toggle(map,ctl,'单向设施箭头','#000',()=>L.polyline(D.arrows.map(pairs),{color:'#000',weight:1.6,renderer:R}))});
+mkMap('m5',(map,ctl,R)=>{layerList(map,ctl,R,'每条路段的不同用户数（≥3）',D.L_volume,{colors:{'3-10':'#c6dbef','10-30':'#9ecae1','30-100':'#4292c6','100-300':'#08519c','300+':'#08306b'},widths:{'3-10':1.5,'10-30':2,'30-100':3,'100-300':4,'300+':5}});
+  hdr(ctl,'轨迹查看器');browser(map,ctl,D.trips,(c,i)=>`${c.id}. ${c.label}｜长度比 ${c.ratio}｜跳跃 ${c.jumps}`,(c,g)=>{pairs(c.gps).forEach(p=>L.circleMarker(p,{radius:2,color:'#777',weight:1,fillOpacity:.5,renderer:R}).addTo(g));
+    c.e.forEach((e,i)=>L.polyline(eg(e),{color:c.w[i]?'#d01c8b':c.f[i]?'#ff7f00':'#111',weight:3,opacity:.75}).addTo(g))},c=>`长度比 ${c.ratio}；平均偏移 ${c.off} m；跳跃 ${c.jumps}；${c.e.length} 次路段通过`)});
+mkMap('m6',(map,ctl,R)=>{const KC={0:'#111',1:'#ff7f00',2:'#1f78b4',3:'#d7191c'};hdr(ctl,'修补案例');
+  browser(map,ctl,D.repairs,(c,i)=>`${i+1}. ${c.label}（${c.len} m）`,(c,g)=>{pairs(c.gps).forEach(p=>L.circleMarker(p,{radius:2.5,color:'#777',weight:1,fillOpacity:.6}).addTo(g));
+    c.segs.forEach(([e,k])=>L.polyline(typeof e==='number'?eg(e):pairs(e),{color:KC[k],weight:k?4.5:2.5,opacity:.85,dashArray:k==3?'6 5':null}).addTo(g))},c=>`${c.label}；修补长度 ${c.len} m`);
+  layerList(map,ctl,R,'全部虚拟连接',{'virtual links':D.virtual},{raw:true,w:3,colors:{'virtual links':'#d7191c'}});
+  layerList(map,ctl,R,'不在匹配路网中的 way',Object.assign({},D.dropped,D.L_excluded),{raw:true,w:2,dash:'3 3'});
+  hdr(ctl,'热点');toggle(map,ctl,'虚拟连接热点（前 300 个 10 m 网格；圆的大小表示数量）','#6a3d9a',()=>L.layerGroup(D.hotspots.map(x=>L.circleMarker([x[0],x[1]],{radius:3+Math.sqrt(x[2])/2,color:'#6a3d9a',weight:1,fillOpacity:.45,renderer:R}).bindTooltip(`${x[2]} 处虚拟连接；附近：${x[3]}`))))});
+const subDraw=(c,g)=>{c.route.forEach(e=>L.polyline(eg(e),{color:'#7b3294',weight:5,opacity:.65}).addTo(g));c.sp.forEach(e=>L.polyline(eg(e),{color:'#000',weight:2,dashArray:'5 5'}).addTo(g));odDots(c.o,c.d,g)};
+const subInfo=c=>`${c.label}<br>${c.o} → ${c.d}`+(c.L?`；路径 ${c.L} m；直线 ${c.sl} m；绕行比 ${c.det}`:'')+'<br>紫色：子路径；黑色虚线：合法方向最短路';
+mkMap('m7',(map,ctl,R)=>{hdr(ctl,'被丢弃的含环子路径');browser(map,ctl,D.sub.filter(c=>c.label.startsWith('dropped')),(c,i)=>`${i+1}. ${c.o}→${c.d}`,subDraw,subInfo)});
+mkMap('m8',(map,ctl,R)=>{hdr(ctl,'保留的子路径');browser(map,ctl,D.sub.filter(c=>!c.label.startsWith('dropped')),(c,i)=>`${i+1}. ${c.label}｜${c.o}→${c.d}｜${c.det}`,subDraw,subInfo);stationToggle(map,ctl,R)});
+mkMap('m9',(map,ctl,R)=>{const RC=['#1f77b4','#ff7f0e','#2ca02c','#9467bd','#8c564b'];hdr(ctl,'OD（按 Indego 行程数排序）');
+  browser(map,ctl,D.ods,(c,i)=>`${c.o}→${c.d}｜Indego ${c.indego}｜${c.users} 个用户｜${(c.sl/1000).toFixed(1)} km`,(c,g)=>{c.cl.forEach((k,j)=>k.e.forEach(e=>L.polyline(eg(e),{color:RC[j],weight:2+12*k.share,opacity:.6}).bindTooltip(`路线 ${j+1}：${(100*k.share).toFixed(0)}%，${k.users} 个用户`).addTo(g)));
+    c.sp.forEach(e=>L.polyline(eg(e),{color:'#000',weight:2,dashArray:'5 5'}).addTo(g));odDots(c.o,c.d,g)},
+    c=>{const pc=v=>v==null?'':(100*v).toFixed(0)+'%';const fr=k=>`<td>${k.len}</td><td>${pc(k.fac)}</td><td>${pc(k.low)}</td><td>${pc(k.art)}</td><td>${k.gap}</td><td>${k.wf}</td>`;
+    return `共 ${c.n_cl} 条路线，显示至少 3 个用户的前 5 条<table><tr><th>路线</th><th>份额</th><th>用户</th><th>长 m</th><th>设施</th><th>低压力</th><th>无设施干道</th><th>最长无设施 m</th><th>设施逆行 m</th></tr>`+c.cl.map((k,j)=>`<tr><td><span class="sw" style="background:${RC[j]}"></span>${j+1}</td><td>${(100*k.share).toFixed(0)}%</td><td>${k.users}</td>${fr(k)}</tr>`).join('')+(c.spf?`<tr><td>最短路</td><td></td><td></td>${fr(c.spf)}</tr>`:'')+'</table>黑色虚线：合法方向最短路。设施 = 骑行方向上有设施的长度比例；低压力 = protected + buffered + trail + bike_path。'});
+  layerList(map,ctl,R,'设施类型',D.L_fac,{w:2.5,colors:FC})});
+</script></body></html>
