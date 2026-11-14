@@ -1,20 +1,28 @@
-"""Ride with GPS public-trip pipeline (Philadelphia, summers) for the thesis.
+"""Ride with GPS public-trip pipeline (Philadelphia) for the thesis.
 
 Three resumable steps, all state kept in data/rwgps/state.sqlite (gitignored):
 
   discover  Find public recorded trips (not routes) whose search footprint hits the
-            Philadelphia bbox, for summer days (06-01..08-31, America/New_York).
+            Philadelphia bbox, for the days --first-day..--last-day of each year
+            (default summer 06-01..08-31; use 01-01..12-31 for full years; days after
+            today are skipped). Windows start --init-days long (America/New_York).
+            Several discover processes may run at once (one per year range): the
+            state DB is in WAL mode.
             Uses the site's Explore search (explore.json, not robots-disallowed).
             Pages are fetched with the next_assets cursor; windows with more
             than SAFE results are split adaptively: time halves first (down to --min-window-min), then bbox
             quadrants.
-  download  Fetch each trip as TCX via the official API (/api/v1/trips/{id}.tcx),
-            gzip to data/rwgps/tcx/. Needs RWGPS_API_KEY and RWGPS_AUTH_TOKEN env
-            vars. --workers parallel threads (default 3), each with a delay;
-            honours 429/Retry-After.
-  parse     TCX -> per-year Parquet of track points (UTC time, lat, lon, ele,
-            dist), trimming --trim-m metres at both ends for privacy, plus a
-            trip-level table. Gaps > --gap-s seconds start a new segment.
+  download  Fetch each trip via the official API. --store compact (default) uses
+            /api/v1/trips/{id}.json (gzip on the wire) and keeps only time, lat, lon and elevation,
+            delta-encoded and xz-compressed (data/rwgps/trk/, ~10x smaller than
+            gzipped TCX); --store tcx fetches /api/v1/trips/{id}.tcx and keeps it gzipped (data/rwgps/tcx/).
+            Needs RWGPS_API_KEY and RWGPS_AUTH_TOKEN env vars. --workers parallel
+            threads, each with a delay; honours 429/Retry-After. --follow keeps
+            polling for newly discovered trips until no discover is running.
+  parse     Track files -> per-year Parquet of track points (UTC time, lat, lon,
+            ele, dist), trimming --trim-m metres at both ends for privacy, plus a
+            trip-level table, in --out-dir (default data/rwgps/points). Gaps >
+            --gap-s seconds start a new segment. --months restricts to months.
   status    Counts per year / download status.
   export    Write the anonymised trip index to data/rwgps/trips_index.parquet.
 
@@ -54,11 +62,13 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "data" / "rwgps"
 DB_PATH = BASE / "state.sqlite"
 TCX_DIR = BASE / "tcx"
+# compact tracks (time, lat, lon, ele; ~10 KB per trip); override with RWGPS_TRK_DIR
+TRK_DIR = Path(os.environ.get("RWGPS_TRK_DIR", BASE / "trk"))
 POINTS_DIR = BASE / "points"
 
 SITE = "https://ridewithgps.com"
 TZ = ZoneInfo("America/New_York")
-UA = "thesis-research (Philadelphia summer cycling study; RWGPS API client)"
+UA = "thesis-research (Philadelphia cycling study; RWGPS API client)"
 PAGE = 10           # explore.json fixed page size
 SAFE = 400          # windows with more results are split before paging
 COMPLETE = 0.97     # fraction of total_count that must be fetched to accept a window
@@ -81,7 +91,8 @@ TCX_NS = "{http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2}"
 # ----------------------------------------------------------------- state db
 def db() -> sqlite3.Connection:
     BASE.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(DB_PATH)
+    con = sqlite3.connect(DB_PATH, timeout=300)
+    con.execute("PRAGMA journal_mode=WAL")
     con.executescript(
         """
         CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT);
@@ -204,11 +215,14 @@ def discover(args):
         stack = []
         m0, d0 = map(int, args.first_day.split("-"))
         m1, d1 = map(int, args.last_day.split("-"))
-        d = date(year, m1, d1)
-        while d >= date(year, m0, d0):
-            t0 = datetime(d.year, d.month, d.day, tzinfo=TZ)
-            stack.append((t0, t0 + timedelta(days=1), tuple(args.bbox)))
-            d -= timedelta(days=1)
+        end = min(date(year, m1, d1) + timedelta(days=1), datetime.now(TZ).date())
+        d, wins = date(year, m0, d0), []
+        while d < end:
+            e = min(d + timedelta(days=args.init_days), end)
+            wins.append((datetime(d.year, d.month, d.day, tzinfo=TZ), datetime(e.year, e.month, e.day, tzinfo=TZ),
+                         tuple(args.bbox)))
+            d = e
+        stack = wins[::-1]
         new_total = 0
         while stack:
             t0, t1, bb = stack.pop()
@@ -259,6 +273,74 @@ def tcx_path(tid: int) -> Path:
     return TCX_DIR / f"{tid // 100000:04d}" / f"{tid}.tcx.gz"
 
 
+def trk_path(tid: int) -> Path:
+    return TRK_DIR / f"{tid // 100000:04d}" / f"{tid}.trk.xz"
+
+
+TRK_MAGIC = b"RWT1"
+ELE_NA = -999999
+
+
+def tcx_points(xml_bytes: bytes):
+    """(t_utc, lat, lon, ele, dist) for trackpoints with time and position, sorted by time."""
+    import io
+    pts = []
+    for _, el in ET.iterparse(io.BytesIO(xml_bytes), events=("end",)):
+        if el.tag != TCX_NS + "Trackpoint":
+            continue
+        t = el.findtext(TCX_NS + "Time")
+        la = el.findtext(f"{TCX_NS}Position/{TCX_NS}LatitudeDegrees")
+        lo = el.findtext(f"{TCX_NS}Position/{TCX_NS}LongitudeDegrees")
+        if t and la and lo:
+            ele = el.findtext(TCX_NS + "AltitudeMeters")
+            pts.append((datetime.fromisoformat(t.replace("Z", "+00:00")), float(la), float(lo),
+                        float(ele) if ele else None, None))
+        el.clear()
+    pts.sort(key=lambda p: p[0])
+    return pts
+
+
+def encode_trk(pts) -> bytes:
+    """Columns: unix seconds, lat*1e6, lon*1e6, ele*10 -> int64, delta-encoded, int32 if it fits, xz."""
+    import lzma
+    import numpy as np
+    a = np.array([[round(p[0].timestamp()), round(p[1] * 1e6), round(p[2] * 1e6),
+                   ELE_NA if p[3] is None else round(p[3] * 10)] for p in pts], dtype=np.int64).reshape(-1, 4)
+    d = np.diff(a, axis=0, prepend=np.zeros((1, 4), np.int64))
+    wide = int(np.abs(d[1:]).max(initial=0) >= 2 ** 31)
+    head = TRK_MAGIC + np.array([len(a), wide], np.int64).tobytes() + d[0].tobytes()
+    body = (d[1:] if wide else d[1:].astype(np.int32)).T.copy().tobytes()
+    return head + lzma.compress(body, preset=6)
+
+
+def decode_trk(b: bytes):
+    import lzma
+    import numpy as np
+    from datetime import timezone
+    assert b[:4] == TRK_MAGIC
+    n, wide = np.frombuffer(b[4:20], np.int64)
+    first = np.frombuffer(b[20:52], np.int64)
+    body = np.frombuffer(lzma.decompress(b[52:]), np.int64 if wide else np.int32).astype(np.int64)
+    d = np.vstack([first[None, :], body.reshape(4, int(n) - 1).T]) if n > 1 else first[None, :]
+    a = np.cumsum(d, axis=0)
+    return [(datetime.fromtimestamp(int(t), timezone.utc), la / 1e6, lo / 1e6, None if e == ELE_NA else e / 10, None)
+            for t, la, lo, e in a]
+
+
+def track_exists(tid: int):
+    for p in (trk_path(tid), tcx_path(tid)):
+        if p.exists():
+            return p
+    return None
+
+
+def read_track(tid: int):
+    p = trk_path(tid)
+    if p.exists():
+        return decode_trk(p.read_bytes())
+    return read_tcx(tcx_path(tid))
+
+
 def keep_for_download(meta: dict, args) -> bool:
     if not meta.get("is_gps") or meta.get("is_stationary"):
         return False
@@ -268,16 +350,49 @@ def keep_for_download(meta: dict, args) -> bool:
     return True
 
 
-def fetch_tcx(tid: int, hdr: dict, local, delay: float):
+def fetch_tcx(tid: int, hdr: dict, local, delay: float, store: str = "compact"):
     """Worker: download one trip. Each thread keeps its own Http session."""
     if not hasattr(local, "http"):
         local.http = Http(delay)
-    p = tcx_path(tid)
+    if store == "compact":
+        # JSON is served gzip-compressed (~25x fewer bytes on the wire than the uncompressed TCX);
+        # only t, x, y, e of the track points are kept, every other field is dropped
+        r = local.http.get(f"{SITE}/api/v1/trips/{tid}.json", headers=hdr)
+        if r.status_code == 200:
+            try:
+                tp = r.json().get("trip", {}).get("track_points") or []
+            except ValueError:
+                return tid, "error", -1, None
+            from datetime import timezone
+            pts = sorted(((datetime.fromtimestamp(q["t"], timezone.utc), q["y"], q["x"], q.get("e"), None)
+                          for q in tp if "x" in q and "y" in q and "t" in q), key=lambda z: z[0])
+            if not pts:
+                return tid, "empty", r.status_code, 0
+            p = trk_path(tid)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            tmp = p.with_name(p.name + f".{threading.get_ident()}.tmp")
+            tmp.write_bytes(encode_trk(pts))
+            tmp.replace(p)
+            return tid, "ok", r.status_code, p.stat().st_size
+        if r.status_code in (403, 404, 410):
+            return tid, "gone", r.status_code, None
+        return tid, "error", r.status_code, None
     r = local.http.get(f"{SITE}/api/v1/trips/{tid}.tcx", headers=hdr)
     if r.status_code == 200 and b"<TrainingCenterDatabase" in r.content[:2000]:
+        if store == "compact":
+            p = trk_path(tid)
+            try:
+                pts = tcx_points(r.content)
+            except ET.ParseError:
+                return tid, "error", -1, None
+            if not pts:
+                return tid, "empty", r.status_code, 0
+            data = encode_trk(pts)
+        else:
+            p, data = tcx_path(tid), gzip.compress(r.content, 6)
         p.parent.mkdir(parents=True, exist_ok=True)
         tmp = p.with_name(p.name + f".{threading.get_ident()}.tmp")
-        tmp.write_bytes(gzip.compress(r.content, 6))
+        tmp.write_bytes(data)
         tmp.replace(p)
         return tid, "ok", r.status_code, p.stat().st_size
     if r.status_code in (403, 404, 410):
@@ -286,22 +401,50 @@ def fetch_tcx(tid: int, hdr: dict, local, delay: float):
 
 
 def download(args):
+    cred = BASE / "credentials.env"        # optional, gitignored (data/): lines KEY=VALUE
+    if cred.exists():
+        for line in cred.read_text(encoding="utf-8").splitlines():
+            k, _, v = line.strip().partition("=")
+            if k in ("RWGPS_API_KEY", "RWGPS_AUTH_TOKEN") and v and not os.environ.get(k):
+                os.environ[k] = v.strip().strip('"')
     key, tok = os.environ.get("RWGPS_API_KEY"), os.environ.get("RWGPS_AUTH_TOKEN")
     if not key or not tok:
-        sys.exit("Set RWGPS_API_KEY and RWGPS_AUTH_TOKEN environment variables first.")
-    con = db()
+        sys.exit("Set RWGPS_API_KEY and RWGPS_AUTH_TOKEN (environment or data/rwgps/credentials.env) first.")
     hdr = {"x-rwgps-api-key": key, "x-rwgps-auth-token": tok}
+    while True:
+        n = download_pass(args, hdr)
+        if not args.follow:
+            break
+        if n == 0 and not discover_running():
+            print("no pending trips and no discover running: done", flush=True)
+            break
+        if n == 0:
+            time.sleep(300)
+
+
+def discover_running() -> bool:
+    """A discover process touched the windows table in the last 20 minutes."""
+    con = db()
+    last = con.execute("SELECT MAX(updated_at) FROM windows").fetchone()[0]
+    return bool(last) and datetime.now(TZ) - datetime.fromisoformat(last) < timedelta(minutes=20)
+
+
+def download_pass(args, hdr) -> int:
+    con = db()
     q = "SELECT trip_id, meta_json FROM trips WHERE dl_status IN ('pending','error')"
     if args.years:
         q += f" AND summer_year IN ({','.join(str(int(y)) for y in args.years)})"
+    if args.shard:
+        i, n = map(int, args.shard.split("/"))
+        q += f" AND trip_id % {n} = {i}"          # disjoint work for parallel download processes
     q += " ORDER BY departed_local"
     todo = []
     for tid, mj in con.execute(q).fetchall():
         if not keep_for_download(json.loads(mj), args):
             con.execute("UPDATE trips SET dl_status='skipped', dl_at=? WHERE trip_id=?", (now(), tid))
             continue
-        p = tcx_path(tid)
-        if p.exists():
+        p = track_exists(tid)
+        if p:
             con.execute("UPDATE trips SET dl_status='ok', dl_bytes=?, dl_at=? WHERE trip_id=?",
                         (p.stat().st_size, now(), tid))
             continue
@@ -314,7 +457,7 @@ def download(args):
     local, done, t_start = threading.local(), 0, time.monotonic()
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         it = iter(todo)
-        pending = {ex.submit(fetch_tcx, t, hdr, local, args.delay) for t in islice(it, args.workers * 2)}
+        pending = {ex.submit(fetch_tcx, t, hdr, local, args.delay, args.store) for t in islice(it, args.workers * 2)}
         while pending:
             finished, pending = wait(pending, return_when=FIRST_COMPLETED)
             for fut in finished:
@@ -332,8 +475,9 @@ def download(args):
                           f"{rate:.2f}/s  eta {eta_h:.1f} h", flush=True)
             con.commit()
             for t in islice(it, len(finished)):
-                pending.add(ex.submit(fetch_tcx, t, hdr, local, args.delay))
-    print(f"download finished: {done} requests this run", flush=True)
+                pending.add(ex.submit(fetch_tcx, t, hdr, local, args.delay, args.store))
+    print(f"download pass finished: {done} requests", flush=True)
+    return len(todo)
 
 
 # ----------------------------------------------------------------- parse
@@ -397,20 +541,23 @@ def parse(args):
         ("t_utc", pa.timestamp("s", tz="UTC")), ("lat", pa.float64()), ("lon", pa.float64()),
         ("ele_m", pa.float32()), ("dist_m", pa.float32()), ("in_city_bbox", pa.bool_()),
     ])
-    POINTS_DIR.mkdir(parents=True, exist_ok=True)
+    out_dir = Path(args.out_dir) if args.out_dir else POINTS_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
     years = args.years or [r[0] for r in con.execute(
         "SELECT DISTINCT summer_year FROM trips WHERE dl_status='ok' ORDER BY 1")]
     for year in years:
         rows = con.execute("SELECT trip_id, user_hash, departed_local, meta_json FROM trips "
                            "WHERE dl_status='ok' AND summer_year=? ORDER BY trip_id", (year,)).fetchall()
+        if args.months:
+            rows = [r for r in rows if int(r[2][5:7]) in args.months]
         if not rows:
             continue
-        out_pts = POINTS_DIR / f"points_{year}.parquet"
+        out_pts = out_dir / f"points_{year}.parquet"
         writer = pq.ParquetWriter(out_pts.with_suffix(".tmp"), schema, compression="zstd")
         summary, buf = [], {f.name: [] for f in schema}
         for k, (tid, uh, dep, mj) in enumerate(rows, 1):
             try:
-                pts = read_tcx(tcx_path(tid))
+                pts = read_track(tid)
             except Exception as e:  # corrupt file: mark and continue
                 print(f"  parse error trip {tid}: {e!r}", flush=True)
                 continue
@@ -443,7 +590,7 @@ def parse(args):
         writer.close()
         out_pts.with_suffix(".tmp").replace(out_pts)
         import pandas as pd
-        pd.DataFrame(summary).to_parquet(POINTS_DIR / f"trips_{year}.parquet", index=False)
+        pd.DataFrame(summary).to_parquet(out_dir / f"trips_{year}.parquet", index=False)
         print(f"== {year}: {len(summary)} trips -> {out_pts.name}", flush=True)
 
 
@@ -454,7 +601,7 @@ def status(args):
     for row in con.execute(
         """SELECT summer_year, COUNT(*),
            SUM(dl_status='ok'), SUM(dl_status='pending'), SUM(dl_status='skipped'),
-           SUM(dl_status='gone'), SUM(dl_status='error')
+           SUM(dl_status='gone'), SUM(dl_status='error') + SUM(dl_status='empty')
            FROM trips GROUP BY summer_year ORDER BY 1"""):
         print("  ".join(str(v) for v in row))
     w = con.execute("SELECT status, COUNT(*), SUM(total), SUM(fetched) FROM windows GROUP BY status").fetchall()
@@ -489,14 +636,20 @@ def main():
     p.add_argument("--min-bbox-deg", type=float, default=0.02)
     p.add_argument("--first-day", default="06-01", help="MM-DD, default summer start")
     p.add_argument("--last-day", default="08-31", help="MM-DD, default summer end")
+    p.add_argument("--init-days", type=int, default=1, help="initial window length in days (split when busy)")
     p = sub.add_parser("download"); common(p, 1.5)
     p.add_argument("--limit", type=int, default=0, help="max API requests this run (0 = all)")
     p.add_argument("--workers", type=int, default=3, help="concurrent downloads")
     p.add_argument("--all-activities", dest="cycling_only", action="store_false")
+    p.add_argument("--store", choices=["compact", "tcx"], default="compact")
+    p.add_argument("--follow", action="store_true", help="keep polling while discover runs")
+    p.add_argument("--shard", default=None, help="i/n: only trips with trip_id %% n == i (run n processes)")
     p = sub.add_parser("parse"); common(p, 0)
     p.add_argument("--trim-m", type=float, default=200.0, help="privacy trim at each end")
     p.add_argument("--gap-s", type=float, default=300.0, help="new segment after this gap")
     p.add_argument("--min-points", type=int, default=30)
+    p.add_argument("--out-dir", default=None, help="default data/rwgps/points (summer 2026 analysis files)")
+    p.add_argument("--months", type=int, nargs="*", default=None)
     sub.add_parser("status"); sub.add_parser("export")
 
     a = ap.parse_args()

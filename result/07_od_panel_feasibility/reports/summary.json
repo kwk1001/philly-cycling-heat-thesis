@@ -1,0 +1,387 @@
+{
+ "trips_eligible": 9390029,
+ "trips_unmatched_site": 2638,
+ "summer_scale": {
+  "2019": {
+   "trips": 235911,
+   "physical_sites": 139,
+   "directed_od_physical": 13948,
+   "trips_per_od": 16.91
+  },
+  "2022": {
+   "trips": 269171,
+   "physical_sites": 183,
+   "directed_od_physical": 21423,
+   "trips_per_od": 12.56
+  },
+  "2025": {
+   "trips": 394014,
+   "physical_sites": 282,
+   "directed_od_physical": 41263,
+   "trips_per_od": 9.55
+  },
+  "2026": {
+   "trips": 505599,
+   "physical_sites": 324,
+   "directed_od_physical": 51273,
+   "trips_per_od": 9.86
+  }
+ },
+ "check_2025_1to5": {
+  "1–9 月|od|electric": 54.5,
+  "1–9 月|od|standard": 62.2,
+  "1–9 月|od_id|electric": 54.5,
+  "1–9 月|od_id|standard": 62.2,
+  "全年|od|electric": 50.8,
+  "全年|od|standard": 59.4,
+  "全年|od_id|electric": 50.8,
+  "全年|od_id|standard": 59.4
+ },
+ "summer_conc": {
+  "2025 | electric": {
+   "ods": 36166,
+   "trips": 252980,
+   "od_share_for_50pct_trips": 0.116,
+   "od_share_for_80pct_trips": 0.347,
+   "trip_share_od_le5": 0.207,
+   "od_share_le5": 0.663,
+   "ods_ge_92": 56,
+   "trip_share_ods_ge_92": 0.028
+  },
+  "2025 | standard": {
+   "ods": 27338,
+   "trips": 141034,
+   "od_share_for_50pct_trips": 0.125,
+   "od_share_for_80pct_trips": 0.374,
+   "trip_share_od_le5": 0.295,
+   "od_share_le5": 0.736,
+   "ods_ge_92": 11,
+   "trip_share_ods_ge_92": 0.009
+  },
+  "2026 | electric": {
+   "ods": 46523,
+   "trips": 369721,
+   "od_share_for_50pct_trips": 0.112,
+   "od_share_for_80pct_trips": 0.331,
+   "trip_share_od_le5": 0.174,
+   "od_share_le5": 0.634,
+   "ods_ge_92": 110,
+   "trip_share_ods_ge_92": 0.037
+  },
+  "2026 | standard": {
+   "ods": 30669,
+   "trips": 135878,
+   "od_share_for_50pct_trips": 0.133,
+   "od_share_for_80pct_trips": 0.4,
+   "trip_share_od_le5": 0.357,
+   "od_share_le5": 0.774,
+   "ods_ge_92": 7,
+   "trip_share_ods_ge_92": 0.005
+  }
+ },
+ "zeros_2025": {
+  "物理 OD | 日×时段": 0.981,
+  "物理 OD | 日": 0.915,
+  "物理 OD | 周": 0.658,
+  "物理 OD | 夏季": 0.0,
+  "1 km 分区 OD | 日×时段": 0.914,
+  "1 km 分区 OD | 日": 0.767,
+  "1 km 分区 OD | 周": 0.501,
+  "1 km 分区 OD | 夏季": 0.0,
+  "出发站点 | 日×时段": 0.317,
+  "出发站点 | 日": 0.07,
+  "出发站点 | 周": 0.029,
+  "出发站点 | 夏季": 0.0,
+  "全系统 | 日×时段": 0.0,
+  "全系统 | 日": 0.0,
+  "全系统 | 周": 0.0,
+  "全系统 | 夏季": 0.0
+ },
+ "P90_threshold_c": 34.4,
+ "heat_days": {
+  "2016": {
+   "H90_days": 38,
+   "H95_days": 11,
+   "HI100_days": 8,
+   "H90_raw_ratio": 0.93,
+   "H95_raw_ratio": 0.873
+  },
+  "2017": {
+   "H90_days": 21,
+   "H95_days": 3,
+   "HI100_days": 2,
+   "H90_raw_ratio": 0.94,
+   "H95_raw_ratio": 0.956
+  },
+  "2018": {
+   "H90_days": 25,
+   "H95_days": 6,
+   "HI100_days": 4,
+   "H90_raw_ratio": 0.905,
+   "H95_raw_ratio": 0.827
+  },
+  "2019": {
+   "H90_days": 30,
+   "H95_days": 5,
+   "HI100_days": 6,
+   "H90_raw_ratio": 0.892,
+   "H95_raw_ratio": 0.791
+  },
+  "2020": {
+   "H90_days": 36,
+   "H95_days": 7,
+   "HI100_days": 4,
+   "H90_raw_ratio": 0.964,
+   "H95_raw_ratio": 0.918
+  },
+  "2021": {
+   "H90_days": 34,
+   "H95_days": 6,
+   "HI100_days": 11,
+   "H90_raw_ratio": 0.953,
+   "H95_raw_ratio": 0.931
+  },
+  "2022": {
+   "H90_days": 43,
+   "H95_days": 9,
+   "HI100_days": 8,
+   "H90_raw_ratio": 0.946,
+   "H95_raw_ratio": 0.888
+  },
+  "2023": {
+   "H90_days": 17,
+   "H95_days": 2,
+   "HI100_days": 2,
+   "H90_raw_ratio": 1.003,
+   "H95_raw_ratio": 0.98
+  },
+  "2024": {
+   "H90_days": 30,
+   "H95_days": 14,
+   "HI100_days": 11,
+   "H90_raw_ratio": 0.909,
+   "H95_raw_ratio": 0.891
+  },
+  "2025": {
+   "H90_days": 36,
+   "H95_days": 8,
+   "HI100_days": 15,
+   "H90_raw_ratio": 0.951,
+   "H95_raw_ratio": 0.884
+  },
+  "2026": {
+   "H90_days": 34,
+   "H95_days": 8,
+   "HI100_days": 12,
+   "H90_raw_ratio": 0.974,
+   "H95_raw_ratio": 0.917
+  }
+ },
+ "ident_H90_all": {
+  "物理 OD | 2026": {
+   "stable_units": 48112,
+   "units_detect_30%": 0,
+   "last_year_trip_share_detect_30%": 0.0,
+   "last_year_trip_share_detect_20%": 0.0
+  },
+  "物理 OD | 2025–26": {
+   "stable_units": 28317,
+   "units_detect_30%": 6,
+   "last_year_trip_share_detect_30%": 0.003,
+   "last_year_trip_share_detect_20%": 0.0
+  },
+  "物理 OD | 2024–26": {
+   "stable_units": 19860,
+   "units_detect_30%": 35,
+   "last_year_trip_share_detect_30%": 0.012,
+   "last_year_trip_share_detect_20%": 0.0
+  },
+  "物理 OD | 2022–26": {
+   "stable_units": 8301,
+   "units_detect_30%": 128,
+   "last_year_trip_share_detect_30%": 0.032,
+   "last_year_trip_share_detect_20%": 0.001
+  },
+  "物理 OD | 2019–26": {
+   "stable_units": 4120,
+   "units_detect_30%": 247,
+   "last_year_trip_share_detect_30%": 0.04,
+   "last_year_trip_share_detect_20%": 0.003
+  },
+  "1 km 分区 OD | 2026": {
+   "stable_units": 5759,
+   "units_detect_30%": 279,
+   "last_year_trip_share_detect_30%": 0.585,
+   "last_year_trip_share_detect_20%": 0.3
+  },
+  "1 km 分区 OD | 2025–26": {
+   "stable_units": 4043,
+   "units_detect_30%": 418,
+   "last_year_trip_share_detect_30%": 0.679,
+   "last_year_trip_share_detect_20%": 0.415
+  },
+  "1 km 分区 OD | 2024–26": {
+   "stable_units": 3255,
+   "units_detect_30%": 526,
+   "last_year_trip_share_detect_30%": 0.738,
+   "last_year_trip_share_detect_20%": 0.501
+  },
+  "1 km 分区 OD | 2022–26": {
+   "stable_units": 2170,
+   "units_detect_30%": 651,
+   "last_year_trip_share_detect_30%": 0.78,
+   "last_year_trip_share_detect_20%": 0.581
+  },
+  "1 km 分区 OD | 2019–26": {
+   "stable_units": 1593,
+   "units_detect_30%": 729,
+   "last_year_trip_share_detect_30%": 0.796,
+   "last_year_trip_share_detect_20%": 0.642
+  },
+  "出发站点 | 2026": {
+   "stable_units": 324,
+   "units_detect_30%": 218,
+   "last_year_trip_share_detect_30%": 0.915,
+   "last_year_trip_share_detect_20%": 0.687
+  },
+  "出发站点 | 2025–26": {
+   "stable_units": 275,
+   "units_detect_30%": 227,
+   "last_year_trip_share_detect_30%": 0.884,
+   "last_year_trip_share_detect_20%": 0.764
+  },
+  "出发站点 | 2024–26": {
+   "stable_units": 237,
+   "units_detect_30%": 215,
+   "last_year_trip_share_detect_30%": 0.832,
+   "last_year_trip_share_detect_20%": 0.786
+  },
+  "出发站点 | 2022–26": {
+   "stable_units": 154,
+   "units_detect_30%": 152,
+   "last_year_trip_share_detect_30%": 0.608,
+   "last_year_trip_share_detect_20%": 0.595
+  },
+  "出发站点 | 2019–26": {
+   "stable_units": 104,
+   "units_detect_30%": 104,
+   "last_year_trip_share_detect_30%": 0.454,
+   "last_year_trip_share_detect_20%": 0.448
+  }
+ },
+ "rw_cov": {
+  "2016": {
+   "share_users_ge1": 0.271,
+   "share_users_ge3": 0.138,
+   "share_users_ge5": 0.087,
+   "share_users_ge10": 0.041
+  },
+  "2017": {
+   "share_users_ge1": 0.32,
+   "share_users_ge3": 0.171,
+   "share_users_ge5": 0.111,
+   "share_users_ge10": 0.055
+  },
+  "2018": {
+   "share_users_ge1": 0.356,
+   "share_users_ge3": 0.2,
+   "share_users_ge5": 0.134,
+   "share_users_ge10": 0.067
+  },
+  "2019": {
+   "share_users_ge1": 0.322,
+   "share_users_ge3": 0.182,
+   "share_users_ge5": 0.124,
+   "share_users_ge10": 0.064
+  },
+  "2020": {
+   "share_users_ge1": 0.365,
+   "share_users_ge3": 0.218,
+   "share_users_ge5": 0.151,
+   "share_users_ge10": 0.085
+  },
+  "2021": {
+   "share_users_ge1": 0.358,
+   "share_users_ge3": 0.214,
+   "share_users_ge5": 0.148,
+   "share_users_ge10": 0.083
+  },
+  "2022": {
+   "share_users_ge1": 0.39,
+   "share_users_ge3": 0.232,
+   "share_users_ge5": 0.16,
+   "share_users_ge10": 0.09
+  },
+  "2023": {
+   "share_users_ge1": 0.445,
+   "share_users_ge3": 0.258,
+   "share_users_ge5": 0.177,
+   "share_users_ge10": 0.101
+  },
+  "2024": {
+   "share_users_ge1": 0.474,
+   "share_users_ge3": 0.274,
+   "share_users_ge5": 0.186,
+   "share_users_ge10": 0.107
+  },
+  "2025": {
+   "share_users_ge1": 0.502,
+   "share_users_ge3": 0.28,
+   "share_users_ge5": 0.186,
+   "share_users_ge10": 0.104
+  },
+  "2026": {
+   "share_users_ge1": 0.556,
+   "share_users_ge3": 0.311,
+   "share_users_ge5": 0.209,
+   "share_users_ge10": 0.121
+  }
+ },
+ "rw_cov_2026_breakdown": {
+  "bike_type=electric": 0.3,
+  "bike_type=standard": 0.341,
+  "band=00–06": 0.256,
+  "band=06–10": 0.283,
+  "band=10–15": 0.322,
+  "band=15–19": 0.322,
+  "band=19–24": 0.317,
+  "H90=False": 0.311,
+  "H90=True": 0.311
+ },
+ "overlap_ident30_rw3": 0.019,
+ "overlap_ident50_rw3": 0.085,
+ "ident30_2026_share": 0.031,
+ "persist_to_2026_ge10": {
+  "2016": 0.09,
+  "2017": 0.127,
+  "2018": 0.143,
+  "2019": 0.157,
+  "2020": 0.178,
+  "2021": 0.215,
+  "2022": 0.253,
+  "2023": 0.347,
+  "2024": 0.454,
+  "2025": 0.532,
+  "2026": 0.773
+ },
+ "persist_to_2026_sites": {
+  "2016": 0.108,
+  "2017": 0.154,
+  "2018": 0.19,
+  "2019": 0.209,
+  "2020": 0.261,
+  "2021": 0.318,
+  "2022": 0.376,
+  "2023": 0.566,
+  "2024": 0.714,
+  "2025": 0.831,
+  "2026": 1.0
+ },
+ "tiers": {
+  "层级 1：全系统": 1.0,
+  "层级 2：可比较 OD（物理 OD，2022–26，可检测 30%）": 0.031,
+  "层级 2'：1 km 分区 OD，2022–26，可检测 30%": 0.78,
+  "层级 3：RWGPS ≥3 用户": 0.311,
+  "层级 2 ∩ 层级 3": 0.019
+ }
+}
