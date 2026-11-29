@@ -439,8 +439,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .method-columns h3{font-size:22px;margin:9px 0 6px}
 .method-columns p{font-size:16px;line-height:1.29;margin:0}
 .method-columns p+p{margin-top:7px}
-.method-tag{display:inline-block;padding:3px 6px;border:1px solid #afc5d3;color:#234e69;background:#faffff;font-size:12px;font-weight:750;line-height:1.18}
-.method-tag.proposed{background:#fff1df;border-color:#e0bd91;color:#744818}
 .method-compare img,.matching-figure img{width:100%;height:auto;display:block}
 .method-compare,.matching-figure{margin-top:16px}
 .method-compare figcaption,.matching-figure figcaption{margin-top:5px}
@@ -452,9 +450,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .trajectory-labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-inline:13px;margin:13px 0 0}
 .trajectory-labels strong{display:block;font-size:18px;color:var(--blue-deep)}
 .trajectory-labels span{display:block;font-size:14px;color:var(--muted)}
-.anchor-results{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,.62fr));align-items:center;gap:12px;margin-top:15px;padding:10px 15px;background:#ecf4f8;font-size:15px}
-.anchor-results p{margin:0;line-height:1.25}
-.anchor-results b{display:block;font-size:22px;color:var(--blue-deep)}
 .choice-detail{margin-top:16px}
 .choice-detail .route-list{font-size:16px}
 .choice-detail .route-list th,.choice-detail .route-list td{padding:10px 8px}
@@ -484,8 +479,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .design-input::after,.design-node::after,.design-node.demand::before{display:none}
  .choice-detail .figure img{height:auto}
  .trajectory-labels{gap:5px;padding:0}
- .anchor-results{grid-template-columns:repeat(3,minmax(0,1fr))}
- .anchor-results>p:first-child{grid-column:1/-1}
  .utility-compact .formula,.priority-calculation .formula.effect{font-size:20px;overflow-wrap:anywhere}
 }
 
@@ -531,24 +524,16 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .rq1-fit{margin-top:18px}
  .rq1-terms>div{grid-template-columns:83px minmax(0,1fr);gap:8px}
 }
-.pilot-environment .attribute-image{height:179px}
 #rq3-overview .method-columns img{height:181px}
 #rq3-overview .method-columns article:last-child img{object-position:center 44%}
-.pooled-result{margin-top:10px}
 .choices-pilot th,.choices-pilot td{text-align:right}
 .choices-pilot th:first-child,.choices-pilot td:first-child{text-align:left}
-.choice-map-caption{font-size:14px}
 .choice-dot{display:inline-block;width:13px;height:4px;vertical-align:middle;margin-right:4px;background:#2869a5}
 .choice-dot.shortest{background:#b46b25}
 .choice-dot.facilities{background:#78539b}
 .choice-dot.generated{background:#167e71}
 .formula-layout h3{margin-bottom:10px}
 .formula-layout article{display:flex;flex-direction:column;min-height:125px}
-.pilot-model{margin:17px 0 0;padding:13px 15px;background:#edf5f0;border:1px solid #d0e2d6}
-.pilot-model h3{font-size:20px;margin:0 0 7px}
-.pilot-model>div{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.pilot-model p{font-size:17px;line-height:1.26;margin:0}
-.pilot-model small{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 .map-headings,.pilot-layer-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
 .map-headings{margin-top:16px}
 .map-headings h3{font-size:17px;text-align:center;margin:0 0 4px}
@@ -564,7 +549,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .rq-divider h2{font-size:clamp(34px,9vw,49px)}
  .rq-divider h2 span{font-size:18px}
  .rq-divider p{font-size:22px}
- .pilot-model>div,.scenario-math{grid-template-columns:minmax(0,1fr)}
+ .scenario-math{grid-template-columns:minmax(0,1fr)}
  .formula-layout article{min-height:0}
  .map-headings,.pilot-layer-notes{gap:8px}
  .map-headings h3{font-size:13px}
@@ -581,6 +566,60 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 @media(max-width:720px) and (orientation:portrait){
  .formula-layout .equation{margin:4px auto 0}
  .scenario-math .equation{justify-self:start}
+}
+.rq2-model-grid{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:34px;margin-top:22px}
+.rq2-model-grid h3,.matching-coverage h3,.rq2-choice-detail h3,.rq2-recap-flow h3{font-size:21px;color:var(--blue-deep)}
+.rq2-equation{min-height:94px;margin:8px 0 11px}
+.rq2-equation .eq-route-probability{width:169px}
+.rq2-estimation-label{font-size:16px;line-height:1.25;margin:0 0 12px}
+.rq2-terms{gap:8px}
+.rq2-terms>div{grid-template-columns:72px minmax(0,1fr)}
+.rq2-terms dt{font-family:Georgia,serif}
+.rq2-terms sub,.rq2-model-sample sub{font-size:.72em;line-height:0}
+.rq2-reading p{font-size:17px;line-height:1.3;margin:0 0 11px}
+.rq2-model-sample{font-size:17px;line-height:1.3;background:#edf5f4;border-left:3px solid #438579;padding:12px 15px;margin:16px 0 0}
+.rq2-comparison{margin-top:23px}
+.rq2-graphic-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;text-align:center;margin-bottom:10px}
+.rq2-graphic-labels h3{font-size:19px;color:var(--blue-deep);line-height:1.18;margin:0}
+.matching-coverage{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px;margin-top:17px}
+.matching-coverage article{padding:13px 15px}
+.historical-coverage{background:#eaf4f1;border-left:4px solid #438579}
+.matching-radius{background:#edf4fa}
+.matching-coverage h3{font-size:19px;margin:0 0 5px}
+.matching-coverage p{font-size:16px;line-height:1.26;margin:0}
+.historical-coverage p strong{font-size:25px;color:#205e58}
+.matching-radius dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}
+.matching-radius dl div{display:flex;align-items:baseline;gap:7px}
+.matching-radius dt{font-size:14px;color:var(--muted);white-space:nowrap}
+.matching-radius dd{font-size:18px;font-weight:750;color:var(--blue-deep);margin:0}
+.rq2-attributes{gap:20px;margin-top:25px}
+.rq2-attributes article{padding:14px 15px 19px}
+.rq2-attributes .attribute-image{height:203px}
+.rq2-attributes h3{font-size:22px;margin:16px 0 10px}
+.rq2-attributes ul{padding-inline-start:20px;margin:0;font-size:17px;line-height:1.3}
+.rq2-attributes li+li{margin-top:8px}
+.rq2-attribute-note{margin-top:18px}
+.rq2-choice-purpose{font-size:20px;line-height:1.27;color:var(--muted);margin:13px 0 0}
+.content-split.rq2-choice-detail{grid-template-columns:minmax(0,47fr) minmax(0,53fr);gap:24px;margin-top:20px}
+.rq2-choice-detail .figure img{height:auto;max-height:300px;object-position:left center}
+.rq2-choice-table :is(th,td){padding:9px 7px;font-size:15px;line-height:1.23}
+.rq2-choice-table tbody th{font-weight:750;color:var(--ink)}
+.rq2-choice-table tbody td{white-space:nowrap}
+.rq2-choice-table small{display:block;margin:3px 0 0;font-size:14px;line-height:1.2;font-weight:400;color:var(--muted)}
+.rq2-choice-next{margin-top:18px}
+.rq2-recap-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.rq2-recap-flow article{background:#edf5f4;border-top:3px solid #438579;padding:14px 16px}
+.rq2-recap-flow h3{margin-bottom:7px}
+.rq2-recap-flow p{font-size:17px;line-height:1.3;margin:0}
+.rq2-recap-equations article{min-height:144px}
+.rq2-recap-equations .eq-route-probability{width:179px}
+#rq2-recap .foot::after{margin-inline-start:auto}
+@media(max-width:720px) and (orientation:portrait){
+ .rq2-model-grid,.matching-coverage,.content-split.rq2-choice-detail,.rq2-recap-flow{grid-template-columns:minmax(0,1fr);gap:16px}
+ .rq2-graphic-labels h3{font-size:12px}
+ .matching-radius dl div{display:block}
+ .rq2-choice-table th,.rq2-choice-table td{padding-inline:4px;font-size:13px}
+ .rq2-choice-table small{font-size:12px}
 }
 </style>
 </head>
@@ -820,8 +859,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     </div>
     <figure class="figure indego-flow">
       <h3>Net arrivals by census tract</h3>
-      <img src="assets/rq1-net-flows.webp" width="963" height="998" alt="Philadelphia census tracts colored teal for net bike-share inflows and orange for net outflows, with gray tracts outside the active service footprint.">
-      <figcaption>Arrivals minus departures at mapped stations, June to August 2026.</figcaption>
+      <img src="assets/rq1-net-flows.webp?v=2" width="963" height="998" alt="Philadelphia census tracts colored teal for net bike-share inflows and orange for net outflows, with small dots marking active Indego station locations.">
+      <figcaption>Arrivals minus departures, June to August 2026. Dots mark active Indego station locations.</figcaption>
     </figure>
     <div class="indego-temporal">
       <figure class="figure">
@@ -876,100 +915,145 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>To what extent do thermally favorable alternatives align with cyclists’ estimated route-choice preferences, and how do travel time and cycling conditions shape their relative attractiveness?</p></aside>
 </section>
 
-<section class="slide" id="rq2-overview" data-time="39" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-overview-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">1 of 5 · Data sources</span></div>
-  <h2 class="new-title" id="rq2-overview-h">Bridging the Gap Between Demand and Trajectories</h2>
- <div class="two-samples">
-  <div><h3>Indego</h3><p>Large-scale station-to-station demand. Trips have endpoints and departure times.</p></div>
-  <div><h3>Ride with GPS (RWGPS)</h3><p>Detailed Global Positioning System (GPS) trajectories from a selective sample.</p></div>
- </div>
- <figure class="figure method-compare">
-  <img src="assets/pilot-sample-comparison.webp" alt="Summer 2026 maps compare Indego trip endpoints with distinct Ride with GPS users within 150 meters of stations. The hourly curves show the Ride with GPS profile skewed earlier and Indego peaking in late afternoon." >
-  <figcaption>Summer 2026 pilot. The right chart shows within-sample shares. Nearby Ride with GPS users are counted within 150 m of each station.</figcaption>
- </figure>
- <p class="compact-detail"><strong>Match on station pairs.</strong> Ask which recorded rides pass near the same two stations in travel order, and where those matches cover existing Indego trips.</p>
-  <footer class="foot"><span class="sources"><a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/tables/station_rwgps_vs_indego.csv">Station-level comparison</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/tables/hourly_profiles.csv">Hourly profiles</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/reports/findings_and_limitations.md">Trajectory audit</a></span></footer>
-  <aside class="speaker"><p>The samples answer different questions. Indego gives the number and timing of trips that start and end at docks. Ride with GPS gives the path followed, with its own geographic and hourly distribution. The station maps compare distinct nearby app users with trip endpoints, and the size scales are separate. The hourly curves compare the distribution within each sample. Matching defines comparable station pairs. Transferring estimated preferences between samples remains an assumption and will be tested using observable trip characteristics.</p></aside>
-</section>
-
-<section class="slide" id="rq2-matching" data-time="43" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-matching-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">2 of 5 · Recover observed route segments</span></div>
-  <h2 class="new-title" id="rq2-matching-h">From GPS Trajectories to OD Route Proxies</h2>
-  
- <div class="trajectory-labels">
-  <div><strong>1. Raw trajectory</strong><span>Recorded GPS points</span></div>
-  <div><strong>2. Match to the network</strong><span>Ordered road and path links</span></div>
-  <div><strong>3. Anchor to stations</strong><span>Pass close to both docks in order</span></div>
-  <div><strong>4. Extract the subpath</strong><span>Keep the segment between docks</span></div>
- </div>
- <figure class="figure matching-figure">
-  <img src="assets/pilot-trajectory-stages.webp" alt="The same actual trip is shown as a recorded trace, as matched street links, with 75 m station anchor buffers, and as the extracted 675 m proxy from station 3212 to 3165." >
-  <figcaption>One observed ride from the trajectory audit, shown at the same extent in all four panels. The extracted station-to-station segment is 675 m.</figcaption>
- </figure>
- <div class="anchor-results">
-  <p><strong>Coverage sensitivity</strong><br>Share of Indego trips for which the pair has at least three matched riders. Straight-line distance ≥500 m.</p>
-  <p><b>24.1%</b>50 m radius</p><p><b>33.1%</b>75 m radius</p><p><b>43.1%</b>100 m radius</p>
- </div>
-  <p class="compact-detail pooled-result"><strong>Historical pooling:</strong> 78.4% of 9.39 million mapped Indego trips are on pairs with at least three matched riders across years.</p>
-  <footer class="foot"><span class="sources"><a href="../report.html">Map matching and radius sensitivity audit</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>The panels show one recorded ride around stations 3212 and 3165. First keep the actual recorded waypoints, then align the ride with the project's directed network. Identify passages near a pair of Indego stations in the right order and extract the corresponding observed subpath. The matching radius changes the share of Indego demand with repeated route evidence. A wider radius can increase coverage and bring less precise matches. This check is restricted to trips of at least 500 meters straight-line distance. The historical result uses a separate denominator of mapped Indego trips over 2016 to 2026, including short trips. It measures pooled availability of routes. Time-specific estimation still requires checking network and demand changes across years.</p></aside>
-</section>
-
-<section class="slide" id="rq2-exposure" data-time="50" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-exposure-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">3 of 5 · Assign link attributes</span></div>
-  <h2 class="new-title" id="rq2-exposure-h">Characterizing the Cycling and Thermal Environment</h2>
-  
- <div class="method-columns pilot-environment">
-  <article><img src="assets/musa-network.webp" alt="Street network edges around Center City and adjacent neighborhoods." class="attribute-image"><h3>Network</h3><p><span class="method-tag">Built</span> Link length, direction, and connectivity.</p><p><span class="method-tag proposed">Proposed</span> Comparable travel times by route.</p></article>
-  <article><img src="assets/musa-facilities.webp" alt="The cycling network with distinct colors for protected, buffered and conventional lanes and off-street paths." class="attribute-image"><h3>Cycling</h3><p><span class="method-tag">Built</span> Facility type and permitted direction, plus arterial and intersection attributes.</p><p><span class="method-tag proposed">Proposed</span> Consistent traffic-stress measures.</p></article>
-  <article><img src="assets/musa-canopy.webp" alt="Street edges colored from gray-green for sparse nearby canopy to dark green for extensive nearby canopy." class="attribute-image"><h3>Thermal</h3><p><span class="method-tag">Built</span> Canopy within 10 m of each link.</p><p><span class="method-tag proposed">Proposed</span> Time-specific shade and mean radiant temperature.</p></article>
- </div>
- <p class="compact-detail"><strong>Canopy measures shade potential.</strong> It averaged <strong>11.3%</strong> along assigned Indego routes, weighted by trip distance. Darker greens show more canopy.</p>
-  <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>The maps share the same Center City area. The network encodes the links available to cyclists. The pilot adds facility type and direction and samples canopy up to ten meters to either side of each edge from the 2018 land-cover raster. The 11.3 percent estimate uses observed route shares where available and shortest legal paths elsewhere. It is trip-distance weighted, with route assignments held fixed. The next measurement step adds sun position and buildings to estimate time-specific radiant conditions. Route heat compares feasible alternatives at the same departure time.</p></aside>
-</section>
-
-<section class="slide" id="rq2-alternatives" data-time="50" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-alternatives-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">4 of 5 · Build the choice set</span></div>
-  <h2 class="new-title" id="rq2-alternatives-h">Constructing Route Choice Sets</h2>
-  
- <p class="route-pair">Lemon Hill West to 23rd &amp; Fairmount</p>
- <div class="content-split illustration-first choice-detail">
-  <figure class="figure">
-   <img src="assets/musa-lemon-choice.webp" alt="Four verified Lemon Hill pilot choice-set routes. The observed trail is blue, shortest legal benchmark is amber, the facility-rich observed alternative is dashed purple over overlapping portions, and the generated alternative is dashed teal.">
-   <figcaption class="choice-map-caption">Four routes from the choice-set pilot. Pale green marks edges with at least 30% canopy within 10 m.</figcaption>
-  </figure>
-  <div>
-   <table class="route-list choices-pilot"><thead><tr><th scope="col">Candidate</th><th scope="col">Length</th><th scope="col">Facility</th><th scope="col">Canopy</th></tr></thead>
-   <tbody>
-    <tr><td><i class="choice-dot trail"></i> Common observed trail</td><td>1,099 m</td><td>84%</td><td>36.8%</td></tr>
-    <tr><td><i class="choice-dot shortest"></i> Shortest legal</td><td>804 m</td><td>47%</td><td>18.5%</td></tr>
-    <tr><td><i class="choice-dot facilities"></i> Facility-rich observed</td><td>1,004 m</td><td>91%</td><td>39.1%</td></tr>
-    <tr><td><i class="choice-dot generated"></i> Generated alternative</td><td>1,108 m</td><td>12%</td><td>16.7%</td></tr>
-   </tbody></table>
-   <p class="compact-detail">Each route is one row in the model. Add comparable travel time and time-specific exposure once estimated.</p>
+<section class="slide" id="rq2-model" data-time="55" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-model-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">1 of 6 · Model and interpretation</span></div>
+  <h2 class="new-title" id="rq2-model-h">Why Are Lower-Exposure Routes More or Less Attractive?</h2>
+  <div class="rq2-model-grid">
+    <div class="rq2-utility">
+      <h3>Route utility · Path-Size Logit</h3>
+      <div class="rq1-equation rq2-equation"><img class="equation eq-route-utility" src="assets/eq-route-utility.svg?v=2" width="461" height="34" alt="Route utility equals the weighted sum of travel time, thermal exposure, other route attributes, and the log of path size."></div>
+      <p class="rq2-estimation-label">Estimate the weights <i>β</i> from observed choices.</p>
+      <dl class="rq1-terms rq2-terms">
+        <div><dt><i>T</i><sub>ir</sub></dt><dd>Estimated travel time on route <i>r</i>.</dd></div>
+        <div><dt><i>H</i><sub>ir</sub></dt><dd>Thermal exposure along route <i>r</i> at departure time.</dd></div>
+        <div><dt><b><i>X</i></b><sub>ir</sub></dt><dd>Cycling facilities, traffic stress, grade, and crossings.</dd></div>
+        <div><dt>ln <i>PS</i><sub>ir</sub></dt><dd>Adjusts for street segments shared with other routes.</dd></div>
+      </dl>
+    </div>
+    <div class="rq2-reading">
+      <h3>Choice probability within a station pair</h3>
+      <div class="rq1-equation rq2-equation"><img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="The choice probability for route r equals its exponentiated utility divided by the sum over all feasible routes in the choice set."></div>
+      <p><i>R</i><sub>i</sub> is the set of feasible routes for choice <i>i</i>. Compare probabilities within that set.</p>
+      <p><strong>Estimate trade-offs.</strong> Report the sign, size, and uncertainty of the exposure association while holding other route attributes fixed.</p>
+      <p><strong>Compare route rankings.</strong> A cooler route may rank high. Extra travel time or more stressful streets may favor a warmer option.</p>
+    </div>
   </div>
- </div>
-  <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>Return to the Lemon Hill example. The pilot now attaches canopy and facility share to the observed routes and one generated link-penalty alternative. The shortest path is also a path that riders were observed to take. The facility-rich observed path has 39.1 percent canopy within ten meters, compared with 18.5 percent on the shortest benchmark. The generated alternative changes link weights to broaden the choice set. For the thesis, generate a time-specific lower-exposure option after estimating heat along the route. Audit directions and endpoints, limit detours, deduplicate paths, and retain information about shared links.</p></aside>
+  <p class="rq2-model-sample">Each directed Indego <strong>origin–destination (OD) pair</strong> defines the routes to compare. For each matched Ride with GPS trip segment <i>i</i>, <i>y</i><sub>ir</sub> equals 1 for the observed route and 0 for the other candidates.</p>
+  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a></span></footer>
+  <aside class="speaker"><p>Use a revealed-preference Path-Size Logit model. Each choice occasion is a Ride with GPS trip segment matched to a directed Indego station pair. The model estimates the coefficients from the route taken and the feasible alternatives for that pair and departure time. A negative heat coefficient indicates that greater exposure is associated with lower choice odds when other route features are held fixed. Assess its sign and uncertainty. Then compare probabilities and exposure: a lower-exposure route can still have a low probability if it is slower or has worse cycling conditions. Where coverage allows, test whether the exposure association changes on hotter trips. Indego supplies the station pairs and travel volumes. We need matched trajectories to observe a route choice.</p></aside>
 </section>
 
-<section class="slide" id="rq2-model" data-time="60" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-model-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">5 of 5 · Estimate from observed choices</span></div>
-  <h2 class="new-title" id="rq2-model-h">Estimating Route-Choice Relationships</h2>
-  
- <div class="utility-compact formula-layout">
-  <article><h3>Proposed utility · Path-Size Logit</h3><img class="equation eq-route-utility" src="assets/eq-route-utility.svg?v=2" width="461" height="34" alt="Route utility equals beta T times travel time plus beta H times heat exposure, the weighted vector of other route attributes, and beta PS times log path size."></article>
-  <article><h3>Probability within the choice set</h3><img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="Route probability equals the exponential of its utility divided by the sum of exponential utilities over all routes in the choice set."></article>
- </div>
- <p class="compact-detail"><i>T</i> is travel time, <i>H</i> is heat exposure, <i>X</i> contains other route attributes, and path size adjusts for shared links.</p>
- <div class="pilot-model"><h3>Preliminary estimates · Distance and tree canopy</h3>
-  <div><p><strong>+290 m</strong> estimated distance equivalent for 10 percentage points more bicycle facility coverage in the main choice set.</p>
-  <p><strong>Canopy preference remains uncertain.</strong> Canopy had a negative coefficient across the tested sets, and its hot-hour interaction was inconclusive.</p></div>
-  <small>3,542 observed choices from 811 solo riders in the main set. Magnitudes vary by choice-set design.</small>
- </div>
-  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a></span></footer>
-  <aside class="speaker"><p>The formula shows the proposed utility with modeled heat exposure and travel time. The preliminary fit used route length and tree canopy as available inputs. It estimated a positive bicycle-facility coefficient whose main-set distance equivalent is about 290 meters per ten percentage points of coverage. This ratio has sampling and design uncertainty. The negative canopy coefficient and inconclusive hot-hour interaction describe this pilot sample and its route alternatives. The proposed model will use comparable travel times and time-specific exposure, check transfer to Indego, and report uncertainty across choice sets.</p></aside>
+<section class="slide" id="rq2-overview" data-time="34" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-overview-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">2 of 6 · Data sources</span></div>
+  <h2 class="new-title" id="rq2-overview-h">Bridging the Gap Between Demand and Trajectories</h2>
+  <div class="two-samples">
+    <div><h3>Indego</h3><p>Observed demand by directed station pair and departure time.</p></div>
+    <div><h3>Ride with GPS (RWGPS)</h3><p>Time-stamped trajectories show the routes taken by a selective sample of riders.</p></div>
+  </div>
+  <figure class="figure method-compare rq2-comparison">
+    <div class="rq2-graphic-labels"><h3>Indego trip endpoints</h3><h3>Ride with GPS rider density</h3><h3>Departure time profiles</h3></div>
+    <img src="assets/rq2-demand-and-trajectories.webp" width="2496" height="737" alt="Two maps at the same extent show Indego endpoint counts and distinct Ride with GPS riders crossing each 100-meter grid cell. A line chart compares each sample's share of departures by hour.">
+    <figcaption>Summer 2026. The maps share an extent. Grid cells show distinct riders passing through, with a minimum of 3 riders per 100 m cell. Hourly shares are calculated within each sample.</figcaption>
+  </figure>
+  <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://ridewithgps.com/">Ride with GPS</a></span></footer>
+  <aside class="speaker"><p>Indego tells us when and between which stations people travel. The grid records distinct Ride with GPS riders crossing each cell. These routes extend through parts of the city where Indego station demand is less concentrated. The hourly plot compares timing as a share within each sample. Before transferring a route-choice relationship, check how closely matched rides resemble the trips the analysis aims to represent in geography, distance and departure time.</p></aside>
+</section>
+
+<section class="slide" id="rq2-matching" data-time="39" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-matching-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">3 of 6 · Match trajectories to station pairs</span></div>
+  <h2 class="new-title" id="rq2-matching-h">From GPS Trajectories to OD Route Proxies</h2>
+  <div class="trajectory-labels">
+    <div><strong>1. Read the trajectory</strong><span>Use recorded points in time order</span></div>
+    <div><strong>2. Match to the network</strong><span>Recover the sequence of links ridden</span></div>
+    <div><strong>3. Anchor to stations</strong><span>Find passes near both docks in order</span></div>
+    <div><strong>4. Extract the subpath</strong><span>Keep the segment between docks</span></div>
+  </div>
+  <figure class="figure matching-figure">
+    <img src="assets/pilot-trajectory-stages.webp" width="1631" height="408" alt="An observed ride is shown as recorded points, matched street links, passages within 75 meters of two stations, and an extracted 675-meter path from station 3212 to 3165.">
+    <figcaption>One recorded ride at the same extent in all four panels. The extracted path between the station anchors is 675 m.</figcaption>
+  </figure>
+  <div class="matching-coverage">
+    <article class="historical-coverage">
+      <h3>Pooling across years expands route evidence</h3>
+      <p><strong>78.4%</strong> of 9.39 million mapped Indego trips from 2016 to 2026 are on directed pairs with at least 3 distinct matched riders in the pooled sample.</p>
+    </article>
+    <article class="matching-radius">
+      <h3>How close must a ride pass each dock?</h3>
+      <p>Share of summer 2026 Indego trips on pairs with 3+ distinct matched riders. Only trips with docks at least 500 m apart enter this check.</p>
+      <dl><div><dt>50 m</dt><dd>24.1%</dd></div><div><dt>75 m</dt><dd>33.1%</dd></div><div><dt>100 m</dt><dd>43.1%</dd></div></dl>
+    </article>
+  </div>
+  <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
+  <aside class="speaker"><p>Map-match each recorded trajectory to the directed network. Find locations where it passes near two Indego stations in the required travel direction and retain the segment between those locations. Pooling across available years reveals repeated route evidence for more of the historical demand. Keep the ride date and hour to check network changes and assign matched thermal conditions. The radius check uses summer 2026 pairs at least 500 meters apart. Each percentage is the share of Indego trips whose pair has three or more distinct Ride with GPS riders at that radius. A wider radius admits more matches while loosening the correspondence at each endpoint. The historical check includes short trips and describes a different sample.</p></aside>
+</section>
+
+<section class="slide" id="rq2-exposure" data-time="42" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-exposure-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">4 of 6 · Measure route attributes</span></div>
+  <h2 class="new-title" id="rq2-exposure-h">Characterizing the Cycling and Thermal Environment</h2>
+  <div class="method-columns rq2-attributes">
+    <article>
+      <img src="assets/musa-network.webp" alt="Directed street and path network in central Philadelphia." class="attribute-image">
+      <h3>Travel time and network</h3>
+      <ul><li>Estimated travel time and route length</li><li>Link direction, access, and connectivity</li><li>Grade and intersection density</li></ul>
+    </article>
+    <article>
+      <img src="assets/musa-facilities.webp" alt="Protected, buffered, conventional, and off-street bicycle facilities." class="attribute-image">
+      <h3>Cycling conditions</h3>
+      <ul><li>Share by bikeway and trail type</li><li>Facility continuity and usable direction</li><li>Traffic stress and crossing conditions</li></ul>
+    </article>
+    <article>
+      <img src="assets/musa-canopy.webp" alt="Street edges with darker green where surrounding tree canopy is greater." class="attribute-image">
+      <h3>Thermal exposure</h3>
+      <ul><li>Air temperature and wind</li><li>Solar radiation, tree and building shade</li><li>Time-weighted mean radiant temperature along the route</li></ul>
+    </article>
+  </div>
+  <p class="compact-detail rq2-attribute-note">Measure the same attributes for every candidate. Compare thermal exposure at the same departure time within each choice set.</p>
+  <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
+  <aside class="speaker"><p>Construct link attributes first and summarize them for each route. Travel time is the main time cost. Distance supports route generation and diagnostics. Link direction and connectivity define feasible movement. Facility continuity, traffic stress, grade and crossings can explain route preferences beyond time and heat. Use the time of day, sun position, tree canopy and built form to estimate shade and radiation. A time-weighted mean radiant temperature is a candidate exposure measure. Air temperature and wind also characterize ambient conditions. Use the same time and weather inputs to characterize all routes in a choice occasion.</p></aside>
+</section>
+
+<section class="slide" id="rq2-alternatives" data-time="46" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-alternatives-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">5 of 6 · Build the choice set</span></div>
+  <h2 class="new-title" id="rq2-alternatives-h">Constructing Route Choice Sets</h2>
+  <p class="rq2-choice-purpose">Compare the route taken with feasible alternatives between the same two docks.</p>
+  <div class="content-split illustration-first choice-detail rq2-choice-detail">
+    <figure class="figure">
+      <h3>Lemon Hill West to 23rd &amp; Fairmount</h3>
+      <img src="assets/musa-lemon-choice.webp" width="1165" height="588" alt="A mapped example with a blue observed trail, amber shortest legal path, purple facility-rich observed path, and a dashed teal detour from the network search.">
+      <figcaption>Pale green marks links with at least 30% nearby canopy.</figcaption>
+    </figure>
+    <div>
+      <table class="route-list choices-pilot rq2-choice-table">
+        <thead><tr><th scope="col">Route and construction</th><th scope="col">Length</th><th scope="col">Facility</th><th scope="col">Canopy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><i class="choice-dot trail"></i> Observed trail <small>Extract the path riders took between the docks.</small></th><td>1,099 m</td><td>84%</td><td>36.8%</td></tr>
+          <tr><th scope="row"><i class="choice-dot shortest"></i> Shortest legal path <small>Minimize distance on links that allow cycling.</small></th><td>804 m</td><td>47%</td><td>18.5%</td></tr>
+          <tr><th scope="row"><i class="choice-dot facilities"></i> Facility-rich observed route <small>Retain a recorded path with more bikeway coverage.</small></th><td>1,004 m</td><td>91%</td><td>39.1%</td></tr>
+          <tr><th scope="row"><i class="choice-dot generated"></i> Network-generated detour <small>Raise the cost of previously used links and search again for a distinct path.</small></th><td>1,108 m</td><td>12%</td><td>16.7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <p class="compact-detail rq2-choice-next"><strong>Lower-exposure candidate.</strong> Search for a route with less modeled exposure at the same departure time, within a detour limit. Screen candidates for legal access and near-duplicates.</p>
+  <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
+  <aside class="speaker"><p>A choice model needs the chosen route plus plausible options that the rider could have taken. In this directed pair, the blue trail is a commonly observed proxy. The shortest legal route is found by minimizing distance on the directed cycling network and was also used by riders in this example. The purple path is an observed corridor with more facility coverage. The teal route is a distinct candidate found by rerunning the path search after raising the costs of links used by earlier searches. It does not target canopy or heat. For the thesis, use estimated time-specific heat to construct a separate lower-exposure alternative within a detour bound. Retain the observed proxy, screen near-duplicates, and track remaining overlap for the model.</p></aside>
+</section>
+
+<section class="slide" id="rq2-recap" data-time="26" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-recap-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">6 of 6 · From candidate routes to estimates</span></div>
+  <h2 class="new-title" id="rq2-recap-h">From Matched Routes to Choice Probabilities</h2>
+  <div class="rq2-recap-flow">
+    <article><h3>Recover the chosen route</h3><p>Match a recorded ride to a directed Indego pair.</p></article>
+    <article><h3>Build the comparison</h3><p>Add feasible routes and score time, cycling conditions, heat, and overlap.</p></article>
+    <article><h3>Fit the model</h3><p>Estimate weights from the chosen routes and calculate choice probabilities.</p></article>
+  </div>
+  <div class="utility-compact formula-layout rq2-recap-equations">
+    <article><h3>Route utility</h3><img class="equation eq-route-utility" src="assets/eq-route-utility.svg?v=2" width="461" height="34" alt="Route utility combines estimated weights for travel time, exposure, other route attributes, and log path size."></article>
+    <article><h3>Probability within the choice set</h3><img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="Choice probability is the route's exponentiated utility divided by the sum across candidates."></article>
+  </div>
+  <p class="rq2-model-sample"><strong>Compare predicted choice probability with thermal exposure</strong> for each alternative. Carry the fitted coefficients into Research Question 3 to test how network changes could shift choices and exposure for existing Indego trips.</p>
+  <footer class="foot"></footer>
+  <aside class="speaker"><p>The match gives us a chosen route for one station pair. Network routing gives the other feasible options. Once each option has the same attributes, estimate the weights and compare choice probabilities with thermal exposure. The route comparisons identify where a lower-exposure route is already competitive and where time, facilities or connectivity could make a difference. Apply the same estimated weights to intervention scenarios under the transfer assumption.</p></aside>
 </section>
 
 <section class="slide rq-divider rq-divider-3" id="rq3-question" data-time="8" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-question-h">
@@ -1243,7 +1327,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     'feasibility': 'limitations',
     'data': 'rq1-method',
     'appendix-model': 'rq2-model',
-    'rq2-interpretation': 'rq2-model',
+    'rq2-interpretation': 'rq2-recap',
     'rq3-interventions': 'rq3-priorities'
   };
   function showHash() {
