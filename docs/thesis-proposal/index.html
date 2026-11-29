@@ -49,7 +49,7 @@ p{margin:0 0 15px}
 .grid3>article,.statline>.block{padding:15px 26px 15px 0;border-top:3px solid #9fbad5}
 .grid3>article+article,.statline>.block+.block{border-left:1px solid var(--line);padding-left:25px}
 .grid3>article:last-child,.statline>.block:last-child{padding-right:0}
-.block{border-top:2px solid #9fbad5;padding:16px 0}
+.block{padding:10px 0 0}
 .block p:last-child,.grid3 article p:last-child,.band p:last-child,.steps p:last-child{margin-bottom:0}
 .block p,.grid3 article p,.steps p{font-size:20px}
 .block .eyeline,.grid3 .eyeline{color:var(--blue);font-size:15px;font-weight:750;margin:0 0 9px}
@@ -78,14 +78,12 @@ p{margin:0 0 15px}
 .legend{display:flex;flex-wrap:wrap;gap:7px 17px;font-size:15px;color:var(--text);margin:8px 0 0}
 .legend span{display:inline-flex;align-items:center;gap:7px}
 .key{display:inline-block;width:20px;height:4px;background:var(--teal)}.key.warm{background:var(--warm)}.key.other{background:var(--violet)}
-.steps{display:grid;gap:0}
-.steps>div{border-top:1px solid var(--line);padding:13px 0 13px}
-.steps>div:first-child{border-top:2px solid #9fbad5}
-.steps h3{font-size:23px;margin-bottom:5px}
+.steps{display:grid;gap:22px}
+.steps h3{font-size:22px;margin-bottom:6px}
 .steps p{line-height:1.33}
 .numbered{counter-reset:step}
 .numbered>div{position:relative;padding-left:44px;counter-increment:step}
-.numbered>div::before{content:counter(step);position:absolute;left:0;top:11px;color:var(--blue);font-size:28px;font-weight:700;line-height:1}
+.numbered>div::before{content:counter(step);position:absolute;left:0;top:0;color:var(--blue);font-size:26px;font-weight:700;line-height:1}
 .route-list{width:100%;border-collapse:collapse;font-size:19px;margin:0}
 .route-list th,.route-list td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
 .route-list th{background:#dce9f5;color:var(--blue-deep);font-weight:750}
@@ -98,7 +96,7 @@ p{margin:0 0 15px}
 .timeline h3{font-size:21px;color:var(--blue);margin-bottom:6px}
 .timeline p{font-size:18px;line-height:1.3}
 .refs{display:grid;grid-template-columns:1fr 1fr;gap:13px 36px;margin-top:26px}
-.refs p{border-top:1px solid var(--line);padding-top:10px;margin:0;font-size:20px}
+.refs p{margin:0;font-size:20px}
 .refs b{display:block;margin-bottom:3px}
 #research-design .grid3 .eyeline{font-size:22px}
 #heat-and-ridership .split{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr)}
@@ -179,32 +177,27 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .cover .lede,.cover .byline{color:#eaf4ff}
 .cover .lede{font-size:24px;max-width:550px}
 .cover .byline{margin-top:26px}
-.cover .foot{color:#eff6ff;background:linear-gradient(90deg,#0c2847dc,#153b6ab0 50%,#153b6a25)}
-.cover .foot::after{color:#fff}
 .opening-question{background:#fff}
 .question-photo{opacity:.28;z-index:-2;object-position:center 45%}
 .opening-question::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(95deg,#f7fbff 0%,#f9fcffeb 39%,#ffffff95 78%,#ecf4fb6e)}
 .question .q{font-size:52px;line-height:1.14}
 .question .q em{color:#0071b7}
-.new-title{font-size:46px;text-wrap:initial}
-.content-split{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.15fr);gap:36px;align-items:start;margin-top:23px}
-.content-split.illustration-first{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+.new-title{font-size:46px;text-wrap:balance}
+.content-split{--figure-height:326px;display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:36px;align-items:start;margin-top:27px}
+.content-split.illustration-first{grid-template-columns:minmax(0,54fr) minmax(0,46fr)}
 .content-split > *{min-width:0}
-.content-split .steps > div{padding-block:11px}
-.figure > img{object-fit:contain;object-position:center;max-height:365px}
-.figure.cropped img{border:1px solid #e1eaf3}
+.content-split>.figure :is(img,canvas){width:100%;height:var(--figure-height);object-fit:contain;object-position:center;aspect-ratio:auto}
 .figure figcaption,.smallprint{font-size:14px;line-height:1.27}
 .sources{display:flex;gap:4px 11px;flex-wrap:wrap;align-items:baseline;min-width:0}
 .figure-heading{font-size:20px;color:var(--ink);margin:0 0 7px}
-.climate-number{color:var(--blue-deep);font-size:43px;font-weight:760;line-height:1;letter-spacing:-.04em;margin:0 0 7px}
-#urban-mobility .content-split{align-items:center}
-#urban-mobility .figure img{max-height:342px}
-#urban-mobility .figure{margin-top:2px}
-#urban-mobility .steps>div{padding-block:8px}
-#philadelphia .content-split{grid-template-columns:minmax(0,.9fr) minmax(0,1.21fr);gap:41px;margin-top:19px}
-#philadelphia .place-summary{margin:0 0 9px;font-size:17px;color:var(--text)}
-#philadelphia .heat-figure img{max-height:303px;object-position:left center;width:auto;max-width:100%;border:1px solid var(--line)}
-.network-figure .network-map{width:100%;height:auto;aspect-ratio:1020/540;max-height:306px;object-fit:contain;background:#f4f8fb}
+#urban-mobility .ride-exposure-heading{font-size:21px;white-space:nowrap}
+.dual-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:24px}
+.map-column{display:grid;grid-template-rows:96px 1fr;min-width:0}
+.map-intro p{margin:0 0 10px;font-size:17px;line-height:1.35}
+.dual-map .figure>img{width:100%;height:auto;aspect-ratio:1120/624;background:#f2f6fa}
+.heat-legend{display:flex;align-items:center;gap:8px;margin:8px 0 4px;font-size:13px;color:var(--text)}
+.heat-ramp{display:flex;gap:2px}
+.heat-ramp i{width:19px;height:10px;background:var(--color)}
 .network-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:7px 0 0}
 .network-tools button{border:1px solid #bdd0e1;background:#fff;font-size:13px;font-weight:700;padding:5px 8px;color:var(--blue);border-radius:3px}
 .network-tools button[aria-pressed="true"]{background:#d8e8f7;border-color:#85a9cb;color:var(--blue-deep)}
@@ -213,36 +206,34 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .network-stats strong{font-weight:800}
 .takeaway{padding:11px 15px;margin:18px 0 0;background:#edf4fa;border-left:3px solid var(--blue-mid);font-size:18px;line-height:1.28}
 .takeaway strong{color:var(--blue-deep)}
-.case-image img{max-height:345px}
-.case-info h3{font-size:22px}
-.case-table{font-size:17px;table-layout:fixed}
-.case-table th,.case-table td{padding:8px 8px}
-.case-table th:first-child{width:44%}
-.case-table th:not(:first-child),.case-table td:not(:first-child){text-align:right}
-.case-info p{font-size:17px;margin:11px 0 0}
-.case-info .smallprint{font-size:14px;color:var(--muted)}
+.route-pair{color:var(--blue-deep);font-size:22px;font-weight:750;margin:12px 0 0}
+.route-visuals{display:grid;grid-template-columns:minmax(0,1.46fr) repeat(2,minmax(0,1fr));align-items:start;gap:22px;margin-top:24px}
+.route-visuals figure{min-width:0}
+.route-visuals .figure>img{width:100%;height:auto}
+.street-scene img{aspect-ratio:3/2;object-fit:contain;background:#eef3f7}
+.street-scene h3{display:flex;align-items:center;gap:8px;font-size:20px;margin:0 0 5px}
+.street-scene figcaption p{font-size:16px;color:var(--text);margin:0}
+.scene-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:13px 0 0}
+.scene-metrics>div{display:flex;flex-direction:column;justify-content:start;padding:7px 7px 7px 8px;background:#f1f6fa}
+.scene-metrics dt{font-size:12px;line-height:1.15;color:var(--muted)}
+.scene-metrics dd{order:-1;margin:0 0 3px;font-size:19px;line-height:1.15;font-weight:750;color:var(--blue-deep);white-space:nowrap}
+.route-overview figcaption{font-size:14px}
+.route-overview .case-key{margin:0 0 7px;gap:5px 13px;font-size:14px}
 .case-key{margin:6px 0 0}
-.case-key .common{background:#145fa6}
-.case-key .short{background:repeating-linear-gradient(90deg,#ac5208 0 5px,transparent 5px 8px)}
+.key.common{background:#145fa6}
+.key.short{background:repeating-linear-gradient(90deg,#ac5208 0 5px,transparent 5px 8px)}
 .case-key .canopy{background:#bfd9b8;height:12px;width:14px}
 .case-key .other{background:#7152a5}
-.paper-image{margin:0 auto;min-width:0}
+.paper-image{margin:0;min-width:0}
 .paper-image figcaption{margin-top:7px}
 .paper-image figcaption a{color:var(--blue)}
-.paper-image.thermal img{max-height:334px}
-.paper-image.behavior img{max-height:315px;width:auto;max-width:100%;margin:auto}
-.paper-image.amsterdam img{max-height:307px}
-#literature-behavior .content-split{grid-template-columns:minmax(0,1.27fr) minmax(0,.83fr)}
-#literature-planning .content-split,#literature-scales .content-split{align-items:center}
 .paper-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px;font-size:14px;color:var(--blue-deep);font-weight:700;text-align:center}
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px;margin-top:35px}
-.flow article{border-top:3px solid #7da7ce;padding:13px 9px 3px 0}
-.flow article:nth-child(2){border-color:#408b86}
-.flow article:nth-child(3){border-color:#b97d3d}
+.flow article{padding:0 9px 3px 0}
 .flow .eyeline{font-size:16px;color:var(--blue);font-weight:750;margin-bottom:9px}
-.flow h3{font-size:24px;line-height:1.17}
+.flow h3{font-size:24px;line-height:1.17;text-wrap:balance}
 .flow p{font-size:18px;margin:0 0 12px}
-.flow .handoff{border-top:1px solid var(--line);padding-top:10px;color:var(--blue-deep);font-weight:650}
+.flow .handoff{padding-top:6px;color:var(--blue-deep);font-weight:650}
 .flow-join{display:flex;align-items:baseline;gap:13px}
 .flow-join strong{white-space:nowrap}
 .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
@@ -267,7 +258,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 #rq3-priorities .flow,#timeline .timeline{margin-top:25px}
 #rq3-priorities .flow{gap:22px}
 #timeline .timeline{gap:15px 25px}
-.timeline .block{border-top-color:#81a9cb}
 @media(max-width:720px) and (orientation:portrait){
   .slide-header{grid-template-columns:minmax(98px,.93fr) minmax(0,1.2fr)}
   .foot{font-size:10px}.foot::after{font-size:9px}
@@ -275,18 +265,20 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   .js.presenting .slide{min-height:100dvh}
   .cover .cover-copy{margin-top:12px}
   .cover h1,.question .q{font-size:clamp(29px,7.8vw,42px)}
-  .cover .foot{margin-top:29px}
   .cover-photo{object-position:57% 43%}
   .cover::before{background:linear-gradient(180deg,#102b4be8 5%,#173e67b9 59%,#1432575e 90%)}
   .question-photo{object-position:60% 45%}
   .new-title{font-size:clamp(29px,7.5vw,40px)}
-  .content-split,.content-split.illustration-first,#philadelphia .content-split,#literature-behavior .content-split,.flow{grid-template-columns:1fr;gap:18px;margin-top:18px}
+  .content-split,.content-split.illustration-first,.dual-map,.route-visuals,.flow{grid-template-columns:1fr;gap:22px;margin-top:18px}
+  .map-column{grid-template-rows:auto auto}
+  #urban-mobility .ride-exposure-heading{white-space:normal}
+  .content-split>.figure :is(img,canvas){height:auto;max-height:300px}
+  .steps{gap:17px}
   .flow-join{display:block}
   .flow-join strong{white-space:normal}
   .cover .lede{font-size:19px}
   .flow p,.content-split .steps p,.takeaway{font-size:17px}
-  .figure > img{max-height:310px}
-  .case-table,.method-table{font-size:15px}
+  .method-table{font-size:15px}
 }
 @media print{
   .cover-photo,.question-photo{print-color-adjust:exact}
@@ -300,15 +292,12 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 <div class="deck" id="deck" aria-label="Thesis proposal slides">
 
 <section class="slide cover" id="title" data-time="20" data-section="I. Introduction and Research Motivation" aria-labelledby="title-h">
-  <div class="slide-header"><span class="chapter">I. Introduction and Research Motivation</span><span class="topic">Master of City Planning Thesis Proposal</span></div>
-  
   <img class="cover-photo" src="assets/indego-cover.webp" alt="Indego cyclists riding in direct daylight by Philadelphia City Hall.">
   <div class="cover-copy">
     <h1 id="title-h">Thermal Exposure and Cycling Environment Planning in Philadelphia</h1>
     <p class="lede">Planning for lower thermal exposure on existing bike-share trips</p>
     <p class="byline"><strong>Weikang Kong</strong><br>University of Pennsylvania · Weitzman School of Design<br>Advisor · Xiaojiang Li</p>
   </div>
-  <footer class="foot">Fall 2026 · Thesis Proposal Review</footer>
   <aside class="speaker"><p>Introduce the thesis as a planning question about trips people already make. In the photo, riders are directly exposed to outdoor conditions along a Philadelphia street. The photo establishes the setting for studying exposure across the ride.</p></aside>
 </section>
 
@@ -323,7 +312,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="urban-mobility" data-time="48" data-section="I. Introduction and Research Motivation" aria-labelledby="urban-mobility-h">
   <div class="slide-header"><span class="chapter">I. Introduction and Research Motivation</span><span class="topic">Climate change and active travel</span></div>
-  <h2 id="urban-mobility-h" class="new-title">A Changing Thermal Environment for Urban Mobility</h2><div class="content-split"><div class="steps"><div><p class="climate-number">+1.43 ± 0.13 °C</p><h3>Global warming is intensifying hot extremes</h3><p>The World Meteorological Organization reports this global mean temperature anomaly for 2025 relative to 1850–1900. The Intergovernmental Panel on Climate Change finds that hot extremes have intensified in cities.</p></div><div><h3>Urban heat varies across the street network</h3><p>Pavement, scarce tree canopy, and built form shape the heat that accumulates and the shade riders encounter.</p></div><div><h3>Cyclists experience that heat throughout the trip</h3><p>Across 40 bike-share systems, use in most cities climbed to around 27–28 °C and then fell. In New York, some trips shifted toward the evening during extreme heat. Responses vary across urban settings and times of day.</p></div></div><figure class="figure cropped">
+  <h2 id="urban-mobility-h" class="new-title">A Changing Thermal Environment for Urban Mobility</h2><div class="content-split"><div class="steps"><div><h3>Global warming is intensifying hot extremes</h3><p>The World Meteorological Organization ranks 2015 through 2025 as the eleven warmest years on record. The Intergovernmental Panel on Climate Change finds that hot extremes have intensified in cities.</p></div><div><h3>Urban heat varies across the street network</h3><p>Pavement, scarce tree canopy, and built form shape the heat that accumulates and the shade riders encounter.</p></div><div><h3 class="ride-exposure-heading">Cyclists experience that heat throughout the trip</h3><p>Across 40 bike-share systems, use in most cities climbed to around 27–28 °C and then fell. In New York, some trips shifted toward the evening during extreme heat. Responses vary across urban settings and times of day.</p></div></div><figure class="figure cropped">
       <img src="assets/global-warming.webp" alt="Eight records of global temperature from 1850 to 2025 show sharp warming since the late 20th century." >
       <figcaption><a href="https://wmo.int/sites/default/files/2026-03/State%20of%20the%20Climate_2025_Slides_final.pdf#page=10">Global mean temperature relative to 1850–1900, eight datasets. Source: World Meteorological Organization.</a></figcaption>
     </figure></div>
@@ -333,49 +322,89 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="philadelphia" data-time="52" data-section="I. Introduction and Research Motivation" aria-labelledby="philadelphia-h">
   <div class="slide-header"><span class="chapter">I. Introduction and Research Motivation</span><span class="topic">The study area</span></div>
-  <h2 id="philadelphia-h" class="new-title">Why Philadelphia?</h2>
-  <div class="content-split">
-    <div><h3 class="figure-heading">Heat varies across neighborhoods</h3><p class="place-summary">Hunting Park and Point Breeze are among Philadelphia’s hotter neighborhoods. Shade is uneven even within these areas.</p><figure class="figure heat-figure">
-      <img src="assets/philadelphia-heat.webp" alt="Philadelphia census tract heat exposure relative to the city average, with hotter tracts shown in orange and magenta." >
-      <figcaption><a href="https://www.phila.gov/media/20260112120301/2026HMP_seconddraft.pdf#page=170">Heat exposure by census tract, relative to the city average. City of Philadelphia.</a></figcaption>
-    </figure></div>
-    <div><h3 class="figure-heading">Indego’s network and use are growing</h3>
-  <p class="place-summary">Riders made more than <strong>1.3 million trips in 2025</strong>. Compare September snapshots to see where demand grew as the station network spread.</p>
-  <figure class="figure network-figure">
-    <img id="network-map" class="network-map" src="assets/network-2025.webp" alt="September 2025 Indego station locations sized by departures.">
+  <h2 id="philadelphia-h" class="new-title">Indego Is Expanding Across a City With Uneven Heat</h2>
+  <div class="dual-map">
+    <div class="map-column">
+      <div class="map-intro">
+        <h3 class="figure-heading">Neighborhood heat exposure varies</h3>
+        <p>The city flags both as hot spots. Hunting Park has a heat relief plan. Point Breeze was selected for sidewalk shade stations.</p>
+      </div>
+      <figure class="figure">
+        <img src="assets/philadelphia-heat.webp?v=2" width="1120" height="624" alt="Map of Philadelphia’s census tract heat exposure index with Hunting Park and Point Breeze labeled.">
+        <figcaption>
+          <div class="heat-legend"><span>Lower</span><span class="heat-ramp" aria-hidden="true"><i style="--color:#6e8db7"></i><i style="--color:#b0c4dc"></i><i style="--color:#f4eee0"></i><i style="--color:#dfaf78"></i><i style="--color:#aa5c55"></i></span><span>Higher exposure</span></div>
+          <a href="https://opendataphilly.org/datasets/heat-vulnerability-by-census-tract/">City Heat Exposure Index, 2017–2019. Quintiles across city tracts.</a>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="map-column">
+      <div class="map-intro">
+        <h3 class="figure-heading">Indego use grew as the network expanded</h3>
+        <p>Riders made more than <strong>1.3 million trips in 2025</strong>. The September snapshots show network growth and busy stations.</p>
+      </div>
+      <figure class="figure network-figure">
+        <img id="network-map" src="assets/network-2025.webp?v=2" width="1120" height="624" alt="September 2025 Indego departures by station, with an overview and a Center City close-up.">
     <div class="network-tools" id="network-tools" role="group" aria-label="Indego network snapshots by September"><button type="button" data-year="2016" aria-pressed="false">2016</button><button type="button" data-year="2019" aria-pressed="false">2019</button><button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2025" aria-pressed="true">2025</button><button type="button" id="network-play" class="network-play">Play expansion</button></div>
     <p class="network-stats" id="network-stats" aria-live="polite">September <strong id="network-year">2025</strong> · <strong id="network-stations">283</strong> mapped active stations · <strong id="network-departures">164,836</strong> departures</p>
-    <figcaption>Larger circles indicate more departures at the station. Circle sizes use the same scale every year.</figcaption>
-  </figure></div>
+        <figcaption>Circle sizes show departures on the same scale across years.</figcaption>
+      </figure>
+    </div>
   </div>
-
-  <footer class="foot"><span class="sources"><a href="https://www.inquirer.com/health/heat-islands-hunting-park-philadelphia-climate-change-wildfires-20230703.html">Whelan &amp; Li, 2023 · Hunting Park reporting</a> <a href="https://doi.org/10.1016/j.scs.2026.107282">Khalid &amp; Ermagun, 2026</a> <a href="https://www.rideindego.com/blog/2026-expansion-update/">Indego, 2026 Expansion Update</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/02_network_evolution/tables/station_month_panel.csv">Indego station-month audit</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>Show how neighborhood heat and bike-share activity vary spatially. The City identifies Hunting Park and Point Breeze as hot neighborhoods. Local reporting documents how people seek out the shade they can find. Khalid and Ermagun find that Philadelphia heat advisories are associated with different ridership responses across communities. On the right, advance one or two September snapshots. Circle sizes show departures on a common scale and the counts describe stations with observed activity and coordinates. Places with high use and places with high heat can overlap in different ways. Philadelphia provides a case for other cities expanding bike share under hotter conditions.</p></aside>
+  <footer class="foot"><span class="sources">
+    <a href="https://www.phila.gov/guides/extreme-heat-guide/whos-at-risk/">Philadelphia Extreme Heat Guide</a>
+    <a href="https://www.phila.gov/documents/beat-the-heat-hunting-park/">Hunting Park heat relief plan</a>
+    <a href="https://www.inquirer.com/science/climate/philadelphia-urban-heat-island-climate-change-climate-central-20230726.html">Point Breeze shade project reporting, 2023</a>
+    <a href="https://www.rideindego.com/blog/2026-expansion-update/">Indego, 2026 Expansion Update</a>
+    <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/02_network_evolution/tables/station_month_panel.csv">Indego station-month audit</a>
+    <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+  </span></footer>
+  <aside class="speaker"><p>The city’s extreme heat guide identifies Hunting Park and Point Breeze among its hotter neighborhoods. Both have a history of heat response. Hunting Park’s plan came out in 2019, while the Philadelphia Inquirer reported in 2023 on plans for sidewalk shade stations in Point Breeze and three other neighborhoods. The map shows a relative tract exposure index combining surface temperature and other environmental indicators. On the right, the same September departure scale shows growth and station-level activity. The Center City inset distinguishes closely spaced stations. Philadelphia provides a case for other cities expanding bike share under hotter conditions.</p></aside>
 </section>
 
 <section class="slide" id="route-tradeoffs" data-time="54" data-section="I. Introduction and Research Motivation" aria-labelledby="route-tradeoffs-h">
   <div class="slide-header"><span class="chapter">I. Introduction and Research Motivation</span><span class="topic">Street-scale motivation</span></div>
   <h2 id="route-tradeoffs-h" class="new-title">The Same Trip Can Have Very Different Routes</h2>
-  <div class="content-split illustration-first">
-    <figure class="figure case-image">
-      <img src="assets/lemon-hill-comparison.webp" alt="Real street map of two bicycle routes from Lemon Hill West to 23rd and Fairmount, with tree canopy shown in green." >
-      <figcaption><div class="legend case-key"><span><i class="key common"></i>Most common matched path</span><span><i class="key short"></i>Shortest legal path</span><span><i class="key canopy"></i>Tree canopy, 2018</span></div>Routes connect to the network near each station.</figcaption>
+  <p class="route-pair">Lemon Hill West to 23rd &amp; Fairmount</p>
+  <div class="route-visuals">
+    <figure class="figure route-overview">
+      <img src="assets/lemon-hill-comparison.webp" alt="Map of two bicycle routes from Lemon Hill West to 23rd and Fairmount. The shortest legal path is orange, the most common matched path is blue, and tree canopy is green.">
+      <figcaption>
+        <div class="legend case-key"><span><i class="key short"></i>Shortest legal path</span><span><i class="key common"></i>Most common matched path</span><span><i class="key canopy"></i>Tree canopy, 2018</span></div>
+        The photos show one segment of each path. Statistics cover the full route.
+      </figcaption>
     </figure>
-    <div class="case-info">
-      <h3>Lemon Hill West to 23rd &amp; Fairmount</h3>
-      <table class="route-list case-table">
-        <thead><tr><th>Attribute</th><th>Shortest</th><th>Common path</th></tr></thead>
-        <tbody><tr><td>Distance</td><td>804 m</td><td>1,099 m</td></tr>
-        <tr><td>Bicycle facility coverage</td><td>47%</td><td>84%</td></tr>
-        <tr><td>Longest facility gap</td><td>425 m</td><td>179 m</td></tr></tbody>
-      </table>
-      <p>The common path has more facility coverage and passes through a different canopy pattern. Riders also spend more distance on the network.</p>
-      <p class="smallprint">The route audit flags 174 m against the mapped facility direction on the common path. Canopy describes land cover. Actual exposure depends on shade and radiation at the time of travel.</p>
-    </div>
+    <figure class="figure street-scene">
+      <img src="assets/fairmount-avenue.webp" alt="Fairmount Avenue, a wide street with travel and turn lanes and no marked bike lane in this view.">
+      <figcaption>
+        <h3><i class="key short" aria-hidden="true"></i>Shortest legal path</h3>
+        <p>Fairmount Avenue is wide and has no marked bike lane on this stretch.</p>
+        <dl class="scene-metrics">
+          <div><dt>Route length</dt><dd>804 m</dd></div>
+          <div><dt>Bike facility coverage</dt><dd>47%</dd></div>
+          <div><dt>Longest facility gap</dt><dd>425 m</dd></div>
+        </dl>
+      </figcaption>
+    </figure>
+    <figure class="figure street-scene">
+      <img src="assets/shaded-trail.webp" alt="A paved trail beside the roadway, with nearby trees shading parts of the path.">
+      <figcaption>
+        <h3><i class="key common" aria-hidden="true"></i>Most common matched path</h3>
+        <p>This stretch follows a trail separated from traffic, with shade from nearby trees.</p>
+        <dl class="scene-metrics">
+          <div><dt>Route length</dt><dd>1,099 m</dd></div>
+          <div><dt>Bike facility coverage</dt><dd>84%</dd></div>
+          <div><dt>Longest facility gap</dt><dd>179 m</dd></div>
+        </dl>
+      </figcaption>
+    </figure>
   </div>
-  <p class="takeaway"><strong>Research gap.</strong> Indego records identify which trips occur. Evaluating whether shade, directness, and usable facilities align requires route and time-specific exposure data.</p>
-  <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route validation report</a> <a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587">City of Philadelphia and University of Vermont, 2018 land cover</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>This directed pair had 154 recorded Indego rides in the project’s summer 2026 audit. The blue line is a representative of the most common matched public route cluster, supported by 61 distinct Ride with GPS users. The orange line is the shortest path with legal travel directions in the project network. The route audit compares facility coverage in the direction of travel and flags a direction conflict on the common path. Point out that canopy is a map of physical conditions from 2018. Solar angle, building shade, and time spent on each link are still needed before ranking route exposure. Transition to the measurement, behavior, and planning literature that explains why these pieces must be evaluated together.</p></aside>
+  <footer class="foot"><span class="sources">
+    <a href="../report.html">Philadelphia route validation report</a>
+    <a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587">Philadelphia and University of Vermont, 2018 land cover</a>
+    <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+    <span>Street View imagery © Google Maps</span>
+  </span></footer>
+  <aside class="speaker"><p>This directed pair had 154 recorded Indego rides in the project’s summer 2026 audit. The blue line represents the most common matched public route cluster, supported by 61 distinct Ride with GPS users. The orange line is the shortest path with legal travel directions in the project network. Use the two street-level views to show what the alternatives feel like on the ground. One pictured stretch puts the rider on Fairmount Avenue without a marked bike lane, while the other follows a separated trail with trees nearby. The whole-route measures show the distance and facility trade-off.</p></aside>
 </section>
 
 <section class="slide" id="literature-scales" data-time="32" data-section="II. Literature Review" aria-labelledby="literature-scales-h">
@@ -395,10 +424,10 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="literature-behavior" data-time="32" data-section="II. Literature Review" aria-labelledby="literature-behavior-h">
   <div class="slide-header"><span class="chapter">II. Literature Review</span><span class="topic">Behavioral Adaptation and Route Choice</span></div>
-  <h2 id="literature-behavior-h" class="new-title">Riders Can Adjust Trips When Practical Options Exist</h2>
+  <h2 id="literature-behavior-h" class="new-title">Riders Adjust Trips When Practical Options Exist</h2>
  <div class="content-split"><div class="steps">
  <div><h3>Heat changes travel behavior</h3><p>People can change trip timing, mode, or route. Fixed schedules and limited alternatives constrain which adjustments are possible.</p></div>
- <div><h3>Continuing to travel can reflect limited flexibility</h3><p>Stechemesser and Wenz found smaller or no heat-related reductions in subway use in some disadvantaged New York City neighborhoods.</p></div>
+ <div><h3>Continuing to travel can reflect limited options</h3><p>Stechemesser and Wenz found smaller or no heat-related reductions in subway use in some disadvantaged New York City neighborhoods.</p></div>
  <div><h3>Cyclists weigh route attributes together</h3><p>Using observed Global Positioning System (GPS) traces, Broach and colleagues find that distance, cycling facilities, intersections, and traffic all relate to route choice.</p></div>
  </div><figure class="figure paper-image behavior">
       <img src="assets/behavior-heat.webp" alt="Map of neighborhood changes in New York City subway use associated with an increase in maximum temperature from 19.5 to 30 degrees Celsius." >
@@ -410,7 +439,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="literature-planning" data-time="34" data-section="II. Literature Review" aria-labelledby="literature-planning-h">
   <div class="slide-header"><span class="chapter">II. Literature Review</span><span class="topic">Planning Interventions and Research Gap</span></div>
-  <h2 id="literature-planning-h" class="new-title">Planning Can Change Exposure and the Routes Riders Can Use</h2>
+  <h2 id="literature-planning-h" class="new-title">Planning Can Reduce Heat and Improve Route Options</h2>
  <div class="content-split"><div class="steps">
  <div><h3>Cool streets riders already use</h3><p>Shade and street design can reduce exposure on existing corridors. Amsterdam’s bicycle-lane shade map shows how to identify gaps in coverage.</p></div>
  <div><h3>Make lower-exposure routes easier to use</h3><p>A shorter connection or continuous bicycle facility can make an otherwise unattractive option practical.</p></div>
@@ -425,7 +454,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="research-design" data-time="45" data-section="III. Research Design and Methods" aria-labelledby="research-design-h">
   <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research questions and how they connect</span></div>
-  <h2 id="research-design-h" class="new-title">From Existing Bike-Share Trips to Network Priorities</h2>
+  <h2 id="research-design-h" class="new-title">From Existing Trips to Cycling Network Priorities</h2>
  <div class="flow">
    <article><p class="eyeline">Research Question 1</p><h3>Which trips does the network already serve?</h3><p>Where and when do Indego trips occur, and how do those patterns vary by temperature and season?</p><p class="handoff">Observed trip counts by station pair and thermal condition</p></article>
    <article><p class="eyeline">Research Question 2</p><h3>Where are lower-exposure routes also attractive?</h3><p>For the same trip, compare thermal exposure and predicted route-choice preferences while accounting for travel time and cycling conditions.</p><p class="handoff">Exposure and predicted choice for each alternative</p></article>
@@ -457,7 +486,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="rq1-demand" data-time="48" data-section="III. Research Design and Methods" aria-labelledby="rq1-demand-h">
   <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 1 · Existing travel needs</span></div>
-  <h2 id="rq1-demand-h" class="new-title">Where and When Do Existing Bike-Share Trips Occur?</h2>
+  <h2 id="rq1-demand-h" class="new-title">Where and When Do Indego Trips Occur?</h2>
  <div class="content-split">
    <div class="steps numbered">
     <div><h3>Describe where trips go</h3><p>Map directed origin–destination (OD) pairs and summarize trip volumes, durations, and time of day by season.</p></div>
@@ -472,13 +501,13 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="rq2-matching" data-time="54" data-section="III. Research Design and Methods" aria-labelledby="rq2-matching-h">
   <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 2 · Observed route proxies</span></div>
-  <h2 id="rq2-matching-h" class="new-title">From a Public Ride to a Station-to-Station Route Proxy</h2>
+  <h2 id="rq2-matching-h" class="new-title">Matching Public Rides to Indego Station Pairs</h2>
  <div class="content-split illustration-first">
   <figure class="figure"><canvas data-figure="matching" width="930" height="440" role="img" aria-label="A longer public ride passes near two bike-share stations in order, allowing the connecting segment to be extracted.">Illustration of two station buffers on a public trace.</canvas><figcaption>Matching schematic. The highlighted section lies between the stations in the observed direction.</figcaption></figure>
   <div class="steps numbered">
    <div><h3>Map-match the observed trajectory</h3><p>Align the public time-stamped trace to the routable bicycle network.</p></div>
-   <div><h3>Anchor and extract the connecting segment</h3><p>Require a valid approach to both station locations in their observed order. Use the coordinates in effect at the time.</p></div>
-   <div><h3>Check which pairs the sample represents</h3><p>Test station search distances and audit coverage by thermal conditions, location, and observed trip volume.</p></div>
+   <div><h3>Extract the segment between stations</h3><p>Require a valid approach to both station locations in their observed order. Use the coordinates in effect at the time.</p></div>
+   <div><h3>Check which station pairs are covered</h3><p>Test station search distances and audit coverage by thermal conditions, location, and observed trip volume.</p></div>
   </div>
  </div>
   <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route validation report</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/reports/findings_and_limitations.md">Summer 2026 trajectory audit</a></span></footer>
@@ -505,7 +534,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="rq2-exposure" data-time="56" data-section="III. Research Design and Methods" aria-labelledby="rq2-exposure-h">
   <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 2 · Time-specific thermal exposure</span></div>
-  <h2 id="rq2-exposure-h" class="new-title">Measure Exposure When a Rider Reaches Each Street</h2>
+  <h2 id="rq2-exposure-h" class="new-title">Measuring Heat Exposure Along Each Route</h2>
  <div class="content-split">
    <div class="steps numbered">
     <div><h3>Use a common departure time</h3><p>Estimate when the cyclist reaches each segment of every alternative.</p></div>
@@ -528,7 +557,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  <div class="content-split">
    <div class="steps">
     <div><h3>Estimate one revealed-preference model</h3><p>Fit a Path-Size Logit model to matched choices. Include travel time, facilities, traffic and intersections, and thermal exposure. The path-size term accounts for overlap.</p></div>
-    <div><h3>Compare modeled choice with route exposure</h3><p>For the same pair and thermal condition, see whether the alternatives with low estimated exposure also rank highly on predicted choice.</p></div>
+    <div><h3>Compare route choice and heat exposure</h3><p>For the same pair and thermal condition, see whether the alternatives with low estimated exposure also rank highly on predicted choice.</p></div>
     <div><h3>Check uncertainty and transfer</h3><p>Evaluate held-out choices, vary the choice-set rules, and examine where the trajectory sample supports comparisons across conditions.</p></div>
    </div>
    <div class="model-guide"><p class="guide-head">How to read the route comparisons</p>
@@ -542,7 +571,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="rq3-interventions" data-time="52" data-section="III. Research Design and Methods" aria-labelledby="rq3-interventions-h">
   <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 3 · Targeted improvements</span></div>
-  <h2 id="rq3-interventions-h" class="new-title">What Could Make Lower-Exposure Travel Practical?</h2>
+  <h2 id="rq3-interventions-h" class="new-title">How Could the Network Make Cooler Routes Usable?</h2>
  <div class="interventions-list">
  <table class="route-list method-table"><thead><tr><th>Intervention</th><th>What changes in the scenario</th><th>What can improve for the rider</th></tr></thead><tbody>
   <tr><td>Street shade</td><td>Update modeled radiation or shade along an exposed link.</td><td>A route riders already favor can have lower thermal exposure.</td></tr>
@@ -557,11 +586,11 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="rq3-priorities" data-time="55" data-section="III. Research Design and Methods" aria-labelledby="rq3-priorities-h">
   <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 3 · Evaluate and prioritize</span></div>
-  <h2 id="rq3-priorities-h" class="new-title">Where Would Each Intervention Benefit Existing Trips?</h2>
+  <h2 id="rq3-priorities-h" class="new-title">Where Would Each Intervention Help Most?</h2>
  <div class="flow">
    <article><p class="eyeline">Baseline and scenario</p><h3>Recalculate route exposure and preference</h3><p>Apply the Research Question 2 model to both networks at the same departure conditions.</p></article>
    <article><p class="eyeline">Observed travel</p><h3>Weight the difference by trips already made</h3><p>For each station pair and condition, compare expected exposure and weight that change by the observed Indego trip count.</p></article>
-   <article><p class="eyeline">Priority map</p><h3>Rank candidate links within each intervention type</h3><p>Show benefits, station-pair coverage, and rank stability for shade, facilities, and connections.</p></article>
+   <article><p class="eyeline">Priority map</p><h3>Rank links within each intervention type</h3><p>Show benefits, station-pair coverage, and rank stability for shade, facilities, and connections.</p></article>
  </div>
  <div class="takeaway">Flag places where coverage is limited and test sensitivity to assumed intervention effects, route preferences, and transfer to Indego.</div>
   <footer class="foot">Output: separate map layers for street shade, bicycle facilities, and connections</footer>
@@ -644,7 +673,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="appendix-references" data-time="0" data-section="Appendix" aria-labelledby="appendix-references-h">
   <div class="slide-header"><span class="chapter">Appendix</span><span class="topic">Selected references</span></div>
-  <h2 id="appendix-references-h" class="new-title">Sources for the Proposal and Pilot</h2><div class="refs"><p><b>Climate extremes</b><span class="sources"><a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025">World Meteorological Organization, State of the Global Climate 2025</a> <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/">Intergovernmental Panel on Climate Change, 2023</a></span></p><p><b>Bike-share response</b><span class="sources"><a href="https://doi.org/10.1016/j.jtrangeo.2021.103155">Bean et al., 2021</a> <a href="https://doi.org/10.1016/j.tbs.2024.100821">C. Li et al., 2024</a> <a href="https://doi.org/10.1016/j.trd.2025.104792">H. Li et al., 2025</a></span></p><p><b>Philadelphia case</b><span class="sources"><a href="https://www.phila.gov/media/20260112120301/2026HMP_seconddraft.pdf#page=170">City of Philadelphia, 2026 draft Hazard Mitigation Plan, Fig. 4-10</a> <a href="https://doi.org/10.1016/j.scs.2026.107282">Khalid &amp; Ermagun, 2026</a> <a href="https://www.rideindego.com/blog/2026-expansion-update/">Indego, 2026 Expansion Update</a></span></p><p><b>Street microclimate</b><span class="sources"><a href="https://doi.org/10.1016/j.uclim.2023.101615">X. Li et al., 2023</a> <a href="https://doi.org/10.1177/23998083241274391">X. Li, 2025</a> <a href="https://doi.org/10.1016/j.compenvurbsys.2021.101678">X. Li &amp; Wang, 2021</a></span></p><p><b>Behavior and route choice</b><span class="sources"><a href="https://publications.pik-potsdam.de/rest/items/item_28673_5/component/file_28999/content?download=true#page=7">Stechemesser &amp; Wenz, 2023, Fig. 2A</a> <a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://doi.org/10.1080/01441647.2024.2355468">Łukawska, 2024</a></span></p><p><b>Heat-aware planning</b><span class="sources"><a href="https://www.repository.cam.ac.uk/items/e7448913-e478-46af-b730-cd3e0896c589">Cao et al., 2024, Fig. 8</a> <a href="https://doi.org/10.1016/j.scs.2025.106697">Ma et al., 2025</a> <a href="https://doi.org/10.1016/j.jtrangeo.2024.104094">Tera et al., 2025</a></span></p><p><b>Project data</b><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego bike-share data</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/02_network_evolution/tables/station_month_panel.csv">Indego station-month audit</a> <a href="../report.html">Philadelphia route validation report</a></span></p><p><b>Canopy and street basemap</b><span class="sources"><a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587">City of Philadelphia and University of Vermont, 2018 land cover</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></p></div>
+  <h2 id="appendix-references-h" class="new-title">Sources for the Proposal and Pilot</h2><div class="refs"><p><b>Climate extremes</b><span class="sources"><a href="https://wmo.int/publication-series/state-of-global-climate/state-of-global-climate-2025">World Meteorological Organization, State of the Global Climate 2025</a> <a href="https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/">Intergovernmental Panel on Climate Change, 2023</a></span></p><p><b>Bike-share response</b><span class="sources"><a href="https://doi.org/10.1016/j.jtrangeo.2021.103155">Bean et al., 2021</a> <a href="https://doi.org/10.1016/j.tbs.2024.100821">C. Li et al., 2024</a> <a href="https://doi.org/10.1016/j.trd.2025.104792">H. Li et al., 2025</a></span></p><p><b>Philadelphia case</b><span class="sources"><a href="https://opendataphilly.org/datasets/heat-vulnerability-by-census-tract/">Philadelphia Heat Exposure Index by census tract</a> <a href="https://doi.org/10.1016/j.scs.2026.107282">Khalid &amp; Ermagun, 2026</a> <a href="https://www.rideindego.com/blog/2026-expansion-update/">Indego, 2026 Expansion Update</a></span></p><p><b>Street microclimate</b><span class="sources"><a href="https://doi.org/10.1016/j.uclim.2023.101615">X. Li et al., 2023</a> <a href="https://doi.org/10.1177/23998083241274391">X. Li, 2025</a> <a href="https://doi.org/10.1016/j.compenvurbsys.2021.101678">X. Li &amp; Wang, 2021</a></span></p><p><b>Behavior and route choice</b><span class="sources"><a href="https://publications.pik-potsdam.de/rest/items/item_28673_5/component/file_28999/content?download=true#page=7">Stechemesser &amp; Wenz, 2023, Fig. 2A</a> <a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://doi.org/10.1080/01441647.2024.2355468">Łukawska, 2024</a></span></p><p><b>Heat-aware planning</b><span class="sources"><a href="https://www.repository.cam.ac.uk/items/e7448913-e478-46af-b730-cd3e0896c589">Cao et al., 2024, Fig. 8</a> <a href="https://doi.org/10.1016/j.scs.2025.106697">Ma et al., 2025</a> <a href="https://doi.org/10.1016/j.jtrangeo.2024.104094">Tera et al., 2025</a></span></p><p><b>Project data</b><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego bike-share data</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/02_network_evolution/tables/station_month_panel.csv">Indego station-month audit</a> <a href="../report.html">Philadelphia route validation report</a></span></p><p><b>Canopy and street basemap</b><span class="sources"><a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587">City of Philadelphia and University of Vermont, 2018 land cover</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></p></div>
   <footer class="foot">Figure-level credits are linked on the relevant slides</footer>
   <aside class="speaker"><p>Open the original figures, route audit, or data while answering questions.</p></aside>
 </section>
@@ -713,11 +742,13 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   let networkIndex = networkSnapshots.length - 1;
   let networkTimer;
 
+  const networkImage = year => 'assets/network-' + year + '.webp?v=2';
+
   function showNetworkYear(index) {
     networkIndex = index;
     const [year, stations, departures] = networkSnapshots[index];
-    networkMap.src = 'assets/network-' + year + '.webp';
-    networkMap.alt = 'September ' + year + ' Indego station locations sized by departures.';
+    networkMap.src = networkImage(year);
+    networkMap.alt = 'September ' + year + ' Indego departures by station, with an overview and a Center City close-up.';
     networkYear.textContent = String(year);
     networkStations.textContent = stations.toLocaleString('en-US');
     networkDepartures.textContent = departures.toLocaleString('en-US');
@@ -788,7 +819,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     if (active.id === 'philadelphia') {
       for (const [year] of networkSnapshots) {
         const image = new Image();
-        image.src = 'assets/network-' + year + '.webp';
+        image.src = networkImage(year);
       }
     }
   }
@@ -993,7 +1024,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   document.documentElement.classList.add('js');
   controls.hidden = false;
   slides.forEach((slide,index) => {
-    slide.querySelector('.foot').dataset.number = String(index + 1).padStart(2,'0') + ' / ' + slides.length;
+    const footer = slide.querySelector('.foot');
+    if (footer) footer.dataset.number = String(index + 1).padStart(2,'0') + ' / ' + slides.length;
   });
   previous.addEventListener('click', () => showSlide(current - 1));
   next.addEventListener('click', () => showSlide(current + 1));
