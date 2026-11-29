@@ -215,7 +215,7 @@ code{background:#f1f1ef;padding:0 4px;border-radius:3px;font-size:12.5px}
 <li><b>虚拟连接</b>：OSM 本身不连通、且缺口不超过 JUMP_M 米、JUMP_S 秒时，用一条 edge_id = −1 的直线连上。</li>
 <li>其余情况切断。</li></ul></div>
 <h3>参数</h3><table id="t_par6"></table>
-<h3>修补计数（v4 → 当前 v5）</h3><table id="t_walk"></table>
+<h3>修补计数（v4 → 当前 v6）</h3><table id="t_walk"></table>
 <div class="row"><div><h3>虚拟连接下面是什么（中点 8 m 内、不在匹配路网中的 OSM way）</h3><table class="l" id="t_vc"></table>
 <p class="lead" style="max-width:540px">当前共 <b data-n="vcount"></b> 处虚拟连接。分布高度集中：最多的 200 个 10 m 网格占了 <b data-n="v_top200_pct"></b>%。</p></div>
 <div class="chart" id="h_vlen"></div></div>
@@ -293,7 +293,7 @@ code{background:#f1f1ef;padding:0 4px;border-radius:3px;font-size:12.5px}
 <li><b>T3 速度</b>：用 RWGPS 路线长度和 Indego 时长推出的 Indego 速度是否合理。</li>
 <li><b>T4 时间分布</b>：被覆盖的 OD 上，RWGPS 子路径与 Indego 行程的小时分布和工作日比例。</li></ul></div>
 <div id="transfer"></div>
-<div class="box"><h4>初步解读（v5，具体数字见上表）</h4><ul>
+<div class="box"><h4>初步解读（v6，具体数字见上表）</h4><ul>
 <li><b>行程目的、活动类型对同一 OD 上的路线几乎没有影响</b>：点到点 vs 环线/往返、通勤/普通 vs 公路/砾石/山地，两组的路段相似度与随机分组基线相同（约 0.65–0.69），设施比例差 ≤ 1.5 个百分点。</li>
 <li><b>速度有轻微影响</b>：≤ 18 km/h 的慢骑手与快骑手相似度 0.60，低于基线 0.64，但设施比例与绕路比没有差别。</li>
 <li><b>团骑差异最大</b>：相似度 0.61 vs 基线 0.68，设施比例低约 2.4 个百分点，低压力比例明显更低。这支持在路线集中对团骑<b>降权</b>（例如每个团骑事件算 1 个用户）。</li>
@@ -332,7 +332,8 @@ T('versions',['版本','路网','变化'],[['v1','v2 网','固定参数 σ=8 m�
  ['v2','v2 网','σ、β 从数据估计，抽稀取 2σ；去掉先验；单行规则（逆行加代价）；折返有长度上限；擦除小环、丢弃含大环的子路径；锚点半径稳健性检验'],
  ['v3','full 网（含人行横道）','路网加入人行横道'],
  ['v4','main 网（删孤岛之前）','匹配路网改为主要路网 + 绿道及与之相连的步道；去掉人行横道和孤立的小支路；新增标准自行车设施图层（类型和方向）以及设施上逆行的指标'],
- ['v5（当前）','main 网','保留有自行车许可的人行道（修复 Camden 经 Ben Franklin 大桥的连接）；只保留最大连通分量，删除孤岛；新增路线层面的设施指标与人群可迁移性的初步检验']]);
+ ['v5','main 网','保留有自行车许可的人行道（修复 Camden 经 Ben Franklin 大桥的连接）；只保留最大连通分量，删除孤岛；新增路线层面的设施指标与人群可迁移性的初步检验'],
+ ['v6（当前）','main 网','轨迹首尾不再各截掉 200 m（RWGPS 用户设置的隐私区在公开轨迹中已由服务器裁掉）。解析出的行程从 24,087 增至 24,200，≥3 用户的 OD 从 9,632 增至 9,636，其他指标基本不变']]);
 // ---------- 1
 const F_TRIPS=[['trip_id','RWGPS 行程编号'],['user_hash','用户编号的哈希（不保存原始编号）'],['summer_year','年份'],['departed_local','出发时间（本地）'],['activity_type','活动类型（cycling:road、mountain、e-bike 等）'],['device','记录设备'],['n_points_raw / n_points_kept','原始点数 / 清洗后保留的点数'],['n_segments','轨迹段数（暂停会分段）'],['track_length_m','由点计算的轨迹长度'],['share_in_city_bbox','落在费城外接框内的点的比例'],['start_utc / end_utc','首末点时间'],['median_dt_s','相邻点时间间隔的中位数']];
 const F_POINTS=[['trip_id, segment','行程与轨迹段'],['t_utc','时间（UTC，毫秒）'],['lat, lon','WGS84 坐标'],['ele_m','海拔'],['dist_m','沿轨迹的累计距离'],['in_city_bbox','是否在费城外接框内']];
@@ -376,7 +377,7 @@ T('t_dev',['设备品牌','行程','平均偏移 m','长度比'],N.device);
 const R=N.rs.params;
 T('t_par6',['参数','取值','来源','检验'],[['SPUR_M',R.SPUR_M+' m',tag('set','设定'),NO],['BRIDGE_M',R.BRIDGE_M+' m',tag('set','设定'),NO],['JUMP_M / JUMP_S',R.JUMP_M+' m / '+R.JUMP_S+' s',tag('set','设定'),NO+' 长度分布见右图']]);
 const wl={spurs:'删除的短折返',long_excursions:'长折返（在此切断）',bridges:'拼接补洞',bridges_wrong_way:'其中只能逆行补上',bridge_edges:'补洞用到的路段数',jumps:'虚拟连接',breaks:'切断'};
-T('t_walk',['项目','v4','v5（当前）'],Object.keys(wl).map(k=>[wl[k],N.walk_v3[k]??'',N.walk[k]]));
+T('t_walk',['项目','v4','v6（当前）'],Object.keys(wl).map(k=>[wl[k],N.walk_v3[k]??'',N.walk[k]]));
 T('t_vc',['8 m 内最近的路网外 way','%'],N.vcause);
 // ---------- 7, 8
 T('t_loop',['项目','数值'],[['观察到的回访（环）',N.loops.loops_seen],['擦除的小环',N.loops.small_loops_erased],['擦除的里程 (km)',N.loops.erased_km],['因含大环丢弃的子路径',N.rs.dropped.loop],['LOOP_M',R.LOOP_M+' m']]);
