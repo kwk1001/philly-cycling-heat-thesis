@@ -421,6 +421,93 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .mobile-period{display:inline}
  .closing h2{font-size:54px}.closing-line,.questions-line{font-size:23px}
 }
+.design-diagram{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:46px 34px;position:relative;margin:28px 0 0}
+.design-box{position:relative;text-align:center;padding:14px 12px;min-width:0;border:1px solid #abc3d1;background:#edf4f7}
+.design-box h3{font-size:22px;margin:0 0 5px}
+.design-box p{font-size:17px;line-height:1.24;margin:0}
+.design-box b{display:block;font-size:14px;margin-bottom:5px}
+.design-input,.design-node:not(.improve){--pointer:#54768e}
+.design-input::after,.design-node:not(.improve)::after{content:"";position:absolute;left:calc(50% - 5px);bottom:-46px;width:10px;height:45px;background:var(--pointer);clip-path:polygon(40% 0,60% 0,60% 82%,100% 82%,50% 100%,0 82%,40% 82%)}
+.design-node{color:#fff;border:0;align-content:center}
+.design-node h3{color:inherit}
+.design-node.demand{background:#346862}
+.design-node.routes{grid-column:span 2;background:#385e88}
+.design-node.demand::before{content:"";position:absolute;right:-34px;top:calc(50% - 5px);width:34px;height:10px;background:#54768e;clip-path:polygon(0 40%,78% 40%,78% 0,100% 50%,78% 100%,78% 60%,0 60%)}
+.design-node.improve{grid-column:1/-1;width:83%;justify-self:center;background:#8a5b34}
+.method-stage{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin:-11px 0 9px;color:#50687d;font-size:14px}
+.method-stage span{padding:4px 8px;background:#edf3f8}
+.method-stage span[aria-current]{background:#326276;color:white;font-weight:700}
+.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
+.method-grid>*,.method-columns>*{min-width:0}
+.method-grid h3{font-size:21px;margin:0 0 7px}
+.method-grid figure{margin:0}
+.method-grid figure>img{display:block;width:100%;height:auto}
+.method-grid .demand-trend{height:239px;object-fit:contain}
+.method-grid .network-map{height:232px;object-fit:contain;background:#f3f6f8}
+.method-grid .network-stats{font-size:15px}
+.method-levels{display:grid;gap:13px}
+.method-levels div{padding:11px 15px;background:#edf4f9;border-left:3px solid #699ab8}
+.method-levels p{font-size:17px;line-height:1.28;margin:0}
+.method-levels h3{margin-bottom:4px}
+.compact-detail{margin:16px 0 0;font-size:17px;line-height:1.31}
+.method-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.method-columns article{padding:12px;background:#f1f6fa;border:1px solid #d3e1ed}
+.method-columns img{display:block;width:100%;height:170px;object-fit:cover;border:0}
+.method-columns .attribute-image{height:182px;object-fit:contain;background:#fff}
+.method-columns h3{font-size:22px;margin:9px 0 6px}
+.method-columns p{font-size:16px;line-height:1.29;margin:0}
+.method-columns p+p{margin-top:7px}
+.method-tag{display:inline-block;padding:3px 6px;border:1px solid #afc5d3;color:#234e69;background:#faffff;font-size:12px;font-weight:750;line-height:1.18}
+.method-tag.proposed{background:#fff1df;border-color:#e0bd91;color:#744818}
+.method-compare img,.matching-figure img{width:100%;height:auto;display:block}
+.method-compare,.matching-figure{margin-top:16px}
+.method-compare figcaption,.matching-figure figcaption{margin-top:5px}
+.two-samples{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:12px}
+.two-samples div{background:#edf4fa;border-left:4px solid #2d6fa4;padding:11px 13px}
+.two-samples div+div{background:#eaf4f1;border-color:#438579}
+.two-samples h3{font-size:20px;margin:0 0 4px}
+.two-samples p{font-size:16px;margin:0;line-height:1.28}
+.trajectory-labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-inline:13px;margin:13px 0 0}
+.trajectory-labels strong{display:block;font-size:18px;color:var(--blue-deep)}
+.trajectory-labels span{display:block;font-size:14px;color:var(--muted)}
+.anchor-results{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(3,minmax(0,.62fr));align-items:center;gap:12px;margin-top:15px;padding:10px 15px;background:#ecf4f8;font-size:15px}
+.anchor-results p{margin:0;line-height:1.25}
+.anchor-results b{display:block;font-size:22px;color:var(--blue-deep)}
+.choice-detail{margin-top:16px}
+.choice-detail .route-list{font-size:16px}
+.choice-detail .route-list th,.choice-detail .route-list td{padding:10px 8px}
+.choice-detail .route-list td:first-child{width:44%}
+.choice-detail .figure img{height:300px}
+.choice-detail .key{flex-shrink:0}
+.choice-detail .legend{gap:4px 12px}
+.choice-detail .compact-detail{font-size:16px}
+.utility-compact{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin:20px 0 0}
+.utility-compact article{padding:13px 15px;background:#edf4fa;min-width:0}
+.utility-compact .formula{margin:6px 0 0;font-size:26px}
+.utility-compact h3,.route-result h3{font-size:20px;margin:0 0 5px}
+.route-result{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.route-result article{background:#eaf4f1;padding:10px 14px}
+.route-result article+article{background:#fff3e5}
+.route-result p{font-size:17px;line-height:1.26;margin:0}
+.priority-calculation .map-layers{margin-top:17px}
+.priority-calculation .layer-card p{font-size:15px}
+.priority-calculation .layer-card h3{font-size:20px;margin-bottom:5px}
+.priority-calculation .scenario-equation{margin-top:13px;padding:10px 14px}
+.priority-calculation .formula.effect{font-size:24px}
+.priority-calculation .map-method{margin:10px 0 0;font-size:17px}
+@media(max-width:720px) and (orientation:portrait){
+ .method-grid,.method-columns,.trajectory-labels,.two-samples,.utility-compact,.route-result{grid-template-columns:1fr}
+ .design-diagram{grid-template-columns:1fr;gap:9px}
+ .design-node.routes,.design-node.improve{grid-column:1;width:100%}
+ .design-input::after,.design-node::after,.design-node.demand::before{display:none}
+ .method-stage{justify-content:flex-start;margin:8px 0;flex-wrap:wrap}
+ .method-grid .network-map,.method-grid .demand-trend,.choice-detail .figure img{height:auto}
+ .trajectory-labels{gap:5px;padding:0}
+ .anchor-results{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .anchor-results>p:first-child{grid-column:1/-1}
+ .utility-compact .formula,.priority-calculation .formula.effect{font-size:20px;overflow-wrap:anywhere}
+}
+
 </style>
 </head>
 <body>
@@ -604,212 +691,195 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>The Amsterdam audit identifies existing lanes that could benefit from shade. Tartu added connections, including a university corridor and shared-use crossings, and compared the share of bike-share trips using those links before and after construction. Hong Kong offers another precedent: Ma and colleagues combined modeled pedestrian heat stress with estimated route use to identify streets for renewal. Comparing these benefits for existing bike-share trips remains an open planning question.</p></aside>
 </section>
 
-<section class="slide" id="research-design" data-time="42" data-section="III. Research Design and Methods" aria-labelledby="research-design-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research questions</span></div>
+<section class="slide" id="research-design" data-time="42" data-section="III. Research Design" aria-labelledby="research-design-h">
+  <div class="slide-header"><span class="chapter">III. Research Design</span><span class="topic">Research questions</span></div>
   <h2 id="research-design-h" class="new-title">Existing Trips, Route Trade-offs, and Network Priorities</h2>
   <div class="rq-rows"><article><div><span>Research Question 1</span><h3>Existing bike-share travel needs</h3></div><p>Where and when does existing Indego bike-share travel occur, and how do its spatial and temporal patterns vary with temperature and seasonal thermal conditions?</p></article><article><div><span>Research Question 2</span><h3>Route choice and thermal exposure</h3></div><p>To what extent do thermally favorable alternatives align with cyclists’ estimated route-choice preferences, and how do travel time and cycling conditions shape their relative attractiveness?</p></article><article><div><span>Research Question 3</span><h3>Targeted improvements and planning priorities</h3></div><p>Where and how could targeted improvements to Philadelphia’s cycling network provide more thermally favorable and practically usable routes for existing bike-share travel across different thermal conditions?</p></article></div>
   <footer class="foot"></footer>
   <aside class="speaker"><p>The units of analysis change across questions. Research Question 1 characterizes the trips already made, then records volumes for directed origin and destination pairs under each condition. Research Question 2 tests which routes are attractive and how thermal exposure fits into the trade-off. Research Question 3 applies those estimates to the existing trips and compares the benefits of changes to the network.</p></aside>
 </section>
 
-<section class="slide" id="rq1-demand" data-time="32" data-section="III. Research Design and Methods" aria-labelledby="rq1-demand-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 1 · Existing bike-share travel needs</span></div>
-  <h2 id="rq1-demand-h" class="new-title">Where and When Do Indego Trips Occur?</h2>
-  <div class="content-split "><div class="steps "><div><h3>The trips Philadelphia already serves</h3><p>Identify frequently used station pairs, when trips occur, and how ride durations and distances vary across the network.</p></div>
-<div><h3>How travel varies with season and temperature</h3><p>Describe which connections remain in use under warmer and cooler conditions and how the timing and distribution of trips change.</p></div>
-<div><h3>The observed demand used in planning</h3><p>The output is a set of actual trip counts by directed station pair and thermal condition. Those counts define which trips the intervention analysis serves.</p></div></div>
-  <figure class="figure">
-    <canvas data-figure="hours" width="1020" height="480" role="img" aria-label="Summer 2026 Indego departures by hour. The peak at 5 p.m. accounts for 9.7 percent of recorded departures.">Summer 2026 Indego departures by hour. The peak at 5 p.m. accounts for 9.7 percent of recorded departures.</canvas>
-    <figcaption>Pilot example: share of observed Indego departures by hour, summer 2026. <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/tables/hourly_profiles.csv">Summer 2026 hourly profiles</a>.</figcaption>
-  </figure></div>
-  <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego bike-share data</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/tables/hourly_profiles.csv">Summer 2026 hourly profiles</a></span></footer>
-  <aside class="speaker"><p>This is a descriptive question about existing demand. The pilot figure shows that abundance of trips varies even within a warm season. Compare time of day, weekday, season and temperature as well as geography. Study the relationship systematically, then carry observed pair-condition counts forward as weights.</p></aside>
-</section>
-
-<section class="slide" id="rq1-method" data-time="40" data-section="III. Research Design and Methods" aria-labelledby="rq1-method-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 1 · Data and analysis</span></div>
-  <h2 id="rq1-method-h" class="new-title">Measure Existing Demand Under Different Conditions</h2>
-  <div class="content-split "><div class="steps numbered"><div><h3>Assemble the trip and weather record</h3><p>Use Indego trips from 2016 through the third quarter of 2026, station location histories, and Philadelphia’s hourly meteorological observations. Assign each trip to the stations in service and its departure-hour weather.</p></div>
-<div><h3>Describe spatial and temporal variation</h3><p>Map directed origin–destination (OD) station pairs. Compare actual trips and trip characteristics by hour, weekday, season, and observed temperature.</p></div>
-<div><h3>Estimate the hourly temperature association</h3><p>Use flexible temperature terms and controls for calendar patterns and station-network availability in a systemwide hourly count regression.</p></div></div>
-  <article class="method-output">
-    <h3>Counts for each station pair and condition</h3>
-    <p class="formula"><var>N</var><sub><i>od,c</i></sub> = ∑<sub><i>j</i></sub> 1(<i>OD</i><sub><i>j</i></sub> = <i>od</i>, <i>C</i><sub><i>j</i></sub> = <i>c</i>)</p>
-    <p><i>j</i> indexes recorded Indego trips. <i>c</i> identifies a season or thermal condition.</p>
-    <p><strong>91.5%</strong> of station-pair days in the summer 2025 pilot had zero observed rides. The regression pools trips at the system-hour level. The planning analysis uses the observed counts by pair and condition.</p>
-  </article></div>
-  <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego bike-share data</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/01_historical_dataset/reports/data_quality_report.md">Historical Indego data audit</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair feasibility audit</a></span></footer>
-  <aside class="speaker"><p>Use the time-stamped record to define both the system-level hourly count and the station-pair weights. Flexible temperature terms can capture nonlinear associations. Calendar and active station coverage controls limit confounding from seasonality and network expansion. The pilot zero-share is calculated over combinations of physical station pairs observed during summer 2025 and days in that summer. The planning simulations hold the observed counts fixed.</p></aside>
-</section>
-
-<section class="slide" id="rq2-overview" data-time="32" data-section="III. Research Design and Methods" aria-labelledby="rq2-overview-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 2 · Route Choice and Thermal Exposure</span></div>
-  <h2 id="rq2-overview-h" class="new-title">Are Lower-Exposure Routes Attractive to Riders?</h2>
-  <div class="content-split "><div class="steps "><div><h3>The same station pair can offer different rides</h3><p>Compare routes serving the same trip under a common departure condition. Routes can differ in travel time, facilities, traffic, and time spent in sun or shade.</p></div>
-<div><h3>Use observed choices to estimate preferences</h3><p>Match public Ride with GPS (RWGPS) trajectories to Indego station pairs. Real choices reveal how route attributes are weighed against one another.</p></div>
-<div><h3>Identify where the current network works</h3><p>Compare each alternative’s estimated thermal exposure and predicted probability. Lower exposure can align with route preferences or compete with a faster or better-equipped alternative.</p></div></div>
-  <figure class="figure ">
-    <img src="assets/lemon-hill-comparison.webp" alt="The two audited paths between Lemon Hill West and 23rd and Fairmount are shown with tree canopy.">
-    <figcaption>Lemon Hill West to 23rd &amp; Fairmount. The pilot compares real paths and mapped tree canopy.</figcaption>
-  </figure></div>
-  <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route validation report</a> <a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587">Philadelphia, 2018 land cover</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>Bring back the station-pair example from the introduction. It shows real route geometries and canopy, not estimated heat or route preferences. The goal is to ask whether a lower-exposure route is competitive given the rest of the trip. Explain the roles of the current network and actual rider choices before introducing the mechanics.</p></aside>
-</section>
-
-<section class="slide" id="rq2-matching" data-time="35" data-section="III. Research Design and Methods" aria-labelledby="rq2-matching-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 2 · Observed route proxies</span></div>
-  <h2 id="rq2-matching-h" class="new-title">Matching Public Rides to Indego Station Pairs</h2>
- <div class="content-split illustration-first">
-  <figure class="figure"><canvas data-figure="matching" width="930" height="440" role="img" aria-label="A longer public ride passes near two bike-share stations in order, allowing the connecting segment to be extracted.">Illustration of two station buffers on a public trace.</canvas><figcaption>Matching schematic. The highlighted section lies between the stations in the observed direction.</figcaption></figure>
-  <div class="steps numbered">
-   <div><h3>Map-match the observed trajectory</h3><p>Match time-stamped Ride with GPS traces to the bicycle network using mapped directions, routes and facilities.</p></div>
-   <div><h3>Extract the segment between stations</h3><p>Require a valid approach to both station locations in their observed order. Use the coordinates in effect at the time.</p></div>
-   <div><h3>Check which station pairs are covered</h3><p>Test station search distances and audit coverage by thermal conditions, location, and observed trip volume.</p></div>
-  </div>
+<section class="slide" id="design-overview" data-time="45" data-section="III. Research Design" aria-labelledby="design-overview-h">
+  <div class="slide-header"><span class="chapter">III. Research Design</span><span class="topic">Research design overview</span></div>
+  <h2 class="new-title" id="design-overview-h">Overall Research Design</h2>
+  
+ <div class="design-diagram" aria-describedby="design-key">
+  <article class="design-box design-input"><h3>Indego trip records</h3><p>Observed trips, station pairs, and departure times</p></article>
+  <article class="design-box design-input"><h3>Ride with GPS</h3><p>Observed routes from a selective rider sample</p></article>
+  <article class="design-box design-input"><h3>Street environment</h3><p>Network, bicycle facilities, and thermal conditions</p></article>
+  <article class="design-box design-node demand"><b>Research Question 1</b><h3>Travel Needs</h3><p>Where and when trips occur<br>Observed demand by pair and thermal condition</p></article>
+  <article class="design-box design-node routes"><b>Research Question 2</b><h3>Route Choice and Thermal Exposure</h3><p>Match routes to Indego pairs<br>Estimate how cyclists weigh time, facilities, and heat</p></article>
+  <article class="design-box design-node improve"><b>Research Question 3</b><h3>Targeted Network Improvements</h3><p>Use observed demand and estimated route preferences to compare interventions</p></article>
  </div>
-  <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route validation report</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/reports/findings_and_limitations.md">Summer 2026 trajectory audit</a></span></footer>
-  <aside class="speaker"><p>The same process was used to identify the station-to-station segments in the Lemon Hill case. A public trajectory may be part of a longer ride and can have a different purpose from an Indego ride. Keep the proxy status explicit and use historical station coordinates. Coverage, sensitivity, and selection checks determine the range of station pairs and times that are supported.</p></aside>
-</section>
+ <p class="sr-only" id="design-key">Indego station pairs define where trajectories are matched. Indego trip counts and estimated route preferences feed the intervention analysis.</p>
 
-<section class="slide" id="rq2-alternatives" data-time="35" data-section="III. Research Design and Methods" aria-labelledby="rq2-alternatives-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 2 · Choice sets</span></div>
-  <h2 id="rq2-alternatives-h" class="new-title">Compare Feasible Alternatives for the Same Trip</h2>
- <div class="content-split illustration-first">
-  <figure class="figure case-image">
-      <img src="assets/lemon-hill-choices.webp" alt="The Lemon Hill example shows a common matched route, the shortest legal path, and a third route observed in the matched trace sample." >
-      <figcaption><div class="legend case-key"><span><i class="key common"></i>Most common matched path</span><span><i class="key short"></i>Shortest legal path</span><span><i class="key other"></i>Another matched path</span></div>Three paths from the project route audit. The proposed model will build a choice set for each observed choice.</figcaption>
-    </figure>
-  <div class="steps numbered">
-   <div><h3>Retain the observed proxy</h3><p>Include each matched, eligible segment as the observed choice in its own set.</p></div>
-   <div><h3>Generate alternatives</h3><p>Use constrained shortest paths or varying link weights. Screen legality, connectivity, and detour limits.</p></div>
-   <div><h3>Track shared links</h3><p>Deduplicate paths and retain their overlap for the choice model.</p></div>
-  </div>
- </div>
-  <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route validation report</a> <a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> <a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587">City of Philadelphia and University of Vermont, 2018 land cover</a></span></footer>
-  <aside class="speaker"><p>The map extends the opening example with a third path documented in the route audit. It illustrates a common approach into 23rd and Fairmount. In estimation, start with one matched choice and generate alternatives on the same network. Vary the routing rule to see whether the conclusions depend heavily on how alternatives were generated. Minutes, route access, and the thermal profile are added to each candidate.</p></aside>
-</section>
-
-<section class="slide" id="rq2-exposure" data-time="38" data-section="III. Research Design and Methods" aria-labelledby="rq2-exposure-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 2 · Time-specific thermal exposure</span></div>
-  <h2 id="rq2-exposure-h" class="new-title">Measuring Heat Exposure Along Each Route</h2>
- <div class="content-split">
-   <div class="steps numbered">
-    <div><h3>Use a common departure time</h3><p>Estimate when the cyclist reaches each segment of every alternative.</p></div>
-    <div><h3>Link that time to street microclimate</h3><p>Use time-specific street microclimate estimates informed by radiation, tree and building shade, wind, air temperature, and built form.</p></div>
-    <div><h3>Aggregate along the ride</h3><p>Test a time-weighted radiant temperature and a duration-sensitive exposure measure. Record travel time and cycling conditions as separate attributes.</p></div>
-   </div>
-   <div class="model-guide"><p class="guide-head">Candidate route exposure measure</p>
-    <p class="metric">Time-weighted mean radiant temperature (MRT)</p>
-    <p class="math" aria-label="Sum of segment MRT times segment riding time divided by total riding time">Σ(MRT<sub>segment</sub> × time<sub>segment</sub>)<br>÷ total riding time</p>
-    <p>A longer path can have a lower average radiant temperature while giving the rider more time outdoors. The duration-sensitive measure checks whether that changes the comparison.</p>
-   </div>
- </div>
-  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.uclim.2023.101615">X. Li et al., 2023</a> <a href="https://doi.org/10.1016/j.compenvurbsys.2021.101678">X. Li &amp; Wang, 2021</a></span></footer>
-  <aside class="speaker"><p>Mean radiant temperature is a candidate because it represents incoming radiation from the surroundings and responds to both tree and building shade. Compare all alternatives for the same reference departure and segment traversal times. Evaluate both average and duration-sensitive exposure because a cooler detour may last longer. Confirm feasible time windows and the final metric after auditing microclimate inputs.</p></aside>
-</section>
-
-<section class="slide" id="rq2-model" data-time="50" data-section="III. Research Design and Methods" aria-labelledby="rq2-model-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 2 · Revealed preference estimation</span></div>
-  <h2 id="rq2-model-h" class="new-title">Estimate Route Choice With Path-Size Logit</h2>
-  <div class="model-equation"><p class="formula utility" aria-label="Utility equals estimated travel time, heat, hot-day heat interaction, bicycle facilities, street conditions, path size, and a random term.">
-   <span><i>U</i><sub><i>ir</i></sub> = β<sub>T</sub><i>T</i><sub><i>ir</i></sub> + β<sub>H</sub><i>H</i><sub><i>ir</i></sub> + β<sub>HH</sub>(<i>H</i><sub><i>ir</i></sub> × <i>Hot</i><sub><i>i</i></sub>)</span>
-   <span class="formula-indent">+ β<sub>B</sub><i>B</i><sub><i>ir</i></sub> + β<sub>S</sub><i>S</i><sub><i>ir</i></sub> + β<sub>PS</sub> ln(<i>PS</i><sub><i>ir</i></sub>) + ε<sub><i>ir</i></sub></span>
- </p></div>
- <div class="equation-detail">
-  <section class="model-inputs" aria-label="Route utility variables">
-    <h3>Route attributes</h3>
-    <dl class="variables"><div><dt>T</dt><dd>Cycling time</dd></div><div><dt>H</dt><dd>Route heat exposure, such as time-weighted mean radiant temperature</dd></div><div><dt>Hot</dt><dd>Indicator for extreme heat at departure</dd></div><div><dt>B</dt><dd>Bicycle facility attributes</dd></div><div><dt>S</dt><dd>Traffic stress, slope, and intersections</dd></div><div><dt>PS</dt><dd>Path-size factor for overlapping alternatives</dd></div></dl>
-  </section>
-  <section class="model-probability" aria-label="Predicted route choice">
-    <h3>Probability within the available choice set</h3>
-    <p class="formula slim" aria-label="The predicted probability of choosing a route is exponential systematic utility divided by the sum of exponentials over available alternatives.">
-     <i>P</i><sub><i>ir</i></sub> =
-     <span class="frac"><span>exp(<i>V</i><sub><i>ir</i></sub>)</span><span>∑<sub><i>k</i> ∈ <i>R</i><sub><i>i</i></sub></sub> exp(<i>V</i><sub><i>ik</i></sub>)</span></span>
-   </p>
-    <p><i>i</i> is a matched ride segment, <i>r</i> is a candidate route, and <i>V</i> is utility’s systematic component. All β coefficients are estimated from observed Ride with GPS choices.</p>
-  </section>
- </div>
-  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://doi.org/10.1016/j.tra.2023.103834">Łukawska et al., 2023</a> <a href="https://doi.org/10.1016/j.tra.2025.104679">Path-Size and Mixed Path-Size Logit, 2025</a></span></footer>
-  <aside class="speaker"><p>Each matched observed segment contributes its chosen route and feasible alternatives for the same station pair. Path size adjusts for shared links. Only alternative-varying exposure enters the heat term, with a hot-day interaction where the sample supports it. Under independent extreme-value errors conditional on observed covariates and the path-size correction, the model produces the displayed choice probabilities. The parameters are estimated from rider choices. No manually assigned preference weights enter the model. Report parameter uncertainty and validate against held-out rides.</p></aside>
-</section>
-
-<section class="slide" id="rq2-interpretation" data-time="40" data-section="III. Research Design and Methods" aria-labelledby="rq2-interpretation-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 2 · Estimated trade-offs and transfer</span></div>
-  <h2 id="rq2-interpretation-h" class="new-title">What Can the Route Choice Model Tell Us?</h2>
-  <table class="route-list interpretations">
-  <thead><tr><th>Empirical question</th><th>Model result to report</th></tr></thead>
-  <tbody>
-   <tr><td>Do riders favor lower-exposure routes?</td><td>Sign, magnitude, and statistical uncertainty of β<sub>H</sub>.</td></tr>
-   <tr><td>Does extreme heat change that preference?</td><td>β<sub>HH</sub> tests the change in heat sensitivity. β<sub>H</sub> + β<sub>HH</sub> is the hot-day heat coefficient.</td></tr>
-   <tr><td>How much extra time trades off against a 1 °C reduction?</td><td>β<sub>H</sub> / β<sub>T</sub> at baseline and (β<sub>H</sub> + β<sub>HH</sub>) / β<sub>T</sub> in extreme heat, in minutes per °C when <i>T</i> is in minutes and <i>H</i> is in °C.</td></tr>
-   <tr><td>Could better facilities make a cooler route more attractive?</td><td>Estimate β<sub>B</sub> and compare predicted probabilities before and after a facility change.</td></tr>
-  </tbody>
- </table>
- <div class="transfer-pair">
-  <article><h3>Ride with GPS estimates preferences</h3><p>Report coefficient estimates, standard errors, confidence intervals, and hypothesis tests.</p></article>
-  <article><h3>Indego defines the trips to serve</h3><p>Apply the estimates to eligible Indego pairs and conditions under a preference-transfer assumption.</p></article>
- </div>
-  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://doi.org/10.1016/j.tra.2023.103834">Łukawska et al., 2023</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair feasibility audit</a></span></footer>
-  <aside class="speaker"><p>Use a negative heat coefficient as evidence that, all else equal, hotter alternatives are less attractive. The coefficient ratio is the additional time associated with a one-degree improvement at the same predicted utility. Its interpretation relies on the signs and stability of the coefficient estimates. A facility-by-heat interaction could test whether the facility relationship changes with heat, if supported by the data. Reweighting by observed distance, time, and geography is a sensitivity analysis for transfer. Indego endpoint data alone cannot identify Indego-specific route-choice coefficients.</p></aside>
-</section>
-
-<section class="slide" id="rq3-overview" data-time="28" data-section="III. Research Design and Methods" aria-labelledby="rq3-overview-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 3 · Targeted Network Improvements</span></div>
-  <h2 id="rq3-overview-h" class="new-title">Where Could Network Changes Help Existing Trips?</h2>
-  <div class="content-split "><div class="steps "><div><h3>Cool a corridor riders already use</h3><p>A shade improvement can lower exposure along a route riders are already likely to take.</p></div>
-<div><h3>Make another route more practical</h3><p>A protected facility or a new connection can change which lower-exposure routes are useful or available.</p></div>
-<div><h3>Compare benefits across places</h3><p>Use route preferences estimated under current conditions and the observed Indego demand to compare interventions at candidate links.</p></div></div>
-  <figure class="figure">
-    <canvas data-figure="scenario-preview" width="1020" height="480" role="img" aria-label="Schematic of the same stations served by a baseline network and a network with one improved link.">Schematic of the same stations served by a baseline network and a network with one improved link.</canvas>
-    <figcaption>Illustrative network edit. Keep the same station pair, departure condition, and observed trip count.</figcaption>
-  </figure></div>
   <footer class="foot"></footer>
-  <aside class="speaker"><p>The planning question has two mechanisms. One can improve conditions on a route without diverting riders. One can also make a cooler option more likely to be used. The planned comparison holds trips fixed, ranks sites within intervention types, and reports how benefits depend on assumptions and route coverage.</p></aside>
+  <aside class="speaker"><p>Indego defines the existing trips and the station pairs that the network needs to serve. Ride with GPS supplies observed route choices, and the street environment describes the alternatives available at the time. Research Question 1 describes travel needs and produces observed volumes by station pair and condition. Research Question 2 estimates route preferences from matched cycling traces. Research Question 3 combines the observed volumes with those preferences to evaluate possible network changes. Hourly city weather classifies conditions for demand analysis, while street microclimate describes exposure along a route.</p></aside>
 </section>
 
-<section class="slide" id="rq3-interventions" data-time="55" data-section="III. Research Design and Methods" aria-labelledby="rq3-interventions-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 3 · Scenario calculation</span></div>
-  <h2 id="rq3-interventions-h" class="new-title">Apply the Same Model to a Changed Network</h2>
-  <div class="simulation-states">
-   <article><h3>Baseline network <i>G</i><sub>0</sub></h3><p>Current route sets, travel times, facilities, and route heat exposure.</p></article>
-   <article><h3>Intervention network <i>G</i><sub>1</sub></h3><p>Update affected attributes and rebuild choice sets and overlap when connectivity changes.</p></article>
+<section class="slide" id="rq1-demand" data-time="40" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-demand-h">
+  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Observed travel patterns</span></div>
+  <h2 class="new-title" id="rq1-demand-h">Understanding Existing Bike-Share Travel</h2>
+  <div class="method-stage" aria-label="Research stage"><span aria-current=step>Travel needs</span> <span>Route choice</span> <span>Interventions</span></div>
+ <div class="method-grid">
+  <figure class="figure pilot-network-tool" data-network>
+   <h3>Where the station network grew</h3>
+   <img src="assets/network-2025.webp" alt="September 2025 Indego departures by station, with a Center City close-up." class="network-map" data-network-map>
+   <div class="network-tools" role="group" aria-label="Select a September network snapshot"><button type="button" data-year="2016" aria-pressed="false">2016</button><button type="button" data-year="2019" aria-pressed="false">2019</button><button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2025" aria-pressed="true">2025</button><button type="button" class="network-play" data-network-play>Play expansion</button></div>
+   <p class="network-stats" aria-live="polite">September <strong data-network-year>2025</strong> · <strong data-network-stations>283</strong> active mapped stations · <strong data-network-departures>164,836</strong> departures</p>
+  </figure>
+  <figure class="figure">
+   <h3>Summer trips grew from 207,000 to 506,000</h3>
+   <img src="assets/pilot-demand-growth.webp" alt="Eligible June to August Indego trips increased from 206,931 in 2016 to 505,599 in 2026." class="demand-trend">
+   <figcaption>Eligible station-to-station trips, June to August, 2016 to 2026.</figcaption>
+  </figure>
  </div>
- <div class="model-equation scenario-equation"><p class="formula effect" aria-label="Demand-weighted reduction in exposure equals the sum over station pairs and thermal conditions of observed trips times the difference in expected exposure between baseline and scenario.">
- <i>ΔE</i> = ∑<sub><i>od,c</i></sub> <i>N</i><sub><i>od,c</i></sub>
- <span>[ ∑<sub><i>r</i> ∈ <i>R</i><sub>0</sub></sub> <i>P</i><sub><i>r</i>,0</sub><i>H</i><sub><i>r</i>,0</sub>
- − ∑<sub><i>r</i> ∈ <i>R</i><sub>1</sub></sub> <i>P</i><sub><i>r</i>,1</sub><i>H</i><sub><i>r</i>,1</sub> ]</span>
- </p></div>
- <div class="simulation-explanation">
-  <p><strong>Hold fixed</strong> <i>N</i><sub><i>od,c</i></sub>, the observed Indego count for station pair <i>od</i> and thermal condition <i>c</i>, and the coefficients estimated in Research Question 2.</p>
-  <p><strong>Recompute</strong> <i>P</i> and <i>H</i> for each scenario. Expected route trips are <i>N</i><sub><i>od,c</i></sub><i>P</i><sub><i>r,s</i></sub> in scenario <i>s</i>. Report changes with uncertainty and the number of trips covered.</p>
+ <p class="compact-detail"><strong>Travel patterns.</strong> Indego records origins, destinations, and trip times. Summer 2026 trips used <strong>51,273 directed station pairs</strong>, and <strong>5 p.m.</strong> was the busiest departure hour.</p>
+  <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/tables/network_scale.csv">Summer demand and station-pair counts</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/tables/hourly_profiles.csv">Hourly departure profile</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair concentration audit</a></span></footer>
+  <aside class="speaker"><p>Indego station locations change as the system grows. The September animation shows active stations and departures; the trend uses a separate, consistent June to August window across every year. Across the audit, roughly 11 to 17 percent of the active directed pairs carried half of the summer trips. For the full description, map frequently used pairs and compare time of day, weekday, season, trip duration, and distance. A physical station pair uses the station locations at the time of travel, so relocations can create a new pair.</p></aside>
+</section>
+
+<section class="slide" id="rq1-method" data-time="40" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-method-h">
+  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Weather-linked count models</span></div>
+  <h2 class="new-title" id="rq1-method-h">Travel Demand under Varying Thermal Conditions</h2>
+  
+ <div class="method-grid">
+  <figure class="figure">
+   <h3>Trips per active physical station pair are declining</h3>
+   <img src="assets/pilot-pair-sparsity.webp" alt="Average summer rides per active directed physical station pair fell from 24.7 in 2016 to 9.9 in 2026." >
+   <figcaption>Mean rides per directed physical origin–destination (OD) pair, June to August. Includes pairs that recorded a trip that summer.</figcaption>
+  </figure>
+  <div class="method-levels">
+   <div><h3>Link recorded trips to weather</h3><p>Join hourly Philadelphia airport observations to trip departures. Use daily conditions for the zone analysis.</p></div>
+   <div><h3>Estimate a flexible temperature response</h3><p>Proposed negative binomial count models at the system-hour and 1 km zone-pair-day scales. Adjust for rain, calendar patterns, and active stations.</p></div>
+   <div><h3>Keep actual station-pair demand</h3><p>In summer 2025, <strong>91.5%</strong> of active physical pair-days had zero rides. Keep pair-by-condition counts for description and intervention weights.</p></div>
+  </div>
  </div>
-  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://www.rideindego.com/about/data/">Indego bike-share data</a></span></footer>
-  <aside class="speaker"><p>The inputs are observed Indego count and duration by station pair and thermal condition, the candidate choice sets, modeled street exposure, and the fitted preference coefficients. Compare the networks under the same thermal condition and demand. P and H in each inner sum are conditional on that pair and condition. Calculate expected route flows as N times P; differences are predicted changes in route volumes. A positive delta E is a predicted exposure reduction. Dividing by covered trips gives the average reduction when the metric supports it. These scenarios assume stable transferable preferences and do not identify induced demand or observed behavior after construction.</p></aside>
+  <footer class="foot"><span class="sources"><a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair feasibility audit</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/tables/network_scale.csv">Summer network and counts table</a></span></footer>
+  <aside class="speaker"><p>The sparsity pilot motivates the analysis scale. Network expansion increased the number of station pairs faster than ridership. Spatial pooling retains the day-to-day weather signal. The system-hour model estimates when departures rise or fall with temperature. The zone-pair-day model checks how that relationship varies across Philadelphia, with a time-varying set of active stations and sensitivity to zone size. Use flexible spline terms for temperature and report uncertainty. Preserve observed station-pair counts by condition for the simulations; the regression is a separate description of weather associations.</p></aside>
 </section>
 
-<section class="slide" id="rq3-priorities" data-time="33" data-section="III. Research Design and Methods" aria-labelledby="rq3-priorities-h">
-  <div class="slide-header"><span class="chapter">III. Research Design and Methods</span><span class="topic">Research Question 3 · Citywide priority layers</span></div>
-  <h2 id="rq3-priorities-h" class="new-title">Three Maps for Three Types of Improvement</h2>
-  <div class="map-layers"><article class="layer-card shade">
-    <h3>Street shade</h3>
-    <canvas data-figure="shade-layer" width="900" height="425" role="img" aria-label="Map schematic showing candidate street sections for additional shade.">Map schematic showing candidate street sections for additional shade.</canvas>
-    <p>Shade the exposed portions of routes riders already favor.</p>
-  </article><article class="layer-card facility">
-    <h3>Bicycle facilities</h3>
-    <canvas data-figure="facility-layer" width="900" height="425" role="img" aria-label="Map schematic showing existing street sections for bicycle facility upgrades.">Map schematic showing existing street sections for bicycle facility upgrades.</canvas>
-    <p>Upgrade gaps or high-stress links on lower-exposure alternatives.</p>
-  </article><article class="layer-card connection">
-    <h3>Network connections</h3>
-    <canvas data-figure="connection-layer" width="900" height="425" role="img" aria-label="Map schematic showing candidate connections between separated streets.">Map schematic showing candidate connections between separated streets.</canvas>
-    <p>Test new links that make lower-exposure routes more direct or accessible.</p>
-  </article></div>
- <p class="map-method">Rank sites within each layer by predicted exposure reduction for existing trips. Report covered demand and ranking stability.</p>
-  <footer class="foot">Illustrations of candidate edits. The final maps will report estimated benefits.</footer>
-  <aside class="speaker"><p>The three panels preview the structure of the planning output. They are schematics, with no estimated rankings. Shade can help already-favored routes. Facilities can improve an existing but less attractive route. Connections can add alternatives or shorten detours. Test sensitivity of actual rankings to intervention effects, fitted preferences, choice sets and transfer to Indego. Flag thinly supported areas.</p></aside>
+<section class="slide" id="rq2-overview" data-time="45" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-overview-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">1 of 5 · Data sources</span></div>
+  <h2 class="new-title" id="rq2-overview-h">Bridging the Gap Between Demand and Trajectories</h2>
+  <div class="method-stage" aria-label="Research stage"><span>Travel needs</span> <span aria-current=step>Route choice</span> <span>Interventions</span></div>
+ <div class="two-samples">
+  <div><h3>Indego</h3><p>Large-scale station-to-station demand. Trips have endpoints and departure times.</p></div>
+  <div><h3>Ride with GPS (RWGPS)</h3><p>Detailed Global Positioning System (GPS) trajectories from a selective sample.</p></div>
+ </div>
+ <figure class="figure method-compare">
+  <img src="assets/pilot-sample-comparison.webp" alt="Summer 2026 maps compare Indego trip endpoints with distinct Ride with GPS users within 150 meters of stations. The hourly curves show the Ride with GPS profile skewed earlier and Indego peaking in late afternoon." >
+  <figcaption>Summer 2026 pilot. The right chart shows within-sample shares. Nearby Ride with GPS users are counted within 150 m of each station.</figcaption>
+ </figure>
+ <p class="compact-detail"><strong>Match on station pairs.</strong> Ask which recorded rides pass near the same two stations in travel order, and where those matches cover existing Indego trips.</p>
+  <footer class="foot"><span class="sources"><a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/tables/station_rwgps_vs_indego.csv">Station-level comparison</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/tables/hourly_profiles.csv">Hourly profiles</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/reports/findings_and_limitations.md">Trajectory audit</a></span></footer>
+  <aside class="speaker"><p>The samples answer different questions. Indego gives the number and timing of trips that start and end at docks. Ride with GPS gives the path followed, with its own geographic and hourly distribution. The station maps compare distinct nearby app users with trip endpoints, and the size scales are separate. The hourly curves compare the distribution within each sample. Matching defines comparable station pairs. Transferring estimated preferences between samples remains an assumption and will be tested using observable trip characteristics.</p></aside>
 </section>
 
-<section class="slide" id="expected-findings" data-time="25" data-section="IV. Scope and Research Plan" aria-labelledby="expected-findings-h">
-  <div class="slide-header"><span class="chapter">IV. Scope and Research Plan</span><span class="topic">Expected contribution</span></div>
+<section class="slide" id="rq2-matching" data-time="45" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-matching-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">2 of 5 · Recover observed route segments</span></div>
+  <h2 class="new-title" id="rq2-matching-h">From GPS Trajectories to OD Route Proxies</h2>
+  
+ <div class="trajectory-labels">
+  <div><strong>1. Raw trajectory</strong><span>Recorded GPS points</span></div>
+  <div><strong>2. Match to the network</strong><span>Ordered road and path links</span></div>
+  <div><strong>3. Anchor to stations</strong><span>Pass close to both docks in order</span></div>
+  <div><strong>4. Extract the subpath</strong><span>Keep the segment between docks</span></div>
+ </div>
+ <figure class="figure matching-figure">
+  <img src="assets/pilot-trajectory-stages.webp" alt="The same actual trip is shown as a recorded trace, as matched street links, with 75 m station anchor buffers, and as the extracted 675 m proxy from station 3212 to 3165." >
+  <figcaption>One observed ride from the trajectory audit, shown at the same extent in all four panels. The extracted station-to-station segment is 675 m.</figcaption>
+ </figure>
+ <div class="anchor-results">
+  <p><strong>Coverage sensitivity</strong><br>Share of Indego trips for which the pair has at least three matched riders. Straight-line distance ≥500 m.</p>
+  <p><b>24.1%</b>50 m radius</p><p><b>33.1%</b>75 m radius</p><p><b>43.1%</b>100 m radius</p>
+ </div>
+  <footer class="foot"><span class="sources"><a href="../report.html">Map matching and radius sensitivity audit</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
+  <aside class="speaker"><p>The panels show one recorded ride around stations 3212 and 3165. First keep the actual recorded waypoints, then align the ride with the project's directed network. Identify passages near a pair of Indego stations in the right order and extract the corresponding observed subpath. The matching radius changes the share of Indego demand with repeated route evidence. A wider radius can increase coverage and bring less precise matches. This check is restricted to trips of at least 500 meters straight-line distance; the all-trip coverage diagnostic has a different denominator.</p></aside>
+</section>
+
+<section class="slide" id="rq2-exposure" data-time="50" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-exposure-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">3 of 5 · Assign link attributes</span></div>
+  <h2 class="new-title" id="rq2-exposure-h">Characterizing the Cycling and Thermal Environment</h2>
+  
+ <div class="method-columns">
+  <article><img src="assets/pilot-network.webp" alt="Links in the audited Philadelphia bicycle network in and near Center City." class="attribute-image"><h3>Network</h3><p><span class="method-tag">Built</span> Length, connectivity, and direction.</p><p><span class="method-tag proposed">Proposed</span> Comparable segment travel times.</p></article>
+  <article><img src="assets/pilot-facilities.webp" alt="The audited network with conventional, buffered and protected lanes, paths and trails highlighted." class="attribute-image"><h3>Cycling</h3><p><span class="method-tag">Built</span> Facility type and direction.</p><p><span class="method-tag proposed">Proposed</span> Consistent measures of traffic stress.</p></article>
+  <article><img src="assets/published-radiant-temperature.webp" alt="Published mean radiant temperature map of Philadelphia with a temperature scale." class="attribute-image"><h3>Thermal</h3><p><span class="method-tag">Published reference</span> Mean radiant temperature.</p><p><span class="method-tag proposed">Proposed</span> Hourly radiation, shade, and air temperature linked to street segments.</p></article>
+ </div>
+ <p class="compact-detail"><strong>From links to routes.</strong> Sum travel time and calculate facility coverage. Compare time-weighted exposure at a common departure time.</p>
+  <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route and facility audit</a> <a href="https://tc25.github.io/Papers/URBCLIM_2023b.pdf#page=4">X. Li et al., 2023, Fig. 3b</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
+  <aside class="speaker"><p>The first two maps show the same Center City extent from our audited network. The graph encodes permitted directions and connectivity. Facility mapping adds types and direction, with traffic stress and comparable edge travel times still to construct for the choice set. The third panel is prior work from Li and colleagues and illustrates the thermal data we need. Match radiation, tree and building shade, and weather to the correct street and traversal time. Compare time-weighted mean radiant temperature and a duration-sensitive measure if the inputs allow. The published map is a reference, not a project estimate.</p></aside>
+</section>
+
+<section class="slide" id="rq2-alternatives" data-time="50" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-alternatives-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">4 of 5 · Build the choice set</span></div>
+  <h2 class="new-title" id="rq2-alternatives-h">Constructing Route Choice Sets</h2>
+  
+ <p class="route-pair">Lemon Hill West to 23rd &amp; Fairmount, the same station pair as Slide 05</p>
+ <div class="content-split illustration-first choice-detail">
+  <figure class="figure">
+   <img src="assets/lemon-hill-choices.webp" alt="The most common matched route in blue, shortest legal route in orange, and a facility-rich matched alternative in purple." >
+   <figcaption><div class="legend"><span><i class="key common"></i>Most common matched path</span><span><i class="key short"></i>Shortest legal path</span><span><i class="key other"></i>Facility-rich observed path</span></div></figcaption>
+  </figure>
+  <div>
+   <table class="route-list"><thead><tr><th scope="col">Candidate</th><th scope="col">Length</th><th scope="col">On mapped facility</th></tr></thead>
+   <tbody><tr><td>Most common matched</td><td>1,099 m</td><td>84%</td></tr><tr><td>Shortest legal</td><td>804 m</td><td>47%</td></tr><tr><td>Facility-rich observed</td><td>1,004 m</td><td>91%</td></tr><tr><td>Lower-exposure candidate</td><td colspan="2"><span class="method-tag proposed">Proposed</span> Needs segment heat values</td></tr></tbody></table>
+   <p class="compact-detail">Each alternative gets travel time, cycling conditions, exposure, and shared-link measures. One row per route in each rider’s choice set.</p>
+  </div>
+ </div>
+  <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route validation report</a> <a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587">Land cover</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
+  <aside class="speaker"><p>The blue and purple lines are observed route clusters. The common path represents an observed choice; the facility-rich line is a distinct path with greater mapped facility coverage. The orange line is the project's shortest legal benchmark. Some pilot routes use slightly different station anchors, so the analysis will harmonize endpoints and audit facility direction before fitting the model. Generate further alternatives using link weights such as travel time, facility quality, and exposure at a common departure time. Apply direction and detour checks, deduplicate paths, and retain shared-link information. A low-exposure alternative will be mapped once time-specific segment heat values are available.</p></aside>
+</section>
+
+<section class="slide" id="rq2-model" data-time="60" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-model-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">5 of 5 · Estimate from observed choices</span></div>
+  <h2 class="new-title" id="rq2-model-h">Estimating Route-Choice Relationships</h2>
+  
+ <div class="utility-compact">
+  <article><h3>Revealed preference · Path-Size Logit (PSL)</h3>
+   <p class="formula"><i>V</i><sub><i>ir</i></sub> = β<sub>T</sub><i>T</i><sub><i>ir</i></sub> + β<sub>H</sub><i>H</i><sub><i>ir</i></sub> + <b>β</b><sub>X</sub><sup>⊤</sup><b><i>X</i></b><sub><i>ir</i></sub> + β<sub>PS</sub> ln <i>PS</i><sub><i>ir</i></sub></p>
+  </article>
+  <article><h3>Probability within the choice set</h3>
+   <p class="formula slim"><i>P</i><sub><i>ir</i></sub> = <span class="frac"><span>exp(<i>V</i><sub><i>ir</i></sub>)</span><span>∑<sub><i>k</i> ∈ <i>R</i><sub><i>i</i></sub></sub> exp(<i>V</i><sub><i>ik</i></sub>)</span></span></p>
+  </article>
+ </div>
+ <p class="compact-detail"><strong>Estimate from actual route choices.</strong> Each matched ride <i>i</i> has a chosen route and feasible alternatives <i>r</i>. <i>T</i> is time, <i>H</i> is heat exposure, <i>X</i> includes facilities and traffic, and <i>PS</i> adjusts for overlap.</p>
+ <div class="route-result">
+   <article><h3>When advantages align</h3><p>A lower-exposure route of similar duration with continuous facilities may also have a high choice probability.</p></article>
+   <article><h3>When advantages compete</h3><p>A cooler route may still be less attractive if it adds time or requires a stressful crossing.</p></article>
+ </div>
+ <p class="compact-detail"><strong>Expected model outputs</strong> · Estimated trade-offs, uncertainty, and predicted choice probabilities on supported pairs.</p>
+  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://doi.org/10.1016/j.tra.2023.103834">Łukawska et al., 2023</a></span></footer>
+  <aside class="speaker"><p>All coefficients come from the relationship between observed Ride with GPS choices and feasible alternatives. Shared links receive a path-size correction. A negative heat coefficient implies riders tend to prefer lower exposure when other attributes are held fixed. The ratio of heat and time coefficients gives the extra minutes associated with a one-degree improvement, provided the estimates support that interpretation. Test a heat-by-hot-day interaction if the sample supports it, then report coefficient uncertainty and held-out performance. The two examples show possible patterns and have no fitted coefficients. Applying these estimates to Indego assumes preferences can transfer within supported pairs and conditions.</p></aside>
+</section>
+
+<section class="slide" id="rq3-overview" data-time="50" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-overview-h">
+  <div class="slide-header"><span class="chapter">VI. Targeted Network Improvements</span><span class="topic">1 of 2 · Candidate network changes</span></div>
+  <h2 class="new-title" id="rq3-overview-h">From Route-Choice Evidence to Planning Interventions</h2>
+  <div class="method-stage" aria-label="Research stage"><span>Travel needs</span> <span>Route choice</span> <span aria-current=step>Interventions</span></div>
+ <div class="method-columns">
+  <article><img src="assets/shade-example.webp" alt="A cycle path under a continuous canopy of trees." ><h3>Thermal Environment</h3><p>Add shade to exposed links on routes that people are already likely to use.</p></article>
+  <article><img src="assets/facility-example.webp" alt="A bicycle lane protected by a concrete barrier." ><h3>Cycling Facilities</h3><p>Upgrade facilities where they could make a lower-exposure route more attractive.</p></article>
+  <article><img src="assets/connection-example.webp" alt="Design illustration of bicycle connections through an intersection." ><h3>Connectivity</h3><p>Close a gap that makes a lower-exposure route unreachable or too indirect.</p></article>
+ </div>
+ <p class="compact-detail"><strong>Choose candidate sites using route evidence.</strong> Estimate where exposure is high on routes riders tend to use, and where time, facilities, or missing links limit the use of cooler alternatives.</p>
+  <footer class="foot">Illustrative reference images supplied for the proposal.</footer>
+  <aside class="speaker"><p>The route evidence points to two mechanisms. Some popular routes could become cooler if the exposed links are shaded. Other opportunities come from making an existing cool route safer or creating a more direct connection. These are edits to distinct inputs in the same route-choice model. The pictures illustrate the intervention categories and do not identify selected sites in Philadelphia.</p></aside>
+</section>
+
+<section class="slide priority-calculation" id="rq3-priorities" data-time="50" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-priorities-h">
+  <div class="slide-header"><span class="chapter">VI. Targeted Network Improvements</span><span class="topic">2 of 2 · Scenario evaluation</span></div>
+  <h2 class="new-title" id="rq3-priorities-h">Evaluating Network Improvements and Planning Priorities</h2>
+  <div class="map-layers"><article class="layer-card shade"><h3>Shade priorities</h3><canvas width="900" height="425" data-figure="shade-layer" role="img" aria-label="Illustrative shade priorities layer."></canvas><p>Exposed segments on likely routes</p></article><article class="layer-card facility"><h3>Facility priorities</h3><canvas width="900" height="425" data-figure="facility-layer" role="img" aria-label="Illustrative facility priorities layer."></canvas><p>Facilities on cooler alternatives</p></article><article class="layer-card connection"><h3>Connection priorities</h3><canvas width="900" height="425" data-figure="connection-layer" role="img" aria-label="Illustrative connection priorities layer."></canvas><p>Links that make alternatives reachable</p></article></div>
+ <div class="model-equation scenario-equation"><p class="formula effect" aria-label="Demand-weighted reduction is observed trips times the difference in expected route heat exposure, summed over pairs and thermal conditions."><i>ΔE</i> = ∑<sub><i>od,c</i></sub> <i>N</i><sub><i>od,c</i></sub> <span>[ ∑<sub><i>r</i> ∈ <i>R</i><sub>0</sub></sub> <i>P</i><sub><i>r</i>,0</sub><i>H</i><sub><i>r</i>,0</sub> − ∑<sub><i>r</i> ∈ <i>R</i><sub>1</sub></sub> <i>P</i><sub><i>r</i>,1</sub><i>H</i><sub><i>r</i>,1</sub> ]</span></p></div>
+ <p class="map-method"><strong>Hold current Indego demand fixed.</strong> For each pair and condition, recompute route choice and heat under the intervention. Weight by observed trips and map priorities within each layer.</p>
+  <footer class="foot">Illustrative map layers. Local intervention outcomes are pending.</footer>
+  <aside class="speaker"><p>These illustrations show the intended map layers, with no estimated rankings. Compare the current network with a candidate edit under the same weather and observed demand. Recalculate choice sets when a link opens or closes. Apply the same fitted preferences to both networks; route flows equal observed pair demand times predicted route probabilities. The formula sums the baseline-to-intervention exposure change per pair and weather condition, weighted by existing trips. Rank interventions within each layer and report trip coverage and uncertainty, including sensitivity to the assumed exposure change and preference transfer. The scenario holds trip demand fixed.</p></aside>
+</section>
+
+<section class="slide" id="expected-findings" data-time="15" data-section="VII. Scope and Research Plan" aria-labelledby="expected-findings-h">
+  <div class="slide-header"><span class="chapter">VII. Scope and Research Plan</span><span class="topic">Expected contribution</span></div>
   <h2 id="expected-findings-h" class="new-title">What the Analysis Can Tell Philadelphia</h2>
   <div class="outcome-rows"><article>
   <img src="assets/indego-cover.webp" alt="Indego riders in Center City">
@@ -825,8 +895,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>Describe these as proposed deliverables. Show how the analysis starts with actual trips, identifies useful lower-exposure route options, then produces maps of improvements by intervention type. Even where few lower-exposure routes are practical today, that identifies locations where changing the network may be valuable.</p></aside>
 </section>
 
-<section class="slide" id="limitations" data-time="36" data-section="IV. Scope and Research Plan" aria-labelledby="limitations-h">
-  <div class="slide-header"><span class="chapter">IV. Scope and Research Plan</span><span class="topic">Interpretation and limitations</span></div>
+<section class="slide" id="limitations" data-time="20" data-section="VII. Scope and Research Plan" aria-labelledby="limitations-h">
+  <div class="slide-header"><span class="chapter">VII. Scope and Research Plan</span><span class="topic">Interpretation and limitations</span></div>
   <h2 id="limitations-h" class="new-title">Where the Evidence Supports Inference</h2>
   <div class="content-split "><div class="steps "><div><h3>Route proxies and sample coverage</h3><p>Matched trajectories may be segments of longer rides. Assess anchoring sensitivity and coverage across locations and thermal conditions.</p></div>
 <div><h3>Preference transfer</h3><p>Compare or reweight the trace sample by observed trip distance, time, or geography. Indego-specific preferences remain unidentified without Indego trajectories.</p></div>
@@ -842,8 +912,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>Show how raising the distinct-user threshold reduces the share of Indego trips represented in the matching pilot. The denominator includes short station pairs. Coverage is a diagnostic and will be assessed again for model estimation. Observational data support associations and model-based scenarios. Modeled street heat is a route attribute, and individual physiological effects are a separate question.</p></aside>
 </section>
 
-<section class="slide" id="timeline" data-time="31" data-section="IV. Scope and Research Plan" aria-labelledby="timeline-h">
-  <div class="slide-header"><span class="chapter">IV. Scope and Research Plan</span><span class="topic">Schedule and milestones</span></div>
+<section class="slide" id="timeline" data-time="15" data-section="VII. Scope and Research Plan" aria-labelledby="timeline-h">
+  <div class="slide-header"><span class="chapter">VII. Scope and Research Plan</span><span class="topic">Schedule and milestones</span></div>
   <h2 id="timeline-h" class="new-title">Research Plan Through May 2027</h2>
   <div class="gantt" aria-label="Research schedule from September 2026 through May 2027">
   <div class="gantt-years"><span></span><span>2026</span><span>2027</span></div>
@@ -867,8 +937,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>The December demand profiles and matching pilot provide the inputs for January. In January, assemble a complete choice set including a matched path, plausible alternatives, and time-specific exposure before scaling. Estimate and validate the model in February. Run scenario tests in March, finish maps and the draft in April, and submit in May.</p></aside>
 </section>
 
-<section class="slide closing" id="discussion" data-time="25" data-section="IV. Scope and Research Plan" aria-labelledby="discussion-h">
-  <div class="slide-header"><span class="chapter">IV. Scope and Research Plan</span><span class="topic">Conclusion</span></div>
+<section class="slide closing" id="discussion" data-time="10" data-section="VII. Scope and Research Plan" aria-labelledby="discussion-h">
+  <div class="slide-header"><span class="chapter">VII. Scope and Research Plan</span><span class="topic">Conclusion</span></div>
   <h2 id="discussion-h" class="new-title">Thank You</h2>
   <p class="closing-line">Philadelphia can use observed trips and estimated route choices to identify where street improvements could make bike-share rides cooler and still practical.</p>
  <p class="questions-line">Questions?</p>
@@ -913,10 +983,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 (() => {
   'use strict';
 
-  const ink = '#182e43';
-  const teal = '#147573';
-  const warm = '#a55709';
-  const quiet = '#4d6277';
   const slides = [...document.querySelectorAll('.slide')];
   const mainCount = slides.filter(slide => Number(slide.dataset.time) > 0).length;
   const totalTime = slides.reduce((total, slide) => total + Number(slide.dataset.time), 0);
@@ -938,53 +1004,61 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   let swipeStart = null;
 
   const networkSnapshots = [[2016, 104, 79578], [2019, 138, 93910], [2022, 181, 108826], [2025, 283, 164836]];
-  const networkMap = find('network-map');
-  const networkYear = find('network-year');
-  const networkStations = find('network-stations');
-  const networkDepartures = find('network-departures');
-  const networkPlay = find('network-play');
-  const yearButtons = [...find('network-tools').querySelectorAll('[data-year]')];
-  let networkIndex = networkSnapshots.length - 1;
-  let networkTimer;
-
+  let activeNetworkStop = null;
   const networkImage = year => 'assets/network-' + year + '.webp?v=2';
 
-  function showNetworkYear(index) {
-    networkIndex = index;
-    const [year, stations, departures] = networkSnapshots[index];
-    networkMap.src = networkImage(year);
-    networkMap.alt = 'September ' + year + ' Indego departures by station, with an overview and a Center City close-up.';
-    networkYear.textContent = String(year);
-    networkStations.textContent = stations.toLocaleString('en-US');
-    networkDepartures.textContent = departures.toLocaleString('en-US');
-    yearButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-  }
-
   function pauseNetwork() {
-    if (networkTimer === undefined) return;
-    window.clearInterval(networkTimer);
-    networkTimer = undefined;
-    networkPlay.textContent = 'Play expansion';
+    if (activeNetworkStop) activeNetworkStop();
   }
 
-  function toggleNetwork() {
-    if (networkTimer !== undefined) {
-      pauseNetwork();
-      return;
+  function initNetwork(figure) {
+    const map = figure.querySelector('[data-network-map], #network-map');
+    const yearLabel = figure.querySelector('[data-network-year], #network-year');
+    const stationLabel = figure.querySelector('[data-network-stations], #network-stations');
+    const departureLabel = figure.querySelector('[data-network-departures], #network-departures');
+    const play = figure.querySelector('[data-network-play], #network-play');
+    const yearButtons = [...figure.querySelectorAll('[data-year]')];
+    let index = networkSnapshots.length - 1;
+    let timer;
+
+    function showYear(nextIndex) {
+      index = nextIndex;
+      const [year, stations, departures] = networkSnapshots[index];
+      map.src = networkImage(year);
+      map.alt = 'September ' + year + ' Indego departures by station, with a Center City close-up.';
+      yearLabel.textContent = String(year);
+      stationLabel.textContent = stations.toLocaleString('en-US');
+      departureLabel.textContent = departures.toLocaleString('en-US');
+      yearButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     }
-    showNetworkYear(networkIndex >= networkSnapshots.length - 1 ? 0 : networkIndex);
-    networkPlay.textContent = 'Pause expansion';
-    networkTimer = window.setInterval(() => {
-      showNetworkYear(networkIndex + 1);
-      if (networkIndex >= networkSnapshots.length - 1) pauseNetwork();
-    }, 1100);
+
+    function stop() {
+      if (timer === undefined) return;
+      window.clearInterval(timer);
+      timer = undefined;
+      play.textContent = 'Play expansion';
+      activeNetworkStop = null;
+    }
+
+    yearButtons.forEach((button, i) => button.addEventListener('click', () => {
+      stop();
+      showYear(i);
+    }));
+    play.addEventListener('click', () => {
+      const wasPlaying = timer !== undefined;
+      pauseNetwork();
+      if (wasPlaying) return;
+      showYear(index >= networkSnapshots.length - 1 ? 0 : index);
+      play.textContent = 'Pause expansion';
+      activeNetworkStop = stop;
+      timer = window.setInterval(() => {
+        showYear(index + 1);
+        if (index >= networkSnapshots.length - 1) stop();
+      }, 1100);
+    });
   }
 
-  yearButtons.forEach((button, i) => button.addEventListener('click', () => {
-    pauseNetwork();
-    showNetworkYear(i);
-  }));
-  networkPlay.addEventListener('click', toggleNetwork);
+  document.querySelectorAll('.network-figure, [data-network]').forEach(initNetwork);
 
   function formatTime(seconds) {
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
@@ -1008,7 +1082,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   function showSlide(index, setHash = true) {
     current = Math.min(Math.max(index, 0), slides.length - 1);
     const active = slides[current];
-    if (active.id !== 'philadelphia') pauseNetwork();
+    pauseNetwork();
     slides.forEach((slide, i) => { slide.hidden = i !== current; });
     previous.disabled = current === 0;
     next.disabled = current === slides.length - 1;
@@ -1021,7 +1095,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
       history.replaceState(null, '', '#' + active.id);
     }
     viewer.scrollTop = 0;
-    if (active.id === 'philadelphia') {
+    if (active.id === 'philadelphia' || active.id === 'rq1-demand') {
       for (const [year] of networkSnapshots) {
         const image = new Image();
         image.src = networkImage(year);
@@ -1035,7 +1109,9 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     'literature': 'literature-overview',
     'feasibility': 'limitations',
     'data': 'rq1-method',
-    'appendix-model': 'rq2-model'
+    'appendix-model': 'rq2-model',
+    'rq2-interpretation': 'rq2-model',
+    'rq3-interventions': 'rq3-priorities'
   };
   function showHash() {
     const requested = location.hash.slice(1);
@@ -1132,13 +1208,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     ctx.setLineDash([]);
   }
 
-  function label(ctx, text, x, y, color = ink, size = 24, align = 'left') {
-    ctx.font = '700 ' + size + 'px Arial, sans-serif';
-    ctx.fillStyle = color;
-    ctx.textAlign = align;
-    ctx.fillText(text, x, y);
-  }
-
   function dot(ctx, x, y, radius, color, stroke = null, width = 3) {
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -1162,25 +1231,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     }
     line(ctx, [[56,373],[245,305],[415,199],[585,110],[850,39]], major, 4);
     line(ctx, [[46,206],[864,206]], major, 3);
-  }
-
-  const start = [150,206];
-  const end = [742,206];
-  const routeB = [start,[150,309],[300,309],[447,309],[595,309],[595,206],end];
-
-  function drawMatching(ctx) {
-    ctx.fillStyle = '#f4f8fb';
-    ctx.fillRect(0,0,900,425);
-    streetGrid(ctx);
-    dot(ctx, ...start, 50, '#d4eae8', teal, 2);
-    dot(ctx, ...end, 50, '#d4eae8', teal, 2);
-    line(ctx, [[45,100],[91,100],[91,156],start,...routeB.slice(1),[812,206],[812,152],[864,152]], '#8395a6', 10);
-    line(ctx, routeB, teal, 11);
-    dot(ctx, ...start, 12, '#ffffff', ink, 4);
-    dot(ctx, ...end, 12, '#ffffff', ink, 4);
-    label(ctx, 'Station 1', 130,142,ink,23,'center');
-    label(ctx, 'Station 2', 740,142,ink,23,'center');
-    label(ctx, 'Extracted segment', 389,359,teal,25,'center');
   }
 
   function priorityBase(ctx) {
@@ -1218,76 +1268,11 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     }
   }
 
-  function drawScenarioPreview(ctx) {
-    const panel = (left, heading, scenario) => {
-      ctx.save();
-      ctx.translate(left,52);
-      ctx.fillStyle = '#edf4fa';
-      ctx.fillRect(0,0,410,285);
-      for (let x=32;x<400;x+=57) line(ctx,[[x,18],[x,267]],'#c6d6e2',2);
-      for (let y=32;y<280;y+=43) line(ctx,[[18,y],[392,y]],'#c6d6e2',2);
-      line(ctx,[[66,119],[344,119]],'#869cad',9);
-      line(ctx,[[66,119],[66,206],[344,206],[344,119]],'#3d72a1',8);
-      if (scenario) {
-        line(ctx,[[148,206],[303,206]],'#168578',13);
-        label(ctx,'Improved link',225,246,'#0b6159',21,'center');
-      }
-      dot(ctx,66,119,11,'#fff',ink,3);
-      dot(ctx,344,119,11,'#fff',ink,3);
-      ctx.restore();
-      label(ctx,heading,left+205,37,ink,23,'center');
-    };
-    panel(15,'Baseline network',false);
-    panel(475,'Intervention network',true);
-    line(ctx,[[431,190],[466,190]],'#315b7b',4);
-    line(ctx,[[455,180],[466,190],[455,200]],'#315b7b',4);
-  }
-
-  function drawHours(ctx) {
-    // Indego starts, as fractions of total summer 2026 starts, from hourly_profiles.csv.
-    const shares = [.01462,.00945,.0072,.00392,.00388,.00937,.02572,.0418,.0622,.04793,.03986,.0444,.05041,.05207,.05555,.06171,.07787,.09665,.07988,.06638,.05207,.0407,.0329,.02346];
-    const left = 81;
-    const right = 858;
-    const top = 59;
-    const base = 358;
-    const plotWidth = right - left;
-    const plotHeight = base - top;
-    const step = plotWidth / shares.length;
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0,0,900,425);
-    label(ctx, 'Share of departures', left,33,quiet,23);
-    for (const mark of [0,.025,.05,.075,.10]) {
-      const y = base - mark / .10 * plotHeight;
-      line(ctx, [[left,y],[right,y]], '#d6e1eb', 2);
-      label(ctx, (mark * 100) + '%', left - 11,y + 7,quiet,21,'right');
-    }
-    shares.forEach((share, hour) => {
-      const height = share / .10 * plotHeight;
-      const x = left + hour * step;
-      ctx.fillStyle = hour === 17 ? '#b96d1f' : '#5683b3';
-      ctx.fillRect(x + 4,base - height,step - 8,height);
-    });
-    const peakX = left + 17.5 * step;
-    label(ctx, '5 p.m.  /  9.7%', peakX, 52, warm, 21, 'center');
-    for (const [hour,text] of [[0,'Midnight'],[6,'6 a.m.'],[12,'Noon'],[18,'6 p.m.'],[23,'11 p.m.']]) {
-      label(ctx,text,left + (hour + .5) * step,397,quiet,20,'center');
-    }
-  }
-
   document.querySelectorAll('canvas[data-figure]').forEach(canvas => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     ctx.scale(canvas.width / 900, canvas.height / 425);
     switch (canvas.dataset.figure) {
-      case 'hours':
-        drawHours(ctx);
-        break;
-      case 'matching':
-        drawMatching(ctx);
-        break;
-      case 'scenario-preview':
-        drawScenarioPreview(ctx);
-        break;
       case 'shade-layer':
       case 'facility-layer':
       case 'connection-layer':
