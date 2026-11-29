@@ -154,20 +154,25 @@ dialog::backdrop{background:#182e4370}
   .bar,dialog,.speaker{display:none!important}
 }
 
-.slide-header{border-top:0;border-bottom:0;color:#f5f9ff;min-height:43px;grid-template-columns:380px minmax(0,1fr)}
+.slide-header{border-top:0;border-bottom:0;color:#f5f9ff;min-height:43px;grid-template-columns:425px minmax(0,1fr)}
 .chapter{background:#21466e}
 .topic{background:#386a9c}
 .foot{font-size:11px;padding-top:9px;padding-bottom:10px;border-bottom-width:3px}
 .foot::after{font-size:10px}
-:root:fullscreen .bar{display:none}
-:root.js:fullscreen .viewer{height:100dvh;width:100%;padding:0}
-:root:fullscreen .slide{box-shadow:none}
+html.presenting .bar,:root:fullscreen .bar{display:none}
+html.js.presenting .viewer,:root.js:fullscreen .viewer{height:100dvh;width:100%;padding:0}
+html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
+.exit-presentation{display:none}
+@media (pointer:coarse) {
+  html.presenting:not(:fullscreen) .exit-presentation{display:block;position:fixed;right:7px;top:5px;z-index:3;border:1px solid #c9dbef;background:#f5f9fd;color:#21466e;font-size:13px;padding:4px 8px;border-radius:4px}
+}
 .cover,.opening-question{overflow:hidden}
+.cover{justify-content:flex-start;padding-top:106px}
 .cover-photo,.question-photo{width:100%;height:100%;object-fit:cover;object-position:center 39%;position:absolute;inset:0}
-.cover-photo{z-index:-2}
+.cover-photo{z-index:-2;object-position:center 24%}
 .cover::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
   linear-gradient(90deg,rgba(8,30,57,.88) 0%,rgba(18,53,91,.69) 33%,rgba(20,57,97,.18) 68%,transparent 100%),
-  linear-gradient(180deg,rgba(25,64,106,.72) 0%,rgba(27,61,99,.29) 48%,transparent 76%)}
+  linear-gradient(180deg,rgba(25,64,106,.59) 0%,rgba(27,61,99,.18) 47%,transparent 69%)}
 .cover .cover-copy{margin-top:8px;max-width:645px}
 .cover h1,.cover .byline strong{color:#fff}
 .cover h1{font-size:60px;line-height:1.08}
@@ -195,6 +200,7 @@ dialog::backdrop{background:#182e4370}
 #urban-mobility .content-split{align-items:center}
 #urban-mobility .figure img{max-height:342px}
 #urban-mobility .figure{margin-top:2px}
+#urban-mobility .steps>div{padding-block:8px}
 #philadelphia .content-split{grid-template-columns:minmax(0,.9fr) minmax(0,1.21fr);gap:41px;margin-top:19px}
 #philadelphia .place-summary{margin:0 0 9px;font-size:17px;color:var(--text)}
 #philadelphia .heat-figure img{max-height:303px;object-position:left center;width:auto;max-width:100%;border:1px solid var(--line)}
@@ -205,7 +211,6 @@ dialog::backdrop{background:#182e4370}
 .network-tools .network-play{margin-left:5px}
 .network-stats{font-size:15px;color:var(--blue-deep);margin:8px 0 0;font-variant-numeric:tabular-nums}
 .network-stats strong{font-weight:800}
-#philadelphia .takeaway{margin-top:13px}
 .takeaway{padding:11px 15px;margin:18px 0 0;background:#edf4fa;border-left:3px solid var(--blue-mid);font-size:18px;line-height:1.28}
 .takeaway strong{color:var(--blue-deep)}
 .case-image img{max-height:345px}
@@ -266,6 +271,8 @@ dialog::backdrop{background:#182e4370}
 @media(max-width:720px) and (orientation:portrait){
   .slide-header{grid-template-columns:minmax(98px,.93fr) minmax(0,1.2fr)}
   .foot{font-size:10px}.foot::after{font-size:9px}
+  .cover,.js .cover{padding-top:76px}
+  .js.presenting .slide{min-height:100dvh}
   .cover .cover-copy{margin-top:12px}
   .cover h1,.question .q{font-size:clamp(29px,7.8vw,42px)}
   .cover .foot{margin-top:29px}
@@ -341,7 +348,7 @@ dialog::backdrop{background:#182e4370}
     <figcaption>Larger circles indicate more departures at the station. Circle sizes use the same scale every year.</figcaption>
   </figure></div>
   </div>
-  <p class="takeaway">As bike-share use grows, the location of existing trips matters for deciding where to improve the cycling network in hot conditions.</p>
+
   <footer class="foot"><span class="sources"><a href="https://www.inquirer.com/health/heat-islands-hunting-park-philadelphia-climate-change-wildfires-20230703.html">Whelan &amp; Li, 2023 · Hunting Park reporting</a> <a href="https://doi.org/10.1016/j.scs.2026.107282">Khalid &amp; Ermagun, 2026</a> <a href="https://www.rideindego.com/blog/2026-expansion-update/">Indego, 2026 Expansion Update</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/02_network_evolution/tables/station_month_panel.csv">Indego station-month audit</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>
   <aside class="speaker"><p>Show how neighborhood heat and bike-share activity vary spatially. The City identifies Hunting Park and Point Breeze as hot neighborhoods. Local reporting documents how people seek out the shade they can find. Khalid and Ermagun find that Philadelphia heat advisories are associated with different ridership responses across communities. On the right, advance one or two September snapshots. Circle sizes show departures on a common scale and the counts describe stations with observed activity and coordinates. Places with high use and places with high heat can overlap in different ways. Philadelphia provides a case for other cities expanding bike share under hotter conditions.</p></aside>
 </section>
@@ -366,7 +373,7 @@ dialog::backdrop{background:#182e4370}
       <p class="smallprint">The route audit flags 174 m against the mapped facility direction on the common path. Canopy describes land cover. Actual exposure depends on shade and radiation at the time of travel.</p>
     </div>
   </div>
-  <p class="takeaway"><strong>Planning question.</strong> Do shade, directness, and usable facilities line up along an entire route?</p>
+  <p class="takeaway"><strong>Research gap.</strong> Indego records identify which trips occur. Evaluating whether shade, directness, and usable facilities align requires route and time-specific exposure data.</p>
   <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route validation report</a> <a href="https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1587">City of Philadelphia and University of Vermont, 2018 land cover</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>
   <aside class="speaker"><p>This directed pair had 154 recorded Indego rides in the project’s summer 2026 audit. The blue line is a representative of the most common matched public route cluster, supported by 61 distinct Ride with GPS users. The orange line is the shortest path with legal travel directions in the project network. The route audit compares facility coverage in the direction of travel and flags a direction conflict on the common path. Point out that canopy is a map of physical conditions from 2018. Solar angle, building shade, and time spent on each link are still needed before ranking route exposure. Transition to the measurement, behavior, and planning literature that explains why these pieces must be evaluated together.</p></aside>
 </section>
@@ -656,10 +663,11 @@ dialog::backdrop{background:#182e4370}
   <div class="actions">
     <button id="agenda" type="button" aria-haspopup="dialog">Contents</button>
     <button id="notes" type="button" aria-haspopup="dialog">Notes</button>
-    <button id="full" type="button">Full screen</button>
+    <button id="full" type="button" aria-pressed="false">Full screen</button>
   </div>
   <span id="announcement" class="sr-only" aria-live="polite"></span>
 </div>
+<button id="exit-presentation" class="exit-presentation" type="button">Exit full screen</button>
 <dialog id="panel" aria-labelledby="panel-title">
   <div class="dialog-head">
     <strong id="panel-title"></strong>
@@ -687,6 +695,7 @@ dialog::backdrop{background:#182e4370}
   const contents = find('agenda');
   const notes = find('notes');
   const full = find('full');
+  const root = document.documentElement;
   const panel = find('panel');
   const panelTitle = find('panel-title');
   const panelBody = find('panel-body');
@@ -843,12 +852,33 @@ dialog::backdrop{background:#182e4370}
     panel.showModal();
   }
 
+  function setPresenting(enabled) {
+    root.classList.toggle('presenting', enabled);
+    full.textContent = enabled ? 'Exit full screen' : 'Full screen';
+    full.setAttribute('aria-pressed', String(enabled));
+    resizeDeck();
+  }
+
   async function toggleFull() {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch {
-      full.hidden = true;
+    if (root.classList.contains('presenting')) {
+      if (document.fullscreenElement) {
+        try {
+          await document.exitFullscreen();
+        } catch {
+          return;
+        }
+      }
+      setPresenting(false);
+      return;
+    }
+
+    setPresenting(true);
+    if (document.fullscreenEnabled) {
+      try {
+        await root.requestFullscreen();
+      } catch {
+        // When native fullscreen is unavailable, use the entire browser viewport.
+      }
     }
   }
 
@@ -962,7 +992,6 @@ dialog::backdrop{background:#182e4370}
 
   document.documentElement.classList.add('js');
   controls.hidden = false;
-  full.hidden = !document.fullscreenEnabled;
   slides.forEach((slide,index) => {
     slide.querySelector('.foot').dataset.number = String(index + 1).padStart(2,'0') + ' / ' + slides.length;
   });
@@ -971,11 +1000,11 @@ dialog::backdrop{background:#182e4370}
   contents.addEventListener('click', openContents);
   notes.addEventListener('click', openNotes);
   full.addEventListener('click', toggleFull);
+  find('exit-presentation').addEventListener('click', toggleFull);
   window.addEventListener('resize', resizeDeck);
   window.addEventListener('hashchange', showHash);
   document.addEventListener('fullscreenchange', () => {
-    full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
-    resizeDeck();
+    setPresenting(Boolean(document.fullscreenElement));
   });
   document.addEventListener('keydown', event => {
     if (panel.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -1004,7 +1033,11 @@ dialog::backdrop{background:#182e4370}
         openNotes();
         break;
       case 'f':
-        if (!full.hidden) toggleFull();
+      case 'F':
+        toggleFull();
+        break;
+      case 'Escape':
+        if (root.classList.contains('presenting')) toggleFull();
         break;
     }
   });
