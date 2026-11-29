@@ -293,6 +293,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .lit-panel.behavior{--panel:#15434f;--image:url(assets/shaded-trail.webp)}
 .lit-panel.planning{--panel:#303759;--image:url(assets/network-2025.webp?v=2)}
 .lit-panel span{color:#e0effb;font-size:18px;font-weight:700}
+.lit-panel>div{min-height:238px}
 .lit-panel h3{color:#fff;font-size:40px;line-height:1.1;margin:11px 0 13px;text-wrap:balance}
 .lit-panel p{font-size:23px;line-height:1.35;margin:0}
 .lit-opening .foot{border:0;justify-content:flex-end;padding-inline:23px}
@@ -301,6 +302,20 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .thesis-gap h3{color:var(--blue-deep)}
 #literature-scales .steps,#literature-behavior .steps,#literature-planning .steps{gap:17px}
 #literature-scales .steps p,#literature-behavior .steps p,#literature-planning .steps p{font-size:19px}
+.route-evidence .plot{padding:20px 22px;background:#f2f6fa;border:1px solid #cbdbe7}
+.route-evidence .plot h3{font-size:23px;margin:0 0 6px}
+.route-evidence .plot p,.route-evidence .plot-legend{margin:0;font-size:15px;line-height:1.3;color:var(--muted)}
+.route-evidence .plot-legend{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 18px}
+.route-evidence .plot-legend span{display:inline-flex;align-items:center;gap:5px}
+.route-evidence .plot-legend i{width:12px;height:12px;background:#3e74a5}
+.route-evidence .plot-legend i.other{background:#367f78}
+.route-evidence .plot-group{display:grid;grid-template-columns:117px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+.route-evidence .plot-group h4{font-size:16px;line-height:1.2;margin:0}
+.route-evidence .plot-bars{display:grid;gap:6px;margin-right:27px;border-left:1px solid #8da6bb}
+.route-evidence .plot-bar{display:block;position:relative;height:15px;width:calc(var(--estimate) * 100% / 30);background:#3e74a5}
+.route-evidence .plot-bar.other{background:#367f78}
+.route-evidence .plot-bar b{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink)}
+.route-evidence .plot-scale{display:flex;justify-content:space-between;margin:0 27px 0 129px;padding-top:3px;border-top:1px solid #8da6bb;font-size:12px;color:var(--muted)}
 .rq-rows{display:grid;gap:15px;margin-top:27px}
 .rq-rows article{display:grid;grid-template-columns:minmax(0,.81fr) minmax(0,1.75fr);gap:24px;align-items:center;border:1px solid #afc5da;border-left:5px solid var(--row-color);padding:16px 21px;--row-color:#3970a6}
 .rq-rows article:nth-child(2){--row-color:#337d79}
@@ -381,7 +396,11 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .slide.lit-opening{padding:58px 0 0}
  .lit-panels,.rq-rows article,.equation-detail,.variables,.transfer-pair,.simulation-states,.simulation-explanation,.map-layers{grid-template-columns:1fr}
  .lit-panel{padding:26px var(--inset);min-height:170px}
+ .lit-panel>div{min-height:0}
  .lit-panel h3{font-size:31px}.lit-panel p{font-size:19px}
+ .route-evidence .plot{padding-inline:12px}
+ .route-evidence .plot-group{grid-template-columns:83px minmax(0,1fr);gap:8px}
+ .route-evidence .plot-scale{margin-left:91px}
  .lit-opening .foot{margin:0;background:#303759}
  .rq-rows article{gap:7px;padding:13px}
  .rq-rows p,.map-method,.simulation-explanation p{font-size:17px}
@@ -528,54 +547,61 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 <section class="slide lit-opening" id="literature-overview" data-time="15" data-section="II. Literature Review" aria-labelledby="literature-overview-h">
   <div class="slide-header"><h2 class="chapter" id="literature-overview-h">II. Literature Review</h2><span class="topic">Exposure, choice, and planning</span></div>
   <div class="lit-panels">
-    <article class="lit-panel exposure"><div><span>Measure exposure</span><h3>Heat Along a Ride</h3><p>How do street conditions and trip timing shape what riders experience?</p></div></article>
-    <article class="lit-panel behavior"><div><span>Explain choices</span><h3>Routes Riders Use</h3><p>When is a lower-exposure route also an attractive option?</p></div></article>
-    <article class="lit-panel planning"><div><span>Evaluate improvements</span><h3>Streets to Improve</h3><p>Which changes could benefit the bike-share trips people already make?</p></div></article>
+    <article class="lit-panel exposure"><div><span>Measure exposure</span><h3>Heat Along<br>a Ride</h3><p>How can heat exposure be measured along a cycling trip?</p></div></article>
+    <article class="lit-panel behavior"><div><span>Explain adaptation</span><h3>Routes<br>Riders Use</h3><p>How do heat and road conditions shape when and where people cycle?</p></div></article>
+    <article class="lit-panel planning"><div><span>Evaluate improvements</span><h3>Streets to<br>Improve</h3><p>Which changes could benefit the bike-share trips people already make?</p></div></article>
   </div>
   <footer class="foot"></footer>
-  <aside class="speaker"><p>Move from the conditions encountered along a ride to the choices available for a trip, and then to changes in the network. The three strands correspond to the heat map, the Lemon Hill route comparison, and Philadelphia’s growing bike-share network.</p></aside>
+  <aside class="speaker"><p>Citywide weather supplies the context. Measuring exposure along a ride is the first step. The next is understanding how people adapt when time and street conditions limit their options. Those constraints also matter when comparing ways to improve the network.</p></aside>
 </section>
 
 <section class="slide" id="literature-scales" data-time="33" data-section="II. Literature Review" aria-labelledby="literature-scales-h">
   <div class="slide-header"><span class="chapter">II. Literature Review</span><span class="topic">Thermal Exposure Across Scales</span></div>
-  <h2 id="literature-scales-h" class="new-title">Heat Maps Become Exposure Measures Along a Route</h2>
-  <div class="content-split "><div class="steps "><div><h3>Philadelphia’s street-scale evidence</h3><p><strong>Li et al. (2023)</strong> compared land surface temperature at about <strong>100 m</strong> resolution with modeled mean radiant temperature (MRT) at <strong>1 m</strong>. The measures were weakly correlated across roads and open space (<i>r</i> = 0.15).</p></div>
-<div><h3>Trip-level exposure depends on movement</h3><p><strong>Li and Wang (2021)</strong> combined microclimate modeling and Global Positioning System (GPS) traces to estimate the heat runners encountered over time.</p></div>
-<div class='thesis-gap'><h3>This thesis measures each feasible cycling route</h3><p>Assign time-specific street conditions to the observed ride and its alternatives using the same departure time. Compare what cyclists encounter over each entire route.</p></div></div>
-  <figure class="figure ">
+  <h2 id="literature-scales-h" class="new-title">Measuring Heat Exposure Along Cycling Routes</h2>
+  <div class="content-split"><div class="steps"><div><h3>From city weather to street heat</h3><p>Citywide air temperature describes the weather. In Philadelphia, <strong>Li et al. (2023)</strong> found a weak correlation between land surface temperature at <strong>≈100 m</strong> and mean radiant temperature at <strong>1 m</strong> over roads and open spaces (<i>r</i> = 0.15).</p></div>
+<div><h3>From street heat to trip exposure</h3><p><strong>Li and Wang (2021)</strong> combined time-specific microclimate maps with time-stamped Global Positioning System (GPS) traces to estimate the conditions encountered along each run.</p></div>
+<div class="thesis-gap"><h3>Comparable measures for cycling routes</h3><p>These studies establish ways to map street heat and estimate individual exposure. Evidence remains limited on how much exposure differs between complete cycling routes for the same trip.</p></div></div>
+  <figure class="figure">
     <img src="assets/thermal-scales.webp" alt="Two maps show Philadelphia at the same time, using land surface temperature and mean radiant temperature.">
     <figcaption><div class="paper-labels"><span>Land surface temperature · ≈100 m</span><span>Mean radiant temperature · 1 m</span></div><a href="https://tc25.github.io/Papers/URBCLIM_2023b.pdf#page=4">X. Li et al., 2023, Fig. 3a–b</a> · July 20, 2019, 11:30 a.m. Separate scales.</figcaption>
   </figure></div>
   <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.uclim.2023.101615">X. Li et al., 2023</a> <a href="https://doi.org/10.1177/23998083241274391">X. Li, 2025</a> <a href="https://doi.org/10.1016/j.compenvurbsys.2021.101678">Li &amp; Wang, 2021</a></span></footer>
-  <aside class="speaker"><p>Keep the color scales separate. The left panel shows where the city is broadly hot. The right panel resolves fine variation from radiation and shade. Li and Wang add the movement of the traveler. For this thesis, that same temporal logic applies to each candidate bicycle route, so the comparison is made for one station pair and departure condition.</p></aside>
+  <aside class="speaker"><p>Citywide air temperature describes the background conditions shared by many trips. The two maps compare surface temperature with the radiant environment at street level. They use separate scales and show different quantities. Li and Wang demonstrate the next measurement step by aligning when a traveler passed each location with the local heat estimate. Comparing full cycling routes remains an empirical gap.</p></aside>
 </section>
 
 <section class="slide" id="literature-behavior" data-time="33" data-section="II. Literature Review" aria-labelledby="literature-behavior-h">
-  <div class="slide-header"><span class="chapter">II. Literature Review</span><span class="topic">Behavioral Adaptation and Route Choice</span></div>
-  <h2 id="literature-behavior-h" class="new-title">Staying Mobile and Choosing a Route Are Distinct Decisions</h2>
-  <div class="content-split "><div class="steps "><div><h3>Heat can change whether people travel</h3><p>In New York, <strong>Stechemesser and Wenz (2023)</strong> estimated <strong>10.5% lower subway use</strong> at 34.5 °C versus its peak at 11.5 °C. Some disadvantaged areas showed smaller reductions.</p></div>
-<div><h3>Cyclists trade off several route attributes</h3><p><strong>Broach et al. (2012)</strong> modeled <strong>1,449 bicycle trips</strong> in Portland. A bike path was valued like a <strong>16% shorter commute</strong> or <strong>26% shorter noncommute trip</strong> on an otherwise comparable route.</p></div>
-<div class='thesis-gap'><h3>This thesis estimates the thermal trade-off</h3><p>For the same trip, estimate how exposure enters the trade-off with time and cycling conditions. Compare the lower-exposure routes with the routes the model predicts riders prefer.</p></div></div>
-  <figure class="figure ">
-    <img src="assets/behavior-heat.webp" alt="Neighborhood changes in New York City subway use as daily maximum temperature rises from 19.5 to 30 degrees Celsius.">
-    <figcaption>Map shows subway use at <strong>19.5 versus 30 °C</strong>, a neighborhood contrast. <a href="https://publications.pik-potsdam.de/rest/items/item_28673_5/component/file_28999/content?download=true#page=7">Stechemesser &amp; Wenz, 2023, Fig. 2A</a>.</figcaption>
+  <div class="slide-header"><span class="chapter">II. Literature Review</span><span class="topic">Behavioral Adaptation and Adaptive Constraints</span></div>
+  <h2 id="literature-behavior-h" class="new-title">Cycling Adaptation Depends on Available Options</h2>
+  <div class="content-split"><div class="steps"><div><h3>Heat can shift when people ride</h3><p><strong>C. Li et al. (2024)</strong> found that on extreme heat days in New York, daytime bike-share use fell while evening use rose. Adjusting the timing of a trip depends on having flexibility.</p></div>
+<div><h3>Road conditions shape where people ride</h3><p>Using <strong>1,449 observed trips</strong> in Portland, <strong>Broach et al. (2012)</strong> found that cyclists avoided steep grades and heavy traffic, and favored off-street paths and traffic-calmed bikeways. Distance mattered more for commutes.</p></div>
+<div class="thesis-gap"><h3>Heat within the broader route trade-off</h3><p>Trip counts reveal shifts in when people ride. Evidence on route choices rarely isolates the influence of heat alongside travel time, bicycle facilities, and the traffic conditions riders face.</p></div></div>
+  <figure class="figure route-evidence">
+    <div class="plot" role="img" aria-label="Estimated distance-equivalent value in Portland. Off-street bike path: 16.0 percent shorter for commuting trips and 26.0 percent shorter for other trips. Bicycle boulevard: 10.8 percent shorter for commuting trips and 17.9 percent shorter for other trips.">
+      <h3>How much did Portland cyclists value the facility?</h3>
+      <p>Equivalent percentage reduction in route distance</p>
+      <div class="plot-legend" aria-hidden="true"><span><i></i>Commute</span><span><i class="other"></i>Other utilitarian trips</span></div>
+      <div class="plot-group" aria-hidden="true"><h4>Off-street bike path</h4><div class="plot-bars"><span class="plot-bar" style="--estimate:16"><b>16.0%</b></span><span class="plot-bar other" style="--estimate:26"><b>26.0%</b></span></div></div>
+      <div class="plot-group" aria-hidden="true"><h4>Bicycle boulevard</h4><div class="plot-bars"><span class="plot-bar" style="--estimate:10.8"><b>10.8%</b></span><span class="plot-bar other" style="--estimate:17.9"><b>17.9%</b></span></div></div>
+      <div class="plot-scale" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div>
+    </div>
+    <figcaption>Route-choice model estimates, holding other attributes constant. <a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012, Table 3</a>.</figcaption>
   </figure></div>
-  <footer class="foot"><span class="sources"><a href="https://pubmed.ncbi.nlm.nih.gov/37821159/">Stechemesser &amp; Wenz, 2023</a> <a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://doi.org/10.1016/j.tra.2023.103834">Łukawska et al., 2023</a></span></footer>
-  <aside class="speaker"><p>The 10.5% networkwide estimate compares 34.5 °C with the estimated peak at 11.5 °C. Its 95% confidence interval is a 6.0% to 14.0% reduction. The map shows a separate neighborhood contrast. Continuing to travel can reflect constraints. Bicycle route-choice research offers a way to study what happens once a trip is made, with route conditions entered together.</p></aside>
+  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tbs.2024.100821">C. Li et al., 2024</a> <a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a> <a href="https://doi.org/10.1080/01441647.2024.2355468">Łukawska, 2024</a></span></footer>
+  <aside class="speaker"><p>Some New York bike-share activity shifted toward the evening, an option that depends on schedule flexibility. When a trip goes ahead, the network also limits adaptation. In Portland, the value of bicycle facilities varied by trip purpose, and heavy traffic and steeper grades discouraged use. The bars show a distance equivalent from observed route choices. How heat enters these trade-offs remains less well established.</p></aside>
 </section>
 
 <section class="slide" id="literature-planning" data-time="33" data-section="II. Literature Review" aria-labelledby="literature-planning-h">
   <div class="slide-header"><span class="chapter">II. Literature Review</span><span class="topic">Planning Interventions for Heat-Resilient Mobility</span></div>
-  <h2 id="literature-planning-h" class="new-title">Where Would Cooler or More Usable Routes Help?</h2>
-  <div class="content-split "><div class="steps "><div><h3>Heat can be reduced along existing corridors</h3><p><strong>Cao et al. (2024)</strong> mapped shade along Amsterdam bicycle lanes. <strong>Ma et al. (2025)</strong> simulated <strong>2.2 million pedestrian routes</strong> in Hong Kong, with up to <strong>96% less modeled discomfort</strong> than shortest paths.</p></div>
-<div><h3>Infrastructure can change where people ride</h3><p><strong>Tera et al. (2025)</strong> used <strong>three years</strong> of public bike-share data in Tartu to document greater use of newly improved cycling links.</p></div>
-<div class='thesis-gap'><h3>This thesis compares benefits for existing trips</h3><p>Use estimated route preferences and observed Indego volumes to rank shade, facility, and connection improvements by the exposure reductions they could deliver.</p></div></div>
-  <figure class="figure ">
+  <h2 id="literature-planning-h" class="new-title">Cooling Corridors and Improving Route Options</h2>
+  <div class="content-split"><div class="steps"><div><h3>Amsterdam mapped where bike lanes lack shade</h3><p><strong>Cao et al. (2024)</strong> used street-view images to measure how much sky trees and buildings block. They classified <strong>33.4%</strong> of studied bike-lane segments as shaded, with less coverage on the periphery.</p></div>
+<div><h3>Tartu tracked use of new cycling connections</h3><p><strong>Tera et al. (2025)</strong> traced bike-share trips across upgrades including a university corridor and highway crossings. The share using the studied links rose from <strong>8.7% to 11.9%</strong> between September 2020 and September 2022.</p></div>
+<div class="thesis-gap"><h3>Exposure benefits for existing trips</h3><p>Shade audits and before-and-after usage studies measure different benefits. Evidence is limited on how much shade, bicycle facilities, and better connections could each reduce exposure for existing bike-share trips.</p></div></div>
+  <figure class="figure">
     <img src="assets/amsterdam-shade.webp" alt="Cao and colleagues mapped a shade index for Amsterdam bicycle lanes.">
-    <figcaption>Shade index along Amsterdam bicycle lanes. <a href="https://www.repository.cam.ac.uk/items/e7448913-e478-46af-b730-cd3e0896c589">Cao et al., 2024, Fig. 8</a>.</figcaption>
+    <figcaption>Amsterdam used a street-view shade index to locate gaps in coverage on the cycling network. <a href="https://www.repository.cam.ac.uk/items/e7448913-e478-46af-b730-cd3e0896c589">Cao et al., 2024, Fig. 8</a>.</figcaption>
   </figure></div>
   <footer class="foot"><span class="sources"><a href="https://www.repository.cam.ac.uk/items/e7448913-e478-46af-b730-cd3e0896c589">Cao et al., 2024, Fig. 8</a> <a href="https://doi.org/10.1016/j.scs.2025.106697">Ma et al., 2025</a> <a href="https://doi.org/10.1016/j.jtrangeo.2024.104094">Tera et al., 2025</a></span></footer>
-  <aside class="speaker"><p>Cao shows how to identify poorly shaded facilities. Ma shows the potential of alternative paths for pedestrians, with the largest modeled gain reaching 96%. Tera shows that actual bicycle use can respond to facility improvements. The thesis combines the thermal and behavioral mechanisms for trips already made in Philadelphia, comparing direct improvements to a route and changes that make other routes more usable.</p></aside>
+  <aside class="speaker"><p>The Amsterdam audit identifies existing lanes that could benefit from shade. Tartu added connections, including a university corridor and shared-use crossings, and compared the share of bike-share trips using those links before and after construction. Hong Kong offers another precedent: Ma and colleagues combined modeled pedestrian heat stress with estimated route use to identify streets for renewal. Comparing these benefits for existing bike-share trips remains an open planning question.</p></aside>
 </section>
 
 <section class="slide" id="research-design" data-time="42" data-section="III. Research Design and Methods" aria-labelledby="research-design-h">
