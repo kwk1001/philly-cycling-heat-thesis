@@ -507,7 +507,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq-divider h2 span{display:block;font-size:22px;letter-spacing:0;margin-bottom:16px;color:#315b65}
 .rq-divider p{max-width:690px;font-size:28px;line-height:1.31;margin:24px 0 0;color:#223b4c;text-wrap:pretty}
 .rq-divider .speaker p{font-size:16px}
-:where(.rq1-spec,.formula-layout,.scenario-panel) math{display:block;margin:0;color:#173751;font-family:'STIX Two Math','Cambria Math','Latin Modern Math',math;font-size:27px}
 .rq1-evidence{margin-top:17px}
 .rq1-evidence figure{padding:12px 13px;background:#f5f8fa;border:1px solid #dae4eb}
 .rq1-evidence figure>img{height:228px;object-fit:contain;background:#fff}
@@ -516,7 +515,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq1-spec{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:center;padding:10px 14px;margin-top:13px;background:#edf4fa;border:1px solid #d1e1eb}
 .rq1-spec h3{font-size:18px;margin-bottom:2px}
 .rq1-spec p{font-size:17px;line-height:1.28;margin:0}
-.rq1-spec math{font-size:24px}
 .pilot-environment .attribute-image{height:179px}
 #rq3-overview .method-columns img{height:181px}
 #rq3-overview .method-columns article:last-child img{object-position:center 44%}
@@ -530,7 +528,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .choice-dot.generated{background:#167e71}
 .formula-layout h3{margin-bottom:10px}
 .formula-layout article{display:flex;flex-direction:column;min-height:125px}
-.formula-layout math{margin:auto}
 .pilot-model{margin:17px 0 0;padding:13px 15px;background:#edf5f0;border:1px solid #d0e2d6}
 .pilot-model h3{font-size:20px;margin:0 0 7px}
 .pilot-model>div{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -544,7 +541,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .scenario-panel{background:#edf4fa;border:1px solid #d1e1ec;margin-top:13px;padding:10px 14px}
 .scenario-panel h3{font-size:18px;margin:0 0 4px}
 .scenario-math{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
-.scenario-math math{font-size:23px}
 .scenario-panel p{font-size:15px;line-height:1.25;margin:4px 0 0}
 @media(max-width:720px) and (orientation:portrait){
  .slide.rq-divider{justify-content:flex-start;min-height:calc(100dvh - 60px);padding:80px var(--inset) 42px}
@@ -554,13 +550,24 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .rq-divider p{font-size:22px}
  .rq1-evidence figure>img{height:auto}
  .rq1-spec,.pilot-model>div,.scenario-math{grid-template-columns:minmax(0,1fr)}
- .rq1-spec math,.formula-layout math,.scenario-math math{font-size:clamp(15px,4.3vw,22px)}
  .formula-layout article{min-height:0}
  .map-headings,.pilot-layer-notes{gap:8px}
  .map-headings h3{font-size:13px}
  .pilot-layer-notes p{font-size:12px}
 }
 
+.equation{display:block;width:auto;max-width:100%;height:auto}
+.eq-demand{width:404px;margin-top:6px}
+.formula-layout .equation{margin:auto}
+.eq-route-utility{width:502px}
+.eq-route-probability{width:218px}
+.eq-scenario-heat{width:242px}
+.eq-demand-weighted-heat{width:326px}
+.scenario-math .equation{justify-self:center}
+@media(max-width:720px) and (orientation:portrait){
+ .formula-layout .equation{margin:4px auto 0}
+ .scenario-math .equation{justify-self:start}
+}
 </style>
 </head>
 <body>
@@ -814,11 +821,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
    <figcaption>2022 to 2026 summer hours. At <strong>35 °C</strong>, fitted demand was <strong>9.9% below the peak</strong>. Shading shows 95% confidence intervals relative to 24 °C.</figcaption>
   </figure>
  </div>
- <div class="rq1-spec"><div><h3>Citywide hourly count model</h3><math display="block" aria-label="Expected number of departures by hour as a function of temperature, controls and active stations"><mrow>
- <mi mathvariant="normal">log</mi><mo>&#x2061;</mo><mi>𝔼</mi><mo>[</mo><msub><mi>Y</mi><mi>h</mi></msub><mo>]</mo>
- <mo>=</mo><mi>s</mi><mo>(</mo><msub><mi>T</mi><mi>h</mi></msub><mo>)</mo>
- <mo>+</mo><msubsup><mi>𝐱</mi><mi>h</mi><mo>⊤</mo></msubsup><mi>𝛄</mi>
- <mo>+</mo><mi mathvariant="normal">log</mi><mo>&#x2061;</mo><msub><mi>A</mi><mrow><mi>m</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow></msub></mrow></math></div>
+ <div class="rq1-spec"><div><h3>Citywide hourly count model</h3><img class="equation eq-demand" src="assets/eq-demand.svg" width="365" height="36" alt="Log expected departures in hour h equals the temperature spline plus the control term and the log of active stations."></div>
   <p>Pool across stations to estimate the temperature response. Extend the analysis to <strong>1 km zone pairs by day</strong> and keep actual trips by station pair for the planning analysis.</p></div>
   <footer class="foot"><span class="sources"><a href="../musa5500/#pilots">MUSA 5500 · Hourly demand pilot</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair feasibility audit</a></span></footer>
   <aside class="speaker"><p>The left panel explains why the main demand model pools trips. The right panel shows the course pilot, a negative binomial model with a temperature spline, about two million trips and 11,040 hours. Rain, hour by day type, month and year enter the controls. A is the number of active stations in the month and enters as an offset. The summer model associates a 35 degree hour with a 9.9 percent lower count than at the fitted peak, with a 95 percent interval from 4.8 to 14.7 percent lower. Extend the study to the zone-pair daily scale while retaining actual station-pair volumes for planning. Airport conditions describe systemwide weather.</p></aside>
@@ -914,19 +917,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <h2 class="new-title" id="rq2-model-h">Estimating Route-Choice Relationships</h2>
   
  <div class="utility-compact formula-layout">
-  <article><h3>Proposed utility · Path-Size Logit</h3><math display="block" aria-label="Systematic route utility combines travel time, heat exposure, other route attributes and a path-size overlap adjustment"><mrow>
-  <msub><mi>V</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>=</mo>
-  <msub><mi>β</mi><mi>T</mi></msub><msub><mi>T</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>+</mo>
-  <msub><mi>β</mi><mi>H</mi></msub><msub><mi>H</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>+</mo>
-  <msubsup><mi>𝛃</mi><mi>X</mi><mo>⊤</mo></msubsup><msub><mi>𝐗</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>+</mo>
-  <msub><mi>β</mi><mtext>PS</mtext></msub><mi mathvariant="normal">ln</mi><mo>&#x2061;</mo><mo>(</mo><msub><mtext>PS</mtext><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>)</mo>
-</mrow></math></article>
-  <article><h3>Probability within the choice set</h3><math display="block" aria-label="Probability of a route, conditional on the available choices"><mrow>
-  <msub><mi>P</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>=</mo>
-  <mfrac>
-   <mrow><mi mathvariant="normal">exp</mi><mo>&#x2061;</mo><mo>(</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>r</mi></mrow></msub><mo>)</mo></mrow>
-   <mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><msub><mi>ℛ</mi><mi>i</mi></msub></mrow></munder><mi mathvariant="normal">exp</mi><mo>&#x2061;</mo><mo>(</mo><msub><mi>V</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>)</mo></mrow>
-  </mfrac></mrow></math></article>
+  <article><h3>Proposed utility · Path-Size Logit</h3><img class="equation eq-route-utility" src="assets/eq-route-utility.svg" width="447" height="34" alt="Route utility equals beta T times travel time plus beta H times heat exposure, the weighted vector of other route attributes, and beta PS times log path size."></article>
+  <article><h3>Probability within the choice set</h3><img class="equation eq-route-probability" src="assets/eq-route-probability.svg" width="196" height="91" alt="Route probability equals the exponential of its utility divided by the sum of exponential utilities over all routes in the choice set."></article>
  </div>
  <p class="compact-detail"><i>T</i> is travel time, <i>H</i> is heat exposure, <i>X</i> contains other route attributes, and path size adjusts for shared links.</p>
  <div class="pilot-model"><h3>MUSA pilot · Distance and tree canopy</h3>
@@ -964,23 +956,14 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   
  <div class="map-headings"><h3>Assigned Indego trip distance</h3><h3>Shade on existing routes</h3><h3>Facilities on shadier alternatives</h3></div>
  <figure class="figure pilot-layers">
-  <img src="assets/musa-intervention-layers.webp" alt="Three maps at the same geographic extent show assigned Indego trip distance in dark blue, shade candidates in amber and facility candidates in teal.">
+  <img src="assets/musa-intervention-layers.webp?v=2" alt="Three maps at the same geographic extent show assigned Indego trip distance in dark blue, shade candidates in amber and facility candidates in teal.">
  </figure>
  <div class="pilot-layer-notes">
   <p>Darker blue marks streets with more assigned trip distance.</p><p><strong>64.2%</strong> of assigned trips touch the 20 km selected for a shade scenario.</p><p><strong>7.2%</strong> of trips have a route with ≥10 percentage points more canopy and ≤15% added distance. Green marks facility gaps.</p>
  </div>
  <div class="scenario-panel"><h3>Proposed thesis · Change in expected heat exposure</h3>
-  <div class="scenario-math"><math display="block" aria-label="Expected heat exposure in scenario s for each station pair and weather condition"><mrow>
-  <msubsup><mover accent="true"><mi>H</mi><mo>¯</mo></mover><mrow><mi>o</mi><mi>d</mi><mo>,</mo><mi>c</mi></mrow><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></msubsup><mo>=</mo>
-  <munder><mo>∑</mo><mrow><mi>r</mi><mo>∈</mo><msubsup><mi>ℛ</mi><mrow><mi>o</mi><mi>d</mi><mo>,</mo><mi>c</mi></mrow><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></msubsup></mrow></munder>
-  <msubsup><mi>P</mi><mrow><mi>r</mi><mo>∣</mo><mi>o</mi><mi>d</mi><mo>,</mo><mi>c</mi></mrow><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></msubsup>
-  <msubsup><mi>H</mi><mrow><mi>r</mi><mo>∣</mo><mi>o</mi><mi>d</mi><mo>,</mo><mi>c</mi></mrow><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></msubsup></mrow></math><math display="block" aria-label="System exposure change equals the observed trip count times the expected exposure reduction, summed across station pairs and conditions"><mrow>
-  <mi mathvariant="normal">Δ</mi><mi>E</mi><mo>=</mo>
-  <munder><mo>∑</mo><mrow><mi>o</mi><mi>d</mi><mo>,</mo><mi>c</mi></mrow></munder>
-  <msub><mi>N</mi><mrow><mi>o</mi><mi>d</mi><mo>,</mo><mi>c</mi></mrow></msub>
-  <mo>(</mo><msubsup><mover accent="true"><mi>H</mi><mo>¯</mo></mover><mrow><mi>o</mi><mi>d</mi><mo>,</mo><mi>c</mi></mrow><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow></msubsup>
-  <mo>−</mo><msubsup><mover accent="true"><mi>H</mi><mo>¯</mo></mover><mrow><mi>o</mi><mi>d</mi><mo>,</mo><mi>c</mi></mrow><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msubsup><mo>)</mo></mrow></math></div>
-  <p>The pilot keeps routes fixed. The thesis holds trip counts fixed and recomputes route probabilities and heat under each intervention.</p>
+  <div class="scenario-math"><img class="equation eq-scenario-heat" src="assets/eq-scenario-heat.svg" width="230" height="62" alt="Mean heat for a station pair and weather condition equals the sum, over its scenario routes, of route probability times route heat."><img class="equation eq-demand-weighted-heat" src="assets/eq-demand-weighted-heat.svg" width="311" height="61" alt="Expected heat reduction equals the observed trip count times the change from baseline to intervention, summed over station pairs and conditions."></div>
+  <p>The pilot keeps routes fixed. The thesis holds trip counts fixed and recomputes routes, probabilities, and heat for each station pair and condition.</p>
  </div>
   <footer class="foot"><span class="sources"><a href="../musa5500/#pilots">MUSA 5500 · Fixed-route intervention pilot</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
   <aside class="speaker"><p>The course pilot assigns 479,286 summer 2026 trips of at least half a kilometer in straight-line distance. It uses observed route shares where at least three riders are available and the shortest legal path elsewhere. One scenario selects 20 km with high assigned trip distance and little canopy. The other flags missing facilities where a route with at least ten percentage points more canopy is within a 15 percent detour. The pilot calculates exposure proxies on fixed routes. In the thesis, rerun the choice model and estimate heat under each intervention, including connectivity changes. Scenario zero is the baseline and scenario one is the intervention. Weight the difference in expected exposure by the unchanged Indego counts.</p></aside>
