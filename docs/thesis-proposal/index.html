@@ -156,7 +156,7 @@ dialog::backdrop{background:#182e4370}
 .chapter{background:#21466e}
 .topic{background:#386a9c}
 .foot{font-size:11px;padding-top:9px;padding-bottom:10px;border-bottom-width:3px}
-.foot::after{font-size:10px}
+.foot::after{margin-left:auto;font-size:10px}
 html.presenting .bar,:root:fullscreen .bar{display:none}
 html.js.presenting .viewer,:root.js:fullscreen .viewer{height:100dvh;width:100%;padding:0}
 html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
@@ -434,7 +434,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .design-node.routes{grid-column:span 2;background:#385e88}
 .design-node.demand::before{content:"";position:absolute;right:-34px;top:calc(50% - 5px);width:34px;height:10px;background:#54768e;clip-path:polygon(0 40%,78% 40%,78% 0,100% 50%,78% 100%,78% 60%,0 60%)}
 .design-node.improve{grid-column:1/-1;width:83%;justify-self:center;background:#8a5b34}
-.method-stage{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin:-11px 0 9px;color:#50687d;font-size:14px}
+.method-stage{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin:6px 0 5px;color:#50687d;font-size:14px}
 .method-stage span{padding:4px 8px;background:#edf3f8}
 .method-stage span[aria-current]{background:#326276;color:white;font-weight:700}
 .method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
@@ -745,7 +745,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   
  <div class="method-grid">
   <figure class="figure">
-   <h3>Trips per active physical station pair are declining</h3>
+   <h3>Trips per active physical station pair declined</h3>
    <img src="assets/pilot-pair-sparsity.webp" alt="Average summer rides per active directed physical station pair fell from 24.7 in 2016 to 9.9 in 2026." >
    <figcaption>Mean rides per directed physical origin–destination (OD) pair, June to August. Includes pairs that recorded a trip that summer.</figcaption>
   </figure>
@@ -809,7 +809,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  </div>
  <p class="compact-detail"><strong>From links to routes.</strong> Sum travel time and calculate facility coverage. Compare time-weighted exposure at a common departure time.</p>
   <footer class="foot"><span class="sources"><a href="../report.html">Philadelphia route and facility audit</a> <a href="https://tc25.github.io/Papers/URBCLIM_2023b.pdf#page=4">X. Li et al., 2023, Fig. 3b</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>The first two maps show the same Center City extent from our audited network. The graph encodes permitted directions and connectivity. Facility mapping adds types and direction, with traffic stress and comparable edge travel times still to construct for the choice set. The third panel is prior work from Li and colleagues and illustrates the thermal data we need. Match radiation, tree and building shade, and weather to the correct street and traversal time. Compare time-weighted mean radiant temperature and a duration-sensitive measure if the inputs allow. The published map is a reference, not a project estimate.</p></aside>
+  <aside class="speaker"><p>The first two maps show the same Center City extent from our audited network. The graph encodes permitted directions and connectivity. Facility mapping adds types and direction, with traffic stress and comparable edge travel times still to construct for the choice set. The third panel is prior work from Li and colleagues and illustrates the thermal data we need. Match radiation, tree and building shade, and weather to the correct street and traversal time. Compare time-weighted mean radiant temperature and a duration-sensitive measure if the inputs allow. The published map illustrates the intended inputs.</p></aside>
 </section>
 
 <section class="slide" id="rq2-alternatives" data-time="50" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-alternatives-h">
