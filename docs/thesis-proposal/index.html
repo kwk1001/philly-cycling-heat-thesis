@@ -821,7 +821,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
    <figcaption>2022 to 2026 summer hours. At <strong>35 °C</strong>, fitted demand was <strong>9.9% below the peak</strong>. Shading shows 95% confidence intervals relative to 24 °C.</figcaption>
   </figure>
  </div>
- <div class="rq1-spec"><div><h3>Citywide hourly count model</h3><img class="equation eq-demand" src="assets/eq-demand.svg" width="365" height="36" alt="Log expected departures in hour h equals the temperature spline plus the control term and the log of active stations."></div>
+ <div class="rq1-spec"><div><h3>Citywide hourly count model</h3><img class="equation eq-demand" src="assets/eq-demand.svg?v=2" width="372" height="36" alt="Log expected departures in hour h equals the temperature spline plus the control term and the log of active stations."></div>
   <p>Pool across stations to estimate the temperature response. Extend the analysis to <strong>1 km zone pairs by day</strong> and keep actual trips by station pair for the planning analysis.</p></div>
   <footer class="foot"><span class="sources"><a href="../musa5500/#pilots">MUSA 5500 · Hourly demand pilot</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair feasibility audit</a></span></footer>
   <aside class="speaker"><p>The left panel explains why the main demand model pools trips. The right panel shows the course pilot, a negative binomial model with a temperature spline, about two million trips and 11,040 hours. Rain, hour by day type, month and year enter the controls. A is the number of active stations in the month and enters as an offset. The summer model associates a 35 degree hour with a 9.9 percent lower count than at the fitted peak, with a 95 percent interval from 4.8 to 14.7 percent lower. Extend the study to the zone-pair daily scale while retaining actual station-pair volumes for planning. Airport conditions describe systemwide weather.</p></aside>
@@ -917,8 +917,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <h2 class="new-title" id="rq2-model-h">Estimating Route-Choice Relationships</h2>
   
  <div class="utility-compact formula-layout">
-  <article><h3>Proposed utility · Path-Size Logit</h3><img class="equation eq-route-utility" src="assets/eq-route-utility.svg" width="447" height="34" alt="Route utility equals beta T times travel time plus beta H times heat exposure, the weighted vector of other route attributes, and beta PS times log path size."></article>
-  <article><h3>Probability within the choice set</h3><img class="equation eq-route-probability" src="assets/eq-route-probability.svg" width="196" height="91" alt="Route probability equals the exponential of its utility divided by the sum of exponential utilities over all routes in the choice set."></article>
+  <article><h3>Proposed utility · Path-Size Logit</h3><img class="equation eq-route-utility" src="assets/eq-route-utility.svg?v=2" width="461" height="34" alt="Route utility equals beta T times travel time plus beta H times heat exposure, the weighted vector of other route attributes, and beta PS times log path size."></article>
+  <article><h3>Probability within the choice set</h3><img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="Route probability equals the exponential of its utility divided by the sum of exponential utilities over all routes in the choice set."></article>
  </div>
  <p class="compact-detail"><i>T</i> is travel time, <i>H</i> is heat exposure, <i>X</i> contains other route attributes, and path size adjusts for shared links.</p>
  <div class="pilot-model"><h3>MUSA pilot · Distance and tree canopy</h3>
@@ -962,7 +962,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <p>Darker blue marks streets with more assigned trip distance.</p><p><strong>64.2%</strong> of assigned trips touch the 20 km selected for a shade scenario.</p><p><strong>7.2%</strong> of trips have a route with ≥10 percentage points more canopy and ≤15% added distance. Green marks facility gaps.</p>
  </div>
  <div class="scenario-panel"><h3>Proposed thesis · Change in expected heat exposure</h3>
-  <div class="scenario-math"><img class="equation eq-scenario-heat" src="assets/eq-scenario-heat.svg" width="230" height="62" alt="Mean heat for a station pair and weather condition equals the sum, over its scenario routes, of route probability times route heat."><img class="equation eq-demand-weighted-heat" src="assets/eq-demand-weighted-heat.svg" width="311" height="61" alt="Expected heat reduction equals the observed trip count times the change from baseline to intervention, summed over station pairs and conditions."></div>
+  <div class="scenario-math"><img class="equation eq-scenario-heat" src="assets/eq-scenario-heat.svg?v=2" width="236" height="62" alt="Mean heat for a station pair and weather condition equals the sum, over its scenario routes, of route probability times route heat."><img class="equation eq-demand-weighted-heat" src="assets/eq-demand-weighted-heat.svg?v=2" width="319" height="61" alt="Expected heat reduction equals the observed trip count times the change from baseline to intervention, summed over station pairs and conditions."></div>
   <p>The pilot keeps routes fixed. The thesis holds trip counts fixed and recomputes routes, probabilities, and heat for each station pair and condition.</p>
  </div>
   <footer class="foot"><span class="sources"><a href="../musa5500/#pilots">MUSA 5500 · Fixed-route intervention pilot</a> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
