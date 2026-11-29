@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping Cycling Routes and Thermal Exposure in Philadelphia | MUSA 5500</title>
+<meta name="description" content="MUSA 5500 final project: integrating Indego bike-share demand, Ride with GPS trajectories, and street-level environmental data in Philadelphia.">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================ rail -->
+<nav class="rail" aria-label="Chapters">
+  <a class="brand" href="#top">Cycling Routes &amp; Thermal Exposure<span>MUSA 5500 · Fall 2026</span></a>
+  <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  <ol id="toc">
+    <li><a href="#question"><b>01</b>Question &amp; scope</a></li>
+    <li><a href="#indego"><b>02</b>Indego demand</a></li>
+    <li><a href="#rwgps"><b>03</b>Ride with GPS</a></li>
+    <li><a href="#network"><b>04</b>Street network</a></li>
+    <li><a href="#od"><b>05</b>Trajectories → OD</a></li>
+    <li><a href="#thermal"><b>06</b>Thermal environment</a></li>
+    <li><a href="#pilots"><b>07</b>Pilot analyses</a></li>
+    <li><a href="#conclusions"><b>08</b>Conclusions</a></li>
+  </ol>
+  <div class="tools">
+    <button id="present" aria-pressed="false" title="Presenting mode: arrow keys step between key views and a timer runs">Presenting mode</button>
+    <span class="timer" id="timer" hidden>0:00 / 10:00</span>
+    <span><kbd>→</kbd> <kbd>←</kbd> step between views</span>
+  </div>
+</nav>
+
+<!-- ============================================================ hero -->
+<header class="hero stop" id="top">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="veil"></div>
+  <div class="inner">
+    <p class="kicker">MUSA 5500 · Geospatial Data Science in Python · Final project</p>
+    <h1>Mapping Cycling Routes and Thermal Exposure in Philadelphia</h1>
+    <p class="sub">Integrating bike-share demand, crowdsourced GPS trajectories, and street-level environmental data to see which streets existing trips actually use.</p>
+    <p class="by"><strong>Weikang Kong</strong> · University of Pennsylvania, Weitzman School of Design</p>
+    <div class="stats">
+      <div><b data-count="10297517">0</b><span>Indego trips, 2016–2026</span></div>
+      <div><b data-count="23333">0</b><span>cleaned RWGPS tracks, summer 2026</span></div>
+      <div><b data-count="122" data-suffix="M">0</b><span>GPS points processed</span></div>
+      <div><b data-count="78" data-suffix="%">0</b><span>of Indego trips with a matched-route proxy</span></div>
+    </div>
+  </div>
+  <div class="legend"><span><i style="background:#3fd39a"></i>most common matched route</span><span><i style="background:#c7a3ff"></i>shortest legal path</span><span>100 busiest station pairs</span></div>
+  <div class="scrollcue">scroll</div>
+</header>
+
+<main>
+
+<!-- ============================================================ 01 -->
+<section class="chapter" id="question">
+  <header class="rv">
+    <span class="num">01</span><h2>Question &amp; scope</h2><span class="budget">≈ 0:40</span>
+    <p class="lede">Which streets do existing bike-share trips use, and how could we tell whether a cooler route is a realistic alternative?</p>
+  </header>
+
+  <div class="block stop rv">
+    <div class="cols l">
+      <div class="prose">
+        <p style="font-size:22px;line-height:1.4;color:var(--ink)">The thesis asks how Philadelphia's cycling network can better accommodate <b>existing bike-share travel needs</b> under varying thermal conditions, by providing routes that reduce adverse <b>thermal exposure</b> while remaining <b>practically feasible</b>.</p>
+        <p>The problem for a data scientist: Indego tells us <em>where and when</em> 10 million trips started and ended, but not <em>which streets</em> they used. Heat is felt along the street, not at the station. This project builds the bridge: from station-to-station demand, through real GPS trajectories, to route-level attributes that can carry street conditions.</p>
+      </div>
+      <figure>
+        <img class="fig" src="../thesis-proposal/assets/lemon-hill-comparison.webp" alt="Two bicycle routes from Lemon Hill West to 23rd and Fairmount: the shortest legal path and the most common matched path, over tree canopy." loading="lazy">
+        <figcaption><b>Running example.</b> Lemon Hill West → 23rd &amp; Fairmount. The shortest legal path (804 m) runs along Fairmount Avenue; the path most riders take (1,099 m) follows the shaded trail. Explore it live in <a href="#explorer">Chapter 05</a>.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>What this project does <small>the empirical part of the thesis, built for this course</small></h3>
+    <nav class="pipe" aria-label="Pipeline">
+      <a href="#indego" style="--c:var(--c-indego)"><small>Demand</small><b>Indego trips</b>43 quarterly files → one clean, location-aware trip table</a>
+      <a href="#rwgps" style="--c:var(--c-rwgps)"><small>Trajectories</small><b>RWGPS API</b>Discover and download public GPS tracks</a>
+      <a href="#network" style="--c:var(--c-grey)"><small>Network</small><b>Map matching</b>OSM + city bike network, HMM matching</a>
+      <a href="#od" style="--c:var(--c-rwgps)"><small>Linking</small><b>OD route sets</b>Station anchors → sub-paths → route shares</a>
+      <a href="#thermal" style="--c:var(--c-heat)"><small>Exposure</small><b>Thermal layer</b>Weather, shade, radiation along each route</a>
+      <a href="#pilots" style="--c:var(--c-alt)"><small>Analysis</small><b>RQ1–RQ3 pilots</b>Demand response, route choice, interventions</a>
+    </nav>
+    <p style="font-size:14px;color:var(--muted)">Click a step to jump to it.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 02 -->
+<section class="chapter" id="indego">
+  <header class="rv">
+    <span class="num">02</span><h2>Indego: ten years of demand</h2><span class="budget">≈ 1:10</span>
+    <p class="lede">The bike-share records give the travel needs we plan for. Before any modelling, 43 inconsistent quarterly files had to become one trustworthy table.</p>
+  </header>
+
+  <div class="block stop rv">
+    <div class="tags"><span>Data engineering</span><span class="lib">pandas</span><span class="lib">pyarrow</span><span class="lib">pyproj</span><span class="lib">matplotlib</span></div>
+    <div class="kpis">
+      <div><b>10.30M</b><span>trips after de-duplication (of 10.40M raw)</span></div>
+      <div><b>394</b><span>station IDs, with monthly location history</span></div>
+      <div><b>129</b><span>months, Jan 2016 – Sep 2026</span></div>
+      <div><b>38</b><span>automated consistency checks passed</span></div>
+    </div>
+    <div class="cols r">
+      <div class="prose">
+        <h3 style="font-size:20px;margin-bottom:8px">Cleaning problems worth showing</h3>
+        <p><b>Units change silently.</b> Early files store <code>duration</code> in seconds, later ones in minutes. We infer the unit per file by comparing it with the timestamp difference.</p>
+        <p><b>Stations move.</b> Coordinates are taken from each month's consensus departure location, so a trip in 2018 is mapped where the dock was in 2018.</p>
+        <p><b>Duplicates across quarters.</b> 105,462 exact duplicates removed; ID collisions with different content are kept and flagged.</p>
+      </div>
+      <div>
+        <details class="code" open>
+          <summary>Infer the duration unit of each source file<span class="file">01_historical_dataset.ipynb</span></summary>
+          <pre><code data-src="code-duration"></code></pre>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>Demand grew as the network spread</h3>
+    <div class="cols">
+      <figure>
+        <img class="fig" id="net-img" src="../thesis-proposal/assets/network-2025.webp" alt="September Indego departures by station" loading="lazy">
+        <div class="stepper">
+          <button id="net-play" type="button">▶ Play</button>
+          <input id="net-range" type="range" min="0" max="3" value="3" step="1" aria-label="Year">
+          <output id="net-year">2025</output>
+        </div>
+        <figcaption>September departures by station; dot size = trips. Monthly frames for all 129 months are in <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/tree/main/result/02_network_evolution">02_network_evolution</a>.</figcaption>
+      </figure>
+      <div class="chart" id="ch-weekly"></div>
+    </div>
+    <div class="cols" style="margin-top:22px;align-items:center">
+      <div class="chart" id="ch-scale"></div>
+      <div class="finding blue"><b>Finding</b>Trips per year doubled from 0.60M (2016) to 1.25M (2025), but station sites tripled. Each directed station pair now carries far fewer trips (61 → 23 per year), so <b>single-OD demand is sparse</b> and the heat analysis must pool across station pairs.</div>
+    </div>
+  </div>
+
+  <div class="block stop rv" id="weather">
+    <h3>A first look at heat and demand <small>preview of RQ1</small></h3>
+    <div class="cols l">
+      <div class="chart" id="ch-weather"></div>
+      <div>
+        <p>Each dot is a summer day (June–August, 2016–2026), with demand indexed to the median dry day of the same year and day type. This removes network growth and the weekday/weekend gap, so days across ten summers can share one axis.</p>
+        <p>Daily maximum temperature comes from the Philadelphia airport station (KPHL).</p>
+        <div class="chart" id="ch-heatdays" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <div class="finding blue" style="margin-top:20px"><b>Preview</b>Demand rises with temperature into the high 20s °C and falls back on the hottest days. The binned means mix hours and weekdays together; the hour-level model in <a href="#pilots">Chapter 07</a> separates them.</div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 -->
+<section class="chapter" id="rwgps">
+  <header class="rv">
+    <span class="num">03</span><h2>Ride with GPS: real cycling trajectories</h2><span class="budget">≈ 1:15</span>
+    <p class="lede">Ride with GPS (RWGPS) is a route-planning and ride-logging platform. Public rides expose full 1-second GPS tracks: the street-level information Indego does not have.</p>
+  </header>
+
+  <div class="block stop rv">
+    <div class="tags"><span>API acquisition</span><span class="lib">requests</span><span class="lib">sqlite3</span><span class="lib">concurrent.futures</span><span class="lib">gzip</span></div>
+    <div class="cols">
+      <div>
+        <h3 style="font-size:20px;margin-bottom:10px">Discover → download → parse</h3>
+        <div class="funnel" id="funnel"></div>
+        <p style="font-size:14px;color:var(--muted);margin-top:10px">Summer 2026 (June–August). 2,512 riders; ~92.8% of consecutive points are 1 s apart. The same pipeline was then run for 2016–2026: 415k public rides.</p>
+      </div>
+      <div>
+        <p><b>Discovery.</b> The <code>explore.json</code> endpoint lists public trips inside a bounding box and time window. Large windows are split recursively in time and space (quad-tree on the bbox) until each one fits under the result cap.</p>
+        <p><b>Download.</b> Each trip's track is fetched as gzip JSON (≈25× smaller than TCX), keeping only time, lat, lon and elevation. A SQLite state file makes the run resumable; user IDs are salted and hashed on arrival.</p>
+        <details class="code">
+          <summary>Cursor paging over one discovery window<span class="file">scripts/rwgps_pipeline.py</span></summary>
+          <pre><code data-src="code-explore"></code></pre>
+        </details>
+        <details class="code">
+          <summary>Download one track, keep only t / lat / lon / ele<span class="file">scripts/rwgps_pipeline.py</span></summary>
+          <pre><code data-src="code-fetch"></code></pre>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>What the processed data look like</h3>
+    <div class="chart">
+      <div class="ctl"><div class="seg" id="api-tabs" role="group" aria-label="Table">
+        <button aria-pressed="true" data-k="meta">API metadata</button><button aria-pressed="false" data-k="trips">trip table</button><button aria-pressed="false" data-k="points">point table</button>
+      </div></div>
+      <div class="scroll-x" id="api-view" style="max-height:320px;overflow:auto"></div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-top:8px">Sample rows from the public report. User hashes are truncated; the raw tracks never leave the local machine.</p>
+  </div>
+
+  <div class="block stop rv">
+    <h3>Two datasets, two kinds of riding</h3>
+    <div class="cols">
+      <div class="chart" id="ch-hw"></div>
+      <div>
+        <div class="chart" id="ch-income"></div>
+        <div class="finding"><b>Why we need to link them</b>RWGPS riders ride for sport: 61% of tracks are loops, the median track is ~30 km, and 76% of riding time falls in the highest-income quartile of tracts. Indego is everyday short-trip travel. So we do not treat RWGPS as demand. We only borrow its <b>route evidence</b>: which streets riders use between the same two Indego stations.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 -->
+<section class="chapter" id="network">
+  <header class="rv">
+    <span class="num">04</span><h2>Building the street network</h2><span class="budget">≈ 1:15</span>
+    <p class="lede">A route can only carry street attributes if every GPS track is snapped to the same, well-defined network.</p>
+  </header>
+
+  <div class="block stop rv">
+    <div class="tags"><span>Network &amp; conflation</span><span class="lib">OSM Overpass</span><span class="lib">shapely 2</span><span class="lib">scipy.sparse.csgraph</span><span class="lib">numpy</span></div>
+    <div class="cols">
+      <div class="prose">
+        <p><b>1 · Rideable OSM network.</b> Keep streets, service roads, cycleways and paths; keep footways only with bicycle access or when they join the trail network. Drop crosswalks: they made the matcher zig-zag across intersections. Keep the largest connected component (this caught a missing Ben Franklin Bridge link that had cut off all of Camden).</p>
+        <p><b>2 · Facility layer.</b> The city's Bike Network is conflated onto OSM edges: sample every 10 m, match city lines within 20 m and 30°, and resolve direction per edge (u→v / v→u). OSM tags fill trails and gaps.</p>
+        <p><b>3 · One-way rules.</b> Wrong-way riding is allowed but penalised, so it is only chosen when the GPS clearly shows it.</p>
+      </div>
+      <div>
+        <div class="chart" id="ch-fac"></div>
+        <details class="code">
+          <summary>Split a two-way city lane over a divided road<span class="file">scripts/bike_facility_layer.py</span></summary>
+          <pre><code data-src="code-facility"></code></pre>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>Map matching with a hidden Markov model</h3>
+    <div class="cols r">
+      <div class="prose">
+        <p>A GPS fix is often closer to the wrong street. Following Newson &amp; Krumm (2009), each point has candidate edges (hidden states). Emission cost penalises the GPS offset; transition cost penalises network paths much longer than the straight step. Viterbi finds the cheapest sequence.</p>
+        <div class="eq">cost = Σ<sub>t</sub> ½(<span class="v">d<sub>t</sub></span>/σ)² + Σ<sub>t</sub> |<span class="v">ℓ</span><sub>net</sub> − <span class="v">ℓ</span><sub>straight</sub>| / β</div>
+        <p>σ = <b id="mm-sigma">3.81</b> m and β = <b id="mm-beta">2.63</b> m are estimated from the data by iterating match → estimate → re-match on 1,000 trips.</p>
+        <details class="code">
+          <summary>Vectorised Viterbi over K candidates × T points<span class="file">scripts/rwgps_mapmatch.py</span></summary>
+          <pre><code data-src="code-viterbi"></code></pre>
+        </details>
+      </div>
+      <div>
+        <div class="map short" id="mm-map" role="region" aria-label="Map matching example"></div>
+        <div class="mapkey" style="color:var(--text)">
+          <select id="mm-pick" aria-label="Example track" style="font:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:6px"></select>
+          <span><i style="background:#9aa7b4;height:7px;width:7px;border-radius:50%"></i>GPS points</span>
+          <span><i style="background:#182e43"></i>matched edges</span>
+          <span><i style="background:#c8620a"></i>gap filled by matcher</span>
+          <span><i style="background:#c2187a"></i>wrong way</span>
+        </div>
+        <p id="mm-stat" style="font-size:13.5px;color:var(--muted);margin-top:6px"></p>
+      </div>
+    </div>
+    <div class="kpis" id="mm-kpis"></div>
+    <div class="finding heat"><b>Finding: riders don't follow the rulebook</b>4.4% of riding on one-way streets goes against traffic, and <b id="wrongfac">21%</b> of rides contain at least one stretch against a one-way bike facility. This is why the thesis keeps two networks: a permissive one to <em>reconstruct</em> observed paths, and a legal one to <em>generate</em> alternative routes.</div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 -->
+<section class="chapter" id="od">
+  <header class="rv">
+    <span class="num">05</span><h2>From trajectories to bike-share OD routes</h2><span class="budget">≈ 1:30</span>
+    <p class="lede">A recreational loop that passes two Indego stations still shows how someone rode between them. We cut every matched track into station-to-station sub-paths.</p>
+  </header>
+
+  <div class="block stop rv">
+    <div class="tags"><span>Spatial indexing</span><span class="lib">scipy.spatial.cKDTree</span><span class="lib">numpy</span><span class="lib">pandas</span></div>
+    <div class="cols">
+      <figure class="rv">
+        <svg class="anchor-svg" viewBox="0 0 520 260" role="img" aria-label="Schematic: a GPS track passes within 75 metres of station O and later station D; the section between them becomes a sub-path.">
+          <path class="trk" d="M20,220 C80,200 90,120 150,110 S260,40 330,70 S440,180 500,150"/>
+          <circle class="buf" cx="150" cy="110" r="34"/><circle class="buf" cx="392" cy="118" r="34"/>
+          <path class="sub" style="--len:300" d="M150,110 C205,100 240,48 330,70 S380,105 392,118"/>
+          <circle class="st" cx="150" cy="110" r="6"/><circle class="st" cx="392" cy="118" r="6"/>
+          <text x="118" y="164">station O</text><text x="362" y="172">station D</text>
+          <text x="236" y="32">sub-path O → D</text><text x="16" y="252" style="fill:var(--muted)">matched RWGPS track (any purpose)</text>
+          <text x="186" y="128" style="font-size:11px;fill:var(--c-indego)">75 m anchor</text>
+        </svg>
+        <figcaption>Anchor = network nodes within 75 m of a station. A sub-path must visit O then D without revisiting either, contain no loops, stay within 2.5× straight-line distance and 60 minutes.</figcaption>
+      </figure>
+      <div>
+        <div class="kpis" id="sp-kpis" style="margin-top:0"></div>
+        <details class="code">
+          <summary>All O→D pairs along a track in one vectorised pass<span class="file">scripts/rwgps_routesets.py</span></summary>
+          <pre><code data-src="code-subpaths"></code></pre>
+        </details>
+        <p style="font-size:15px">Each rider counts once per OD (weight 1 split across their sub-paths). Routes overlapping ≥ 80% are merged into one corridor, giving a <b>route share distribution</b> per OD.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>How much Indego demand gets a route proxy?</h3>
+    <div class="cols">
+      <div class="chart" id="ch-cov"></div>
+      <div class="chart" id="ch-covyear"></div>
+    </div>
+    <div class="finding"><b>Finding</b>With summer 2026 tracks alone, 33% of Indego trips sit on an OD with ≥ 3 RWGPS riders. Pooling all years (2016–2026, 6,637 riders) raises that to <b>78%</b>. The gaps are very short trips (&lt; 0.5 km, no sub-paths by design) and long trips (&gt; 3 km).</div>
+  </div>
+
+  <div class="block stop rv" id="explorer">
+    <h3>Route explorer <small>100 busiest covered station pairs · summer 2026</small></h3>
+    <div class="explorer">
+      <div>
+        <div class="map" id="rx-map" role="region" aria-label="Route explorer map"></div>
+        <div class="mapkey"><span><i style="background:var(--c-rwgps)"></i>matched corridors (width = rider share)</span><span style="color:var(--c-alt)"><i class="dash" style="background:var(--c-alt)"></i>shortest legal path</span><span><i style="background:var(--c-indego);width:9px;height:9px;border-radius:50%"></i>stations</span></div>
+      </div>
+      <div class="panel">
+        <select id="rx-pick" aria-label="Station pair"></select>
+        <div class="od-head" id="rx-head"></div>
+        <div class="routes" id="rx-routes"></div>
+        <div class="bars" id="rx-bars"></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">Facility = share of length with a bike facility in the riding direction. Low-stress = protected, buffered, trail or bike path. Arterial = trunk/primary/secondary without a facility. Canopy = tree canopy within 10 m of the route (Chapter 06).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>Observed routes vs the shortest legal path</h3>
+    <div class="cols">
+      <div class="chart" id="ch-rfac"></div>
+      <div class="chart" id="ch-transfer"></div>
+    </div>
+    <div class="finding"><b>Finding</b>On covered ODs, riders' routes are only ~8% longer than the shortest path, but cover <b>64%</b> of their length with bike facilities versus 54% on the shortest path, and spend less length on arterials without facilities. Route choice within RWGPS barely depends on trip purpose or bike type; group rides differ most and are down-weighted.</div>
+  </div>
+</section>
+
+<!-- ============================================================ 06 -->
+<section class="chapter" id="thermal">
+  <header class="rv">
+    <span class="num">06</span><h2>Mapping the thermal environment</h2><span class="budget">≈ 1:15</span>
+    <p class="lede">Citywide weather sets the day; trees, buildings and pavement decide what a rider feels on each block. We need both, attached to the same network edges.</p>
+  </header>
+
+  <div class="block stop rv">
+    <div class="scroll-x">
+    <table class="tbl">
+      <thead><tr><th>Scale</th><th>Variables</th><th>Source</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><b>Citywide weather</b></td><td>air temperature, humidity, heat index, precipitation, wind</td><td>KPHL hourly (NOAA ISD + GHCNh)</td><td>separate hot and normal departure hours</td><td>✓ hourly, 2022–2026</td></tr>
+        <tr><td><b>Street environment</b></td><td>tree canopy, building shade, sky view, mean radiant temperature (MRT)</td><td>PASDA land cover 2018 (0.5 ft); LiDAR / building footprints for MRT</td><td>what differs between two routes at the same moment</td><td>✓ canopy · MRT next</td></tr>
+        <tr><td><b>Route exposure</b></td><td>length- or time-weighted shade share, time-weighted MRT / UTCI</td><td>edges × route sets</td><td>route attribute in the choice model</td><td>✓ canopy share · UTCI next</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>Tree canopy along every network edge <small>shade potential, PASDA land cover 2018</small></h3>
+    <div class="tags"><span>Raster sampling</span><span class="lib">rasterio</span><span class="lib">pyproj</span><span class="lib">numpy</span></div>
+    <div class="cols l">
+      <div>
+        <div class="map" id="can-map" role="region" aria-label="Tree canopy by street edge"></div>
+        <div class="mapkey" id="can-key"></div>
+      </div>
+      <div>
+        <div class="kpis" id="can-kpis" style="margin-top:0"></div>
+        <p style="font-size:15.5px">The land-cover raster has 0.5 ft cells (52 billion of them). We read its 1:8 overview (1.2 m), then sample every edge every 2 m along its line and at nine offsets out to ±10 m, which gives 22.8M samples for 79k edges in under a minute.</p>
+        <details class="code">
+          <summary>Sample the canopy mask along and across each edge<span class="file">scripts/thermal_canopy.py</span></summary>
+          <pre><code data-src="code-canopy"></code></pre>
+        </details>
+        <div class="chart" id="ch-canclass" style="margin-top:12px"></div>
+      </div>
+    </div>
+    <div class="finding heat"><b>Finding</b>Streets that carry bike-share trips are not shaded. Weighted by Indego trip-km, the average route has <b id="can-exp">11%</b> canopy within 10 m. Leafy residential streets such as Pine and Spruce reach 19–25%; Market Street has 4%. In the running example, the trail riders choose has <b>37%</b> canopy against <b>18%</b> on the shortest path.</div>
+  </div>
+
+  <div class="block stop rv">
+    <div class="cols">
+      <div>
+        <h3 style="font-size:20px;margin-bottom:10px">Next: from shade potential to heat stress</h3>
+        <div class="eq" style="font-size:17px;white-space:normal">UTCI = f(<span class="v">T</span><sub>air</sub>, <span class="v">T</span><sub>mrt</sub>, <span class="v">v</span><sub>10m</sub>, RH)</div>
+        <p style="font-size:15.5px">Canopy says where shade <em>can</em> be. For the thesis, sun position (pvlib), building shadows from LiDAR and canopy together give a street-level mean radiant temperature for each hour. Combined with KPHL air temperature, humidity and wind, that gives UTCI per edge and hour.</p>
+        <p style="font-size:14px;color:var(--muted)">UTCI describes a standard reference person, not a cyclist's actual heat load.</p>
+      </div>
+      <details class="code" open>
+        <summary>Planned: UTCI per edge and hour<span class="file">pythermalcomfort</span></summary>
+        <pre><code data-src="code-utci"></code></pre>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 07 -->
+<section class="chapter" id="pilots">
+  <header class="rv">
+    <span class="num">07</span><h2>Pilot analyses</h2><span class="budget">≈ 1:40</span>
+    <p class="lede">Small, complete versions of the three thesis questions. Each one produces a result, and each result shapes the thesis design.</p>
+  </header>
+
+  <div class="block stop rv">
+    <h3>RQ1 · Does heat change bike-share demand?</h3>
+    <div class="cols">
+      <div>
+        <div class="eq" style="font-size:18px">log E[<span class="v">Y</span><sub>h</sub>] = <span class="v">s</span>(<span class="v">T</span><sub>h</sub>) + <span class="v">β</span><sub>P</sub>·rain<sub>h</sub> + <span class="v">α</span><sub>hour×daytype</sub> + <span class="v">δ</span><sub>month</sub> + <span class="v">γ</span><sub>year</sub> + log(stations<sub>m</sub>)</div>
+        <p style="font-size:15.5px"><span class="v">Y</span><sub>h</sub>: citywide Indego departures in hour <span class="v">h</span>, <b id="rq1-n">11,040</b> summer hours (Jun–Aug 2022–2026, 2.0M trips). Negative binomial with a natural cubic spline <span class="v">s</span>(·) in hourly KPHL temperature; offset = stations active that month; standard errors clustered by day.</p>
+        <div class="kpis" id="rq1-kpis"></div>
+        <details class="code">
+          <summary>Fit and read the curve with delta-method CIs<span class="file">scripts/rq1_heat_demand.py</span></summary>
+          <pre><code data-src="code-rq1"></code></pre>
+        </details>
+      </div>
+      <div class="chart" id="ch-rq1"></div>
+    </div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>RQ2 · Do riders trade time for better street conditions?</h3>
+    <div class="cols">
+      <div>
+        <div class="eq" style="font-size:18px"><span class="v">V</span><sub>ir</sub> = <span class="v">β</span><sub>L</sub>·len<sub>ir</sub> + <span class="v">β</span><sub>F</sub>·facility<sub>ir</sub> + <span class="v">β</span><sub>A</sub>·arterial<sub>ir</sub> + <span class="v">β</span><sub>H</sub>·canopy<sub>ir</sub> + <span class="v">β</span><sub>HH</sub>·canopy<sub>ir</sub>·hot<sub>i</sub> + <span class="v">β</span><sub>X</sub>′<span class="v">X</span><sub>ir</sub> + ln PS<sub>ir</sub></div>
+        <p style="font-size:15.5px">Path-size logit on the <b>50 busiest covered station pairs</b> between 0.7 and 3 km in Center City, University City and lower Fairmount Park. <b id="rq2-n">3,542</b> choices by <b id="rq2-r">811</b> solo riders. Choice set = observed corridors (≥ 2 riders) + shortest legal path + two link-penalty paths. Controls <span class="v">X</span>: off-street path share, minor-street share, intersections per km. hot = KPHL ≥ 30 °C at departure. Estimated by maximum likelihood with rider-clustered sandwich SEs.</p>
+        <details class="code">
+          <summary>Conditional logit log-likelihood and gradient<span class="file">scripts/rq2_route_choice.py</span></summary>
+          <pre><code data-src="code-rq2"></code></pre>
+        </details>
+      </div>
+      <div class="chart" id="ch-rq2"></div>
+    </div>
+    <div class="explorer" style="margin-top:22px">
+      <div>
+        <div class="map short" id="cs-map" role="region" aria-label="Choice set map"></div>
+        <div class="mapkey"><span><i style="background:var(--c-rwgps)"></i>observed corridor</span><span style="color:var(--c-alt)"><i class="dash" style="background:var(--c-alt)"></i>generated alternative</span></div>
+      </div>
+      <div class="panel">
+        <select id="cs-pick" aria-label="Pilot station pair"></select>
+        <div class="scroll-x"><table class="tbl" id="cs-table"></table></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:0">Corridors chosen by fewer than 3 riders are not drawn. Hover a row to highlight the route.</p>
+      </div>
+    </div>
+    <div class="finding" id="rq2-finding"><b>Finding</b>Bike facilities dominate. Riders accept about <b>290 m</b> of extra distance for +10 percentage points of facility coverage. Canopy has <b>no positive pull</b>: its coefficient is negative in every choice-set design, and the hot-hour interaction is not significant. In this sample, shade does not compete with the route qualities riders look for, so a plan cannot count on riders seeking it out unprompted.</div>
+  </div>
+
+  <div class="block stop rv">
+    <h3>RQ3 · Where would an improvement help existing trips?</h3>
+    <div class="cols">
+      <div class="prose">
+        <p><b>Route assignment.</b> Every summer-2026 Indego trip ≥ 0.5 km is put on a route. ODs with ≥ 3 RWGPS riders use the observed route shares (<b id="rq3-obs">33%</b> of trips); the rest use the shortest legal path. Edge load = trips × length (trip-km).</p>
+        <p><b>A · Shade a corridor riders already use.</b> Rank street edges by trip-km × (1 − canopy). Raise canopy to 40% on the top 20 km.</p>
+        <p><b>B · Make a shadier route practical.</b> For each OD, find the canopy-seeking legal path. Where it has ≥ 10 pp more canopy and is ≤ 15% longer, its street edges without a facility become candidate links, weighted by the OD's trips.</p>
+        <p style="font-size:14.5px;color:var(--muted)">Scenario arithmetic with fixed routes. Given RQ2, we do not predict switching.</p>
+        <div class="kpis" id="rq3-kpis"></div>
+      </div>
+      <div>
+        <div class="ctl"><div class="seg" id="rq3-tabs" role="group" aria-label="Layer">
+          <button aria-pressed="true" data-k="load">Indego trip-km</button><button aria-pressed="false" data-k="shade">A · shade</button><button aria-pressed="false" data-k="link">B · candidate links</button>
+        </div></div>
+        <div class="map" id="rq3-map" role="region" aria-label="Intervention priorities"></div>
+        <div class="mapkey" id="rq3-key"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 08 -->
+<section class="chapter" id="conclusions">
+  <header class="rv">
+    <span class="num">08</span><h2>Conclusions</h2><span class="budget">≈ 0:35</span>
+  </header>
+  <div class="block stop rv">
+    <div class="cols">
+      <div class="card">
+        <h4>What we learned</h4>
+        <ol style="margin:6px 0 0;padding-left:20px;font-size:16px">
+          <li>Indego demand grew, but per-OD counts are sparse: heat effects must be estimated on pooled units.</li>
+          <li>Crowdsourced sport rides can still supply route evidence for <b>~78%</b> of bike-share trips.</li>
+          <li>Observed routes favour bike facilities over the shortest path at a small length cost.</li>
+          <li>Real riding breaks network rules; observed and legal networks must be kept apart.</li>
+          <li><b>RQ1:</b> hourly demand peaks near 29–30 °C. On 35 °C hours it is about 10% below that peak, and the drop is concentrated at midday.</li>
+          <li><b>RQ2:</b> facilities, not shade, explain route choice. Shade has to come with route quality to matter.</li>
+          <li><b>RQ3:</b> 20 km of shading on the busiest low-canopy streets touches routes used by about 64% of trips. Shadier, nearly-as-short alternatives exist for about 7% of trips and mostly lack facilities.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h4>Limitations</h4>
+        <ul style="margin:6px 0 0;padding-left:20px;font-size:16px">
+          <li>RWGPS riders are faster, sportier, higher-income than Indego riders.</li>
+          <li>Sub-path optimality: a segment of a leisure loop may not be how someone would ride O→D.</li>
+          <li>No ground truth for map matching; quality metrics are internal.</li>
+          <li>Canopy is shade <em>potential</em>, not exposure at a given time.</li>
+          <li>Pilot choice sets add only alternatives the generator finds; never-chosen generated paths can bias attributes they extremise.</li>
+          <li>RQ3 holds routes fixed and uses shortest paths where RWGPS coverage is thin.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:24px">Code: <a href="https://github.com/kwk1001/philly-cycling-heat-thesis">github.com/kwk1001/philly-cycling-heat-thesis</a> · full technical report: <a href="../report.html">report.html</a> (in Chinese) · thesis proposal deck: <a href="../thesis-proposal/">slides</a></p>
+  </div>
+</section>
+
+<footer class="site-foot">
+  Data: <a href="https://www.rideindego.com/about/data/">Indego trip data</a> · <a href="https://ridewithgps.com">Ride with GPS</a> public rides (aggregated; individual examples sampled and trimmed) · <a href="https://opendataphilly.org/datasets/bike-network/">City of Philadelphia Bike Network</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · NOAA KPHL. Basemap © OpenStreetMap.
+</footer>
+</main>
+
+<div class="tip" id="tip" role="status"></div>
+
+<!-- ============================================================ code excerpts (real code from the repository) -->
+<script type="text/plain" id="code-duration">
+elapsed = (d.end_time_local - d.start_time_local).dt.total_seconds()
+raw_duration = pd.to_numeric(d.duration, errors='coerce')
+# median of duration / elapsed over plausible trips: ~1 if seconds, ~1/60 if minutes
+ratio = (raw_duration / elapsed).where(elapsed.between(60, 7200) & raw_duration.gt(0)).median()
+unit = 'seconds' if abs(np.log(max(ratio, 1e-12))) < abs(np.log(max(60 * ratio, 1e-12))) else 'minutes'
+d['duration_unit_source'] = unit
+d['duration_seconds'] = raw_duration * (1 if unit == 'seconds' else 60)
+</script>
+<script type="text/plain" id="code-explore">
+def explore_all(http: Http, t0, t1, bb):
+    """Fetch every page for one window by following next_page_url (cursor paging)."""
+    params = {
+        "models": "trips",
+        "bounding_box": ",".join(f"{v:.6f}" for v in bb),
+        "departed_at_min": t0.isoformat(),
+        "departed_at_max": t1.isoformat(),
+    }
+    url, got, total = f"{SITE}/explore.json", [], None
+    while url:
+        r = http.get(url, params=params)
+        r.raise_for_status()
+        d = r.json()
+        m = d["meta"]["explore"]
+        total = m["total_count"] if total is None else total
+        res = d.get("results", [])
+        got.extend(res)
+        nxt = m.get("next_page_url")
+        if not res or not nxt or (total > SAFE):   # big window: caller will split
+            break
+        url, params = SITE + nxt, None
+    return got, total
+
+
+def split_bbox(bb):
+    s, w, n, e = bb
+    mlat, mlon = (s + n) / 2, (w + e) / 2
+    return [(s, w, mlat, mlon), (s, mlon, mlat, e), (mlat, w, n, mlon), (mlat, mlon, n, e)]
+</script>
+<script type="text/plain" id="code-fetch">
+def fetch_tcx(tid: int, hdr: dict, local, delay: float, store: str = "compact"):
+    """Worker: download one trip. Each thread keeps its own Http session."""
+    if not hasattr(local, "http"):
+        local.http = Http(delay)
+    # JSON is served gzip-compressed (~25x fewer bytes than TCX); keep only t, x, y, e
+    r = local.http.get(f"{SITE}/api/v1/trips/{tid}.json", headers=hdr)
+    if r.status_code == 200:
+        tp = r.json().get("trip", {}).get("track_points") or []
+        pts = sorted(((datetime.fromtimestamp(q["t"], timezone.utc), q["y"], q["x"], q.get("e"), None)
+                      for q in tp if "x" in q and "y" in q and "t" in q), key=lambda z: z[0])
+        if not pts:
+            return tid, "empty", r.status_code, 0
+        p = trk_path(tid)
+        tmp = p.with_name(p.name + f".{threading.get_ident()}.tmp")
+        tmp.write_bytes(encode_trk(pts))
+        tmp.replace(p)                     # atomic: a crash never leaves half a file
+        return tid, "ok", r.status_code, p.stat().st_size
+    if r.status_code in (403, 404, 410):
+        return tid, "gone", r.status_code, None   # deleted / made private since discovery
+    return tid, "error", r.status_code, None
+</script>
+<script type="text/plain" id="code-facility">
+# city "B" drawn on one centreline over a divided road (two one-way OSM carriageways):
+# each carriageway carries the lane in its own direction, as bike lanes follow motor
+# traffic, unless the city calls it a contraflow lane or OSM allows contraflow cycling
+contra = (f.city_type.eq("Contraflow") | ed["oneway:bicycle"].eq("no").values
+          | ed[["cycleway", "cycleway:left", "cycleway:right"]].fillna("").apply(
+              lambda c: c.str.startswith("opposite")).any(axis=1).values)
+split = f.city_class.notna().values & (ow == "B") & (f.motor_dir.values != 0) & ~contra
+f.loc[split, "city_fwd"] = f.motor_dir.values[split] > 0
+f.loc[split, "city_bwd"] = f.motor_dir.values[split] < 0
+# combine: the city layer wins on streets, OSM fills trails and missing segments
+has_city = f.city_class.notna().values
+f["fac_class"] = np.where(has_city, f.city_class.fillna(""), f.osm_class)
+f["fac_fwd"] = np.where(has_city, f.city_fwd, f.osm_fwd) & (f.fac_class != "none")
+f["fac_bwd"] = np.where(has_city, f.city_bwd, f.osm_bwd) & (f.fac_class != "none")
+</script>
+<script type="text/plain" id="code-viterbi">
+def viterbi(ce, cd, cs, straight):
+    """ce, cd, cs: [T, K] candidate edge ids, offsets and positions along the edge.
+    straight: [T-1] distance between consecutive points."""
+    sig, beta = P["sigma"], P["beta"]
+    em = np.where(ok, 0.5 * (cd / sig) ** 2 + net.prior[safe], BIG)      # emission
+    # ... network distance between every pair of candidates, legal (drc) and any direction (und)
+    c_dir = np.minimum(np.abs(drc - st_) / beta, CAP)
+    c_und = np.minimum(np.abs(und - st_) / beta, CAP) + P["wrong_cost"]   # wrong-way penalty
+    tr = np.minimum(c_dir, c_und)                                          # transition [T-1, K, K]
+    back = np.zeros((T, K), dtype=np.int8)
+    score = em[0].copy()
+    for t in range(1, T):
+        tot = score[:, None] + tr[t - 1]
+        b = tot.argmin(0)
+        back[t] = b
+        score = tot[b, ar] + em[t]
+    path = np.empty(T, dtype=np.int64)
+    path[-1] = score.argmin()
+    for t in range(T - 1, 0, -1):                                          # backtrack
+        path[t - 1] = back[t, path[t]]
+    return path
+</script>
+<script type="text/plain" id="code-subpaths">
+for a, z in zip(b[:-1], b[1:]):                    # one matched run at a time
+    i, j = np.triu_indices(z - a, 1)                # every ordered pair of station visits
+    I, J = a + i, a + j
+    si, sj = s[I], s[J]
+    sl = SD[si, sj]                                 # straight-line distance between stations
+    L, dt = C[J] - C[I], T[J] - T[I]                # path length and time along the run
+    base = ((si != sj) & (nxt[I] > j) & (prv[J] < i)          # no revisit of O or D in between
+            & (sl >= MIN_SL) & (sl <= MAX_SL) & (L > 0) & (dt > 0) & (dt <= MAX_DT))
+    simple = frep[I] > row[J]                       # no loop inside the sub-path
+    short = L <= MAX_DET * sl                       # at most 2.5x the straight line
+    ok = base & simple & short
+</script>
+<script type="text/plain" id="code-canopy">
+with rasterio.open(LC) as r:                       # 0.5 ft land cover, EPSG:2272
+    H, W = r.height // FACTOR, r.width // FACTOR   # read the 1:8 overview (4 ft cells)
+    arr = r.read(1, out_shape=(H, W))
+    tr = r.transform * r.transform.scale(r.width / W, r.height / H)
+valid, canopy = (arr >= 1) & (arr <= 7), arr == 1
+
+for e, c in zip(ed.edge_id.values, ed.coords_utm.values):
+    pts, nrm = densify(c, STEP_M)                  # a point every 2 m + unit normals
+    for o in OFFSETS_M:                            # 0, +-2.5, +-5, +-7.5, +-10 m across the street
+        q = pts + nrm * o
+        ...
+xf, yf = to_ft.transform(X, Y)                     # UTM 18N metres -> PA South feet
+col, row = ~tr * (np.asarray(xf), np.asarray(yf))
+df = pd.DataFrame({"edge_id": eid, "v": valid[row, col], "c": canopy[row, col]})
+canopy10 = df[df.v].groupby("edge_id").c.mean()
+</script>
+<script type="text/plain" id="code-rq1">
+f1 = "trips ~ cr(t, df=5, constraints='center') + C(rain) + C(hour):C(daytype) + C(daytype) + C(month) + C(year)"
+nb = smf.negativebinomial(f1, df, offset=df.log_st).fit(disp=0)          # estimate alpha
+m1 = smf.glm(f1, df, offset=df.log_st,
+             family=sm.families.NegativeBinomial(alpha=nb.params["alpha"])
+             ).fit(cov_type="cluster", cov_kwds={"groups": pd.factorize(df.day)[0]})
+
+def curve(model, grid, ref=24.0):
+    di = model.model.data.model_spec
+    D = (np.asarray(build_design_matrices([di], grid_frame(grid))[0])
+         - np.asarray(build_design_matrices([di], grid_frame([ref]))[0]))   # only spline columns differ
+    eta, se = D @ model.params.values, np.sqrt(np.einsum("ij,jk,ik->i", D, model.cov_params().values, D))
+    return np.exp(eta), np.exp(eta - 1.96 * se), np.exp(eta + 1.96 * se)   # IRR vs 24 C
+</script>
+<script type="text/plain" id="code-rq2">
+def nll(b):
+    ll, gr = 0.0, np.zeros(k)
+    for X, j in zip(Xs, y):              # X: alternatives x attributes, j: chosen row
+        v = X @ b
+        m = v.max()
+        p = np.exp(v - m)
+        z = p.sum()
+        ll += v[j] - m - np.log(z)
+        gr += X[j] - (p / z) @ X
+    return -ll, -gr
+
+res = minimize(nll, np.zeros(k), jac=True, method="BFGS")
+# sandwich covariance clustered by rider: H^-1 (sum_g s_g s_g') H^-1
+V = Hi @ (S.T @ S) @ Hi
+wtp_m = 0.1 * b[fac] / -b[len_km] * 1000   # metres of detour per +10 pp facility
+</script>
+<script type="text/plain" id="code-utci">
+from pythermalcomfort.models import utci
+
+# edges_hour: one row per network edge x departure hour
+edges_hour["utci"] = utci(
+    tdb=edges_hour.t_air,          # KPHL hourly air temperature, C
+    tr=edges_hour.t_mrt,           # street-level mean radiant temperature, C  (to build)
+    v=edges_hour.wind_10m,         # wind at 10 m, m/s
+    rh=edges_hour.rh,              # relative humidity, %
+)["utci"]
+
+# route exposure = time-weighted mean over the edges of each route
+route_utci = (seq.merge(edges_hour, on=["edge_id", "hour"])
+                 .assign(w=lambda d: d.length_m / d.speed_ms)
+                 .groupby("route_id").apply(lambda d: np.average(d.utci, weights=d.w)))
+</script>
+
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

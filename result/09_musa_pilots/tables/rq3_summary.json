@@ -1,0 +1,128 @@
+{
+ "trips_total": 479286,
+ "trips_observed_routes": 158564,
+ "trips_shortest": 320722,
+ "trip_km": 1257341.093760668,
+ "exposure_canopy_base": 0.11300573920439069,
+ "A": {
+  "km": 20.0,
+  "target": 0.4,
+  "edges": 158,
+  "exposure_after": 0.15469831504742004,
+  "trip_km_on_picked": 154131.86366183945,
+  "share_trip_km_on_picked": 0.12258556125039693,
+  "trips_touching": 307494.0,
+  "share_trips_touching": 0.6415668306606076,
+  "mean_canopy_picked_before": 0.057626337616178996,
+  "top_streets": [
+   {
+    "street": "Spring Garden Street",
+    "score": 39579.57,
+    "km": 9.61,
+    "canopy": 0.085
+   },
+   {
+    "street": "South Broad Street",
+    "score": 34526.025,
+    "km": 14.164,
+    "canopy": 0.081
+   },
+   {
+    "street": "Market Street",
+    "score": 34009.29,
+    "km": 12.18,
+    "canopy": 0.034
+   },
+   {
+    "street": "South Street",
+    "score": 30374.921,
+    "km": 4.336,
+    "canopy": 0.051
+   },
+   {
+    "street": "Chestnut Street",
+    "score": 28423.351,
+    "km": 8.024,
+    "canopy": 0.082
+   },
+   {
+    "street": "Walnut Street",
+    "score": 26192.496,
+    "km": 8.206,
+    "canopy": 0.135
+   },
+   {
+    "street": "Spruce Street",
+    "score": 25977.525,
+    "km": 8.073,
+    "canopy": 0.182
+   },
+   {
+    "street": "Benjamin Franklin Parkway",
+    "score": 20452.238,
+    "km": 3.999,
+    "canopy": 0.129
+   }
+  ]
+ },
+ "B": {
+  "ods_checked": 50137,
+  "ods_shadier": 4521,
+  "trips_shadier": 34632.0,
+  "share_trips_shadier": 0.07226351393647522,
+  "can_gain_median": 0.12502064392494966,
+  "len_ratio_median": 1.0305397388586435,
+  "fac_main_mean": 0.5064377211153201,
+  "fac_cool_mean": 0.48284909637663476,
+  "top_streets": [
+   {
+    "street": "South 4th Street",
+    "score": 54020.0,
+    "km": 3.157,
+    "canopy": 0.152
+   },
+   {
+    "street": "North 4th Street",
+    "score": 44283.0,
+    "km": 2.9,
+    "canopy": 0.125
+   },
+   {
+    "street": "South 17th Street",
+    "score": 39901.0,
+    "km": 3.872,
+    "canopy": 0.087
+   },
+   {
+    "street": "Christian Street",
+    "score": 35784.0,
+    "km": 3.991,
+    "canopy": 0.125
+   },
+   {
+    "street": "Locust Street",
+    "score": 35720.0,
+    "km": 3.155,
+    "canopy": 0.166
+   },
+   {
+    "street": "Lombard Street",
+    "score": 28643.0,
+    "km": 2.837,
+    "canopy": 0.208
+   },
+   {
+    "street": "South Broad Street",
+    "score": 27831.0,
+    "km": 10.884,
+    "canopy": 0.081
+   },
+   {
+    "street": "South 10th Street",
+    "score": 27377.0,
+    "km": 1.791,
+    "canopy": 0.116
+   }
+  ]
+ }
+}
