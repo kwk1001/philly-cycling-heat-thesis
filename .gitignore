@@ -17,3 +17,6 @@ _fix_missing_station_ids.py
 GIS/
 .claude/
 *.pdf
+
+# public, aggregate-only data behind the MUSA project page
+!docs/musa5500/data/
