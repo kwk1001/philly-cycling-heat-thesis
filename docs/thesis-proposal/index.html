@@ -427,11 +427,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:20px}
 .method-grid>*,.method-columns>*{min-width:0}
 .method-grid h3{font-size:21px;margin:0 0 7px}
-.method-grid figure{margin:0}
-.method-grid figure>img{display:block;width:100%;height:auto}
-.method-grid .demand-trend{height:239px;object-fit:contain}
-.method-grid .network-map{height:232px;object-fit:contain;background:#f3f6f8}
-.method-grid .network-stats{font-size:15px}
 .method-levels{display:grid;gap:13px}
 .method-levels div{padding:11px 15px;background:#edf4f9;border-left:3px solid #699ab8}
 .method-levels p{font-size:17px;line-height:1.28;margin:0}
@@ -487,7 +482,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .design-diagram{grid-template-columns:1fr;gap:9px}
  .design-node.routes,.design-node.improve{grid-column:1;width:100%}
  .design-input::after,.design-node::after,.design-node.demand::before{display:none}
- .method-grid .network-map,.method-grid .demand-trend,.choice-detail .figure img{height:auto}
+ .choice-detail .figure img{height:auto}
  .trajectory-labels{gap:5px;padding:0}
  .anchor-results{grid-template-columns:repeat(3,minmax(0,1fr))}
  .anchor-results>p:first-child{grid-column:1/-1}
@@ -507,14 +502,21 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq-divider h2 span{display:block;font-size:22px;letter-spacing:0;margin-bottom:16px;color:#315b65}
 .rq-divider p{max-width:690px;font-size:28px;line-height:1.31;margin:24px 0 0;color:#223b4c;text-wrap:pretty}
 .rq-divider .speaker p{font-size:16px}
-.rq1-evidence{margin-top:17px}
-.rq1-evidence figure{padding:12px 13px;background:#f5f8fa;border:1px solid #dae4eb}
-.rq1-evidence figure>img{height:228px;object-fit:contain;background:#fff}
-.rq1-evidence h3{font-size:19px;margin-bottom:5px;min-height:26px}
-.rq1-evidence figcaption{margin-top:6px;font-size:15px;line-height:1.22}
-.rq1-spec{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:center;padding:10px 14px;margin-top:13px;background:#edf4fa;border:1px solid #d1e1eb}
-.rq1-spec h3{font-size:18px;margin-bottom:2px}
-.rq1-spec p{font-size:17px;line-height:1.28;margin:0}
+.rq1-inputs{display:grid;gap:15px}
+.rq1-inputs h3{font-size:22px;margin:0 0 5px}
+.rq1-inputs p{font-size:18px;line-height:1.3;margin:0}
+.rq1-data-note{margin-top:10px}
+.rq1-join{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:12px;margin-top:19px}
+.rq1-join>div{min-width:0;background:#f0f5fa;padding:11px 14px}
+.rq1-join>div:last-child{background:#e9f3f0}
+.rq1-join strong{display:block;color:var(--blue-deep);font-size:18px}
+.rq1-join p{font-size:16px;line-height:1.29;margin:5px 0 0}
+.rq1-analysis{margin-top:17px;gap:16px}
+.rq1-analysis article{border:1px solid #d4e1ee;padding:13px 16px}
+.rq1-analysis h3{color:var(--blue-deep);font-size:20px;margin-bottom:7px}
+.rq1-analysis p{font-size:17px;line-height:1.31;margin:0}
+.rq1-analysis p+p{margin-top:7px}
+.rq1-output{background:#edf4fa;margin:15px 0 0;padding:10px 14px;font-size:17px;line-height:1.27}
 .pilot-environment .attribute-image{height:179px}
 #rq3-overview .method-columns img{height:181px}
 #rq3-overview .method-columns article:last-child img{object-position:center 44%}
@@ -548,8 +550,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .rq-divider h2{font-size:clamp(34px,9vw,49px)}
  .rq-divider h2 span{font-size:18px}
  .rq-divider p{font-size:22px}
- .rq1-evidence figure>img{height:auto}
- .rq1-spec,.pilot-model>div,.scenario-math{grid-template-columns:minmax(0,1fr)}
+ .rq1-join,.pilot-model>div,.scenario-math{grid-template-columns:minmax(0,1fr)}
  .formula-layout article{min-height:0}
  .map-headings,.pilot-layer-notes{gap:8px}
  .map-headings h3{font-size:13px}
@@ -557,7 +558,6 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 }
 
 .equation{display:block;width:auto;max-width:100%;height:auto}
-.eq-demand{width:404px;margin-top:6px}
 .formula-layout .equation{margin:auto}
 .eq-route-utility{width:502px}
 .eq-route-probability{width:218px}
@@ -785,46 +785,57 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 </section>
 
 <section class="slide" id="rq1-demand" data-time="36" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-demand-h">
-  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Observed travel patterns</span></div>
-  <h2 class="new-title" id="rq1-demand-h">Understanding Existing Bike-Share Travel</h2>
- <div class="method-grid">
+  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Data sources and descriptive analysis</span></div>
+  <h2 class="new-title" id="rq1-demand-h">Where and When Do Indego Trips Occur?</h2>
+ <div class="content-split">
+  <div class="rq1-inputs">
+   <div>
+    <h3>Indego trip records</h3>
+    <p>Historical trips from 2016 through September 2026, with origin and destination stations, departure times, and trip durations.</p>
+   </div>
+   <div>
+    <h3>Historical station locations</h3>
+    <p>Match trip endpoints to the station locations in use at the time. Track openings, closures, and relocations.</p>
+   </div>
+   <div>
+    <h3>Describe travel patterns</h3>
+    <p>Map frequently used directed station pairs. Summarize trip distances and durations, and compare activity by hour, weekday, and season.</p>
+   </div>
+  </div>
   <figure class="figure pilot-network-tool" data-network>
-   <h3>Where the station network grew</h3>
-   <img src="assets/network-2025.webp" alt="September 2025 Indego departures by station, with a Center City close-up." class="network-map" data-network-map>
+   <h3 class="figure-heading">Indego station snapshots</h3>
+   <img src="assets/network-2025.webp?v=2" alt="September 2025 Indego departures by station, with a Center City close-up." data-network-map>
    <div class="network-tools" role="group" aria-label="Select a September network snapshot"><button type="button" data-year="2016" aria-pressed="false">2016</button><button type="button" data-year="2019" aria-pressed="false">2019</button><button type="button" data-year="2022" aria-pressed="false">2022</button><button type="button" data-year="2025" aria-pressed="true">2025</button><button type="button" class="network-play" data-network-play>Play expansion</button></div>
    <p class="network-stats" aria-live="polite">September <strong data-network-year>2025</strong> · <strong data-network-stations>283</strong> active mapped stations · <strong data-network-departures>164,836</strong> departures</p>
-  </figure>
-  <figure class="figure">
-   <h3>Summer trips grew from 207,000 to 506,000</h3>
-   <img src="assets/pilot-demand-growth.webp" alt="Eligible June to August Indego trips increased from 206,931 in 2016 to 505,599 in 2026." class="demand-trend">
-   <figcaption>Eligible station-to-station trips, June to August, 2016 to 2026.</figcaption>
+   <figcaption>Station locations and departure counts for selected Septembers. Use the network available in each period when comparing trips.</figcaption>
   </figure>
  </div>
- <p class="compact-detail"><strong>Travel patterns.</strong> Indego records origins, destinations, and trip times. Summer 2026 trips used <strong>51,273 directed station pairs</strong>, and <strong>5 p.m.</strong> was the busiest departure hour.</p>
-  <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/tables/network_scale.csv">Summer demand and station-pair counts</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/tables/hourly_profiles.csv">Hourly departure profile</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair concentration audit</a></span></footer>
-  <aside class="speaker"><p>Indego station locations change as the system grows. The September animation shows active stations and departures; the trend uses a separate, consistent June to August window across every year. Across the audit, roughly 11 to 17 percent of the active directed pairs carried half of the summer trips. For the full description, map frequently used pairs and compare time of day, weekday, season, trip duration, and distance. A physical station pair uses the station locations at the time of travel, so relocations can create a new pair.</p></aside>
+ <p class="compact-detail rq1-data-note"><strong>Unit of analysis:</strong> an observed trip between two station locations. Estimate trip distance from the endpoints.</p>
+  <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/tree/main/result/02_network_evolution">Historical station maps</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span></footer>
+  <aside class="speaker"><p>Start from the public Indego trip files and a historical register of station locations. An origin and destination pair is directional: trips from A to B are counted separately from trips from B to A. The station map illustrates why we match the locations by date when a station opens, closes or moves. Describe the busiest connections and how the timing and mix of trips change across the day, across weekdays and weekends, and across seasons. Indego provides endpoints and durations, so distance here is measured between the two station locations.</p></aside>
 </section>
 
 <section class="slide" id="rq1-method" data-time="36" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-method-h">
-  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Weather-linked count models</span></div>
+  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Weather linkage and travel demand analysis</span></div>
   <h2 class="new-title" id="rq1-method-h">Travel Demand under Varying Thermal Conditions</h2>
-  
- <div class="method-grid rq1-evidence">
-  <figure class="figure">
-   <h3>Trips per active station pair fell as the network grew</h3>
-   <img src="assets/pilot-pair-sparsity.webp" alt="Average summer trips per active directed physical station pair fell from 24.7 to 9.9 between 2016 and 2026.">
-   <figcaption>Summer mean per active directed station pair. In 2025, <strong>91.5%</strong> of active-pair days recorded zero trips.</figcaption>
-  </figure>
-  <figure class="figure">
-   <h3>Hourly demand peaked near 29.5 °C</h3>
-   <img src="assets/musa-demand-temperature.webp" alt="In the MUSA pilot, model-estimated trip rates peak at 29.5 degrees Celsius. At 35 degrees they are about 10 percent below this peak. The shaded area is the 95 percent confidence interval.">
-   <figcaption>2022 to 2026 summer hours. At <strong>35 °C</strong>, fitted demand was <strong>9.9% below the peak</strong>. Shading shows 95% confidence intervals relative to 24 °C.</figcaption>
-  </figure>
+ <div class="rq1-join" aria-label="Join Indego trips with hourly weather by departure hour">
+  <div><strong>Indego trip records</strong><p>Departure timestamp, directed station pair, and duration</p></div>
+  <div><strong>Hourly weather observations</strong><p>Air temperature and precipitation at Philadelphia International Airport</p></div>
+  <div><strong>Join by local departure hour</strong><p>Assign each trip its observed temperature and season. Track which stations were in service.</p></div>
  </div>
- <div class="rq1-spec"><div><h3>Citywide hourly count model</h3><img class="equation eq-demand" src="assets/eq-demand.svg?v=2" width="372" height="36" alt="Log expected departures in hour h equals the temperature spline plus the control term and the log of active stations."></div>
-  <p>Pool across stations to estimate the temperature response. Extend the analysis to <strong>1 km zone pairs by day</strong> and keep actual trips by station pair for the planning analysis.</p></div>
-  <footer class="foot"><span class="sources"><a href="../musa5500/#pilots">MUSA 5500 · Hourly demand pilot</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair feasibility audit</a></span></footer>
-  <aside class="speaker"><p>The left panel explains why the main demand model pools trips. The right panel shows the course pilot, a negative binomial model with a temperature spline, about two million trips and 11,040 hours. Rain, hour by day type, month and year enter the controls. A is the number of active stations in the month and enters as an offset. The summer model associates a 35 degree hour with a 9.9 percent lower count than at the fitted peak, with a 95 percent interval from 4.8 to 14.7 percent lower. Extend the study to the zone-pair daily scale while retaining actual station-pair volumes for planning. Airport conditions describe systemwide weather.</p></aside>
+ <div class="method-grid rq1-analysis">
+  <article><h3>How does the mix of trips vary?</h3>
+   <p>Compare stations and directed pairs, departure times, distances, and durations across temperature ranges and seasons.</p>
+   <p><strong>Analysis scale:</strong> individual trips and station pairs.</p>
+  </article>
+  <article><h3>How does hourly ridership vary with temperature?</h3>
+   <p>Model citywide hourly departure counts with a flexible temperature curve. Account for precipitation, calendar patterns, and station availability.</p>
+   <p><strong>Analysis scale:</strong> one count per hour for the whole system.</p>
+  </article>
+ </div>
+ <p class="rq1-output"><strong>Planning input:</strong> observed trip counts by directed station pair and thermal condition, used to weight intervention scenarios in Research Question 3.</p>
+  <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">National Oceanic and Atmospheric Administration hourly observations</a></span></footer>
+  <aside class="speaker"><p>Join each trip to the weather recorded at its local departure hour. Airport observations describe broad conditions across the city. First compare the geography, timing, and characteristics of observed trips across temperature ranges and seasons, including both heat and cold. Second, fit an hourly count regression for citywide departures. A temperature spline allows a nonlinear association, with calendar, precipitation, and station availability accounted for. A negative binomial model can accommodate overdispersion in the counts. The planning stage receives counts of trips that actually took place for each directed pair and thermal condition.</p></aside>
 </section>
 
 <section class="slide rq-divider rq-divider-2" id="rq2-question" data-time="8" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-question-h">
