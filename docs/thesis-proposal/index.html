@@ -534,15 +534,23 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .choice-dot.generated{background:#167e71}
 .formula-layout h3{margin-bottom:10px}
 .formula-layout article{display:flex;flex-direction:column;min-height:125px}
-.map-headings,.pilot-layer-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.map-headings{margin-top:16px}
-.map-headings h3{font-size:17px;text-align:center;margin:0 0 4px}
-.pilot-layers img{display:block;width:100%;height:auto}
-.pilot-layer-notes p{font-size:15px;line-height:1.22;margin:0}
-.scenario-panel{background:#edf4fa;border:1px solid #d1e1ec;margin-top:13px;padding:10px 14px}
-.scenario-panel h3{font-size:18px;margin:0 0 4px}
+.priority-example{margin:14px 0 0}
+.priority-example figcaption{color:var(--muted);font-size:16px;margin:0 0 13px}
+.priority-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.priority-grid h3{font-size:20px;color:var(--blue-deep);margin:0 0 6px}
+.priority-grid img{width:100%;height:auto;border:1px solid var(--line)}
+.priority-grid p{font-size:16px;line-height:1.28;margin:6px 0 0}
+.priority-legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 17px;color:var(--muted);font-size:14px;margin-top:12px}
+.priority-legend span{display:flex;align-items:center;gap:6px}
+.priority-swatch{display:inline-block;width:22px;border-top:2px solid #8db7d4;border-radius:2px}
+.priority-swatch.medium{border-top:3px solid #548bb7}
+.priority-swatch.higher{border-top:4px solid #1f5b87}
+.scenario-panel{background:#edf4fa;border:1px solid #d1e1ec;margin-top:14px;padding:10px 14px}
+.scenario-panel h3{font-size:19px;margin:0 0 6px}
 .scenario-math{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
-.scenario-panel p{font-size:15px;line-height:1.25;margin:4px 0 0}
+.scenario-math h4{font-size:15px;color:var(--blue-deep);margin:0 0 5px}
+.scenario-panel p{font-size:15px;line-height:1.25;margin:7px 0 0}
+#rq3-priorities .foot::after{margin-inline-start:auto}
 @media(max-width:720px) and (orientation:portrait){
  .slide.rq-divider{justify-content:flex-start;min-height:calc(100dvh - 60px);padding:80px var(--inset) 42px}
  .rq-divider::before,.rq-divider-2::before,.rq-divider-3::before{background:linear-gradient(180deg,#f5f9fa 10%,#f5f9faf0 51%,#f5f9fa50 75%,transparent 100%)}
@@ -551,9 +559,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .rq-divider p{font-size:22px}
  .scenario-math{grid-template-columns:minmax(0,1fr)}
  .formula-layout article{min-height:0}
- .map-headings,.pilot-layer-notes{gap:8px}
- .map-headings h3{font-size:13px}
- .pilot-layer-notes p{font-size:12px}
+ .priority-grid{grid-template-columns:minmax(0,1fr);gap:16px}
 }
 
 .equation{display:block;width:auto;max-width:100%;height:auto}
@@ -562,10 +568,10 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .eq-route-probability{width:218px}
 .eq-scenario-heat{width:242px}
 .eq-demand-weighted-heat{width:326px}
-.scenario-math .equation{justify-self:center}
+.scenario-math .equation{margin-inline:auto}
 @media(max-width:720px) and (orientation:portrait){
  .formula-layout .equation{margin:4px auto 0}
- .scenario-math .equation{justify-self:start}
+ .scenario-math .equation{margin-inline:0}
 }
 .rq2-model-grid{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:34px;margin-top:22px}
 .rq2-model-grid h3,.matching-coverage h3,.rq2-choice-detail h3,.rq2-recap-flow h3{font-size:21px;color:var(--blue-deep)}
@@ -1107,21 +1113,43 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide priority-calculation" id="rq3-priorities" data-time="46" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-priorities-h">
   <div class="slide-header"><span class="chapter">VI. Targeted Network Improvements</span><span class="topic">2 of 2 · Scenario evaluation</span></div>
-  <h2 class="new-title" id="rq3-priorities-h">From Pilot Maps to Intervention Evaluation</h2>
-  
- <div class="map-headings"><h3>Assigned Indego trip distance</h3><h3>Shade on existing routes</h3><h3>Facilities on shadier alternatives</h3></div>
- <figure class="figure pilot-layers">
-  <img src="assets/musa-intervention-layers.webp?v=2" alt="Three maps at the same geographic extent show assigned Indego trip distance in dark blue, shade candidates in amber and facility candidates in teal.">
- </figure>
- <div class="pilot-layer-notes">
-  <p>Darker blue marks streets with more assigned trip distance.</p><p><strong>64.2%</strong> of assigned trips touch the 20 km selected for a shade scenario.</p><p><strong>7.2%</strong> of trips have a route with ≥10 percentage points more canopy and ≤15% added distance. Green marks facility gaps.</p>
- </div>
- <div class="scenario-panel"><h3>Proposed thesis · Change in expected heat exposure</h3>
-  <div class="scenario-math"><img class="equation eq-scenario-heat" src="assets/eq-scenario-heat.svg?v=2" width="236" height="62" alt="Mean heat for a station pair and weather condition equals the sum, over its scenario routes, of route probability times route heat."><img class="equation eq-demand-weighted-heat" src="assets/eq-demand-weighted-heat.svg?v=2" width="319" height="61" alt="Expected heat reduction equals the observed trip count times the change from baseline to intervention, summed over station pairs and conditions."></div>
-  <p>The pilot keeps routes fixed. The thesis holds trip counts fixed and recomputes routes, probabilities, and heat for each station pair and condition.</p>
- </div>
-  <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>The preliminary analysis assigns 479,286 summer 2026 trips of at least half a kilometer in straight-line distance. It uses observed route shares where at least three riders are available and the shortest legal path elsewhere. One scenario selects 20 km with high assigned trip distance and little canopy. The other flags missing facilities where a route with at least ten percentage points more canopy is within a 15 percent detour. The pilot calculates exposure proxies on fixed routes. In the thesis, rerun the choice model and estimate heat under each intervention, including connectivity changes. Scenario zero is the baseline and scenario one is the intervention. Weight the difference in expected exposure by the unchanged Indego counts.</p></aside>
+  <h2 class="new-title" id="rq3-priorities-h">Proposed Maps of Intervention Priorities</h2>
+  <figure class="figure priority-example">
+    <figcaption><strong>Illustrative maps.</strong> Locations and priorities are hypothetical.</figcaption>
+    <div class="priority-grid">
+      <div>
+        <h3>Shade existing routes</h3>
+        <img src="assets/priority-example-shade.webp" width="1170" height="600" alt="Schematic streets with candidate shade projects highlighted. The top horizontal segment has the highest example priority.">
+        <p>Find exposed street segments where added shade could benefit riders.</p>
+      </div>
+      <div>
+        <h3>Upgrade cycling facilities</h3>
+        <img src="assets/priority-example-facilities.webp" width="1170" height="600" alt="The same schematic streets with candidate facility upgrades highlighted on a different set of segments.">
+        <p>Find facility gaps that make a lower-exposure route less attractive.</p>
+      </div>
+      <div>
+        <h3>Close network gaps</h3>
+        <img src="assets/priority-example-connections.webp" width="1170" height="600" alt="The same schematic streets with potential new connections highlighted and their endpoints marked with circles.">
+        <p>Find missing links that could give riders a more direct way to reach lower-exposure routes.</p>
+      </div>
+    </div>
+    <div class="priority-legend">
+      <strong>Priority within each map</strong>
+      <span><i class="priority-swatch lower" aria-hidden="true"></i> Lower</span>
+      <span><i class="priority-swatch medium" aria-hidden="true"></i> Medium</span>
+      <span><i class="priority-swatch higher" aria-hidden="true"></i> Higher</span>
+    </div>
+  </figure>
+  <div class="scenario-panel">
+    <h3>How each candidate is ranked</h3>
+    <div class="scenario-math">
+      <div><h4>1. Recalculate expected route exposure</h4><img class="equation eq-scenario-heat" src="assets/eq-scenario-heat.svg?v=2" width="236" height="62" alt="Expected exposure for a station pair and weather condition is the sum of each route's choice probability times its exposure."></div>
+      <div><h4>2. Weight the reduction by observed Indego trips</h4><img class="equation eq-demand-weighted-heat" src="assets/eq-demand-weighted-heat.svg?v=2" width="319" height="61" alt="The benefit is the difference between baseline and intervention expected exposure times observed trip counts, summed over station pairs and conditions."></div>
+    </div>
+    <p>Hold trip counts fixed. Update feasible routes, choice probabilities, and exposure as the intervention requires.</p>
+  </div>
+  <footer class="foot"></footer>
+  <aside class="speaker"><p>These are three proposed map layers on the same example street network. The first shows where to add shade to routes riders already use. The second shows where improving facilities could make a cooler route more competitive. The third shows where a missing connection could make a cooler route feasible or more direct. The lines indicate example priorities within each type. To calculate those priorities, compare the baseline with each candidate intervention. Update the route network, attributes and choice probabilities as needed, and weight the predicted exposure reduction by the observed number of Indego trips for each station pair and thermal condition. A darker line indicates a larger estimated benefit within that intervention type.</p></aside>
 </section>
 
 <section class="slide" id="expected-findings" data-time="15" data-section="VII. Scope and Research Plan" aria-labelledby="expected-findings-h">
