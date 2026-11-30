@@ -569,14 +569,26 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 }
 .rq2-model-grid{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:34px;margin-top:22px}
 .rq2-model-grid h3,.matching-coverage h3,.rq2-choice-detail h3,.rq2-recap-flow h3{font-size:21px;color:var(--blue-deep)}
-.rq2-equation{min-height:94px;margin:8px 0 11px}
-.rq2-equation .eq-route-probability{width:169px}
+.rq2-equation{min-height:75px;margin:8px 0 11px}
 .rq2-estimation-label{font-size:16px;line-height:1.25;margin:0 0 12px}
 .rq2-terms{gap:8px}
 .rq2-terms>div{grid-template-columns:72px minmax(0,1fr)}
 .rq2-terms dt{font-family:Georgia,serif}
 .rq2-terms sub,.rq2-model-sample sub{font-size:.72em;line-height:0}
-.rq2-reading p{font-size:17px;line-height:1.3;margin:0 0 11px}
+.rq2-probability{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);align-items:center;gap:18px;background:#edf4fa;padding:10px 15px;margin-top:15px}
+.rq2-probability .eq-route-probability{width:158px;margin:auto}
+.rq2-model-grid h4{color:var(--blue-deep);font-size:17px;line-height:1.22;margin:0 0 5px}
+.rq2-probability p,.rq2-reading p{font-size:16px;line-height:1.28;margin:0}
+.rq2-heat-reading{border-left:3px solid #438579;background:#edf5f4;padding:10px 12px;margin:0 0 14px}
+.rq2-reading .rq2-example-note{color:var(--muted);font-size:14px}
+.rq2-tradeoffs{width:100%;border-collapse:collapse;font-size:15px;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}
+.rq2-tradeoffs :is(th,td){padding:6px 9px;text-align:left}
+.rq2-tradeoffs tr>:last-child{text-align:right}
+.rq2-tradeoffs thead{background:#eaf2f8;color:var(--blue-deep)}
+.rq2-tradeoffs tbody th{font-weight:550}
+.rq2-tradeoffs tbody tr:nth-child(even){background:#f4f7fa}
+.rq2-tradeoffs tfoot{background:#eaf2f8;font-weight:750;color:var(--blue-deep)}
+.rq2-reading .rq2-odds-note{margin-top:7px}
 .rq2-model-sample{font-size:17px;line-height:1.3;background:#edf5f4;border-left:3px solid #438579;padding:12px 15px;margin:16px 0 0}
 .rq2-comparison{margin-top:23px}
 .rq2-graphic-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;text-align:center;margin-bottom:10px}
@@ -616,6 +628,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 #rq2-recap .foot::after{margin-inline-start:auto}
 @media(max-width:720px) and (orientation:portrait){
  .rq2-model-grid,.matching-coverage,.content-split.rq2-choice-detail,.rq2-recap-flow{grid-template-columns:minmax(0,1fr);gap:16px}
+ .rq2-probability{gap:10px;padding-inline:10px}
  .rq2-graphic-labels h3{font-size:12px}
  .matching-radius dl div{display:block}
  .rq2-choice-table th,.rq2-choice-table td{padding-inline:4px;font-size:13px}
@@ -917,7 +930,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="rq2-model" data-time="55" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-model-h">
   <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">1 of 6 · Model and interpretation</span></div>
-  <h2 class="new-title" id="rq2-model-h">Why Are Lower-Exposure Routes More or Less Attractive?</h2>
+  <h2 class="new-title" id="rq2-model-h">What Makes a Lower-Exposure Route Attractive?</h2>
   <div class="rq2-model-grid">
     <div class="rq2-utility">
       <h3>Route utility · Path-Size Logit</h3>
@@ -929,18 +942,34 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
         <div><dt><b><i>X</i></b><sub>ir</sub></dt><dd>Cycling facilities, traffic stress, grade, and crossings.</dd></div>
         <div><dt>ln <i>PS</i><sub>ir</sub></dt><dd>Adjusts for street segments shared with other routes.</dd></div>
       </dl>
+      <div class="rq2-probability">
+        <img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="The probability of choosing route r equals its exponentiated utility divided by the sum over all feasible routes in the choice set.">
+        <div><h4>Choice probability</h4><p>Compare route <i>r</i> with all feasible alternatives in <i>R</i><sub>i</sub>, the choice set for ride <i>i</i>.</p></div>
+      </div>
     </div>
     <div class="rq2-reading">
-      <h3>Choice probability within a station pair</h3>
-      <div class="rq1-equation rq2-equation"><img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="The choice probability for route r equals its exponentiated utility divided by the sum over all feasible routes in the choice set."></div>
-      <p><i>R</i><sub>i</sub> is the set of feasible routes for choice <i>i</i>. Compare probabilities within that set.</p>
-      <p><strong>Estimate trade-offs.</strong> Report the sign, size, and uncertainty of the exposure association while holding other route attributes fixed.</p>
-      <p><strong>Compare route rankings.</strong> A cooler route may rank high. Extra travel time or more stressful streets may favor a warmer option.</p>
+      <h3>How to interpret the model</h3>
+      <div class="rq2-heat-reading">
+        <h4>Read the heat coefficient</h4>
+        <p>A negative <i>β</i><sub>H</sub> would mean higher exposure is associated with lower choice odds when the other route attributes are held fixed. Report the estimate and its confidence interval.</p>
+      </div>
+      <h4>Explain why a lower-exposure route can rank lower</h4>
+      <p class="rq2-example-note">Illustrative example. Routes A and B serve the same station pair and have the same overlap adjustment.</p>
+      <table class="rq2-tradeoffs" aria-label="Illustrative utility comparison of routes A and B">
+        <thead><tr><th scope="col">Route A vs. Route B</th><th scope="col">Contribution to utility difference</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">4 °C lower exposure</th><td>+0.40</td></tr>
+          <tr><th scope="row">2 extra minutes</th><td>−0.50</td></tr>
+          <tr><th scope="row">Less bikeway coverage</th><td>−0.30</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Net difference · A ranks lower</th><td>−0.40</td></tr></tfoot>
+      </table>
+      <p class="rq2-example-note rq2-odds-note">The utility difference is the log of the predicted odds of choosing A over B.</p>
     </div>
   </div>
   <p class="rq2-model-sample">Each directed Indego <strong>origin–destination (OD) pair</strong> defines the routes to compare. For each matched Ride with GPS trip segment <i>i</i>, <i>y</i><sub>ir</sub> equals 1 for the observed route and 0 for the other candidates.</p>
   <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a></span></footer>
-  <aside class="speaker"><p>Use a revealed-preference Path-Size Logit model. Each choice occasion is a Ride with GPS trip segment matched to a directed Indego station pair. The model estimates the coefficients from the route taken and the feasible alternatives for that pair and departure time. A negative heat coefficient indicates that greater exposure is associated with lower choice odds when other route features are held fixed. Assess its sign and uncertainty. Then compare probabilities and exposure: a lower-exposure route can still have a low probability if it is slower or has worse cycling conditions. Where coverage allows, test whether the exposure association changes on hotter trips. Indego supplies the station pairs and travel volumes. We need matched trajectories to observe a route choice.</p></aside>
+  <aside class="speaker"><p>For each matched ride, compare the route taken with feasible alternatives for the same Indego station pair. The heat coefficient tells us how exposure relates to choice odds when we hold the other attributes fixed. To explain the overall ranking, add the contributions from all the attributes. In this hypothetical example, A gains 0.40 because its mean radiant temperature is four degrees lower. The extra travel time and less bikeway coverage together cost 0.80, so A still ranks lower. If a lower-exposure route is also direct and well served by bikeways, it can rank high. We estimate the weights and uncertainty from observed Ride with GPS choices.</p></aside>
 </section>
 
 <section class="slide" id="rq2-overview" data-time="34" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-overview-h">
