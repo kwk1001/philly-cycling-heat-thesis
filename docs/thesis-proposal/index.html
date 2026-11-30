@@ -361,13 +361,11 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .outcome-rows article>div{padding:9px 21px 9px 0}
 .outcome-rows h3{font-size:23px}
 .outcome-rows p{font-size:19px;margin:0;line-height:1.3}
-.coverage-figure{padding:18px 20px;background:#edf4fa;border:1px solid #c1d6e8;margin:0}
-.coverage-figure h3{font-size:22px;margin-bottom:14px}
-.coverage-row{display:grid;grid-template-columns:128px minmax(0,1fr) 55px;gap:10px;align-items:center;font-size:16px;margin:11px 0}
-.coverage-row strong{color:var(--blue-deep);text-align:right}
-.coverage-track{height:12px;background:#d3e2ef}
-.coverage-track i{width:var(--share);height:100%;display:block;background:#3970a6}
-.coverage-figure figcaption{font-size:14px;color:var(--muted);margin-top:13px;line-height:1.3}
+.limitations-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.limitations-grid article{background:#edf4fa;border-left:4px solid #749cbc;padding:22px 24px}
+.limitations-grid h3{color:var(--blue-deep);font-size:24px;margin:0 0 10px}
+.limitations-grid p{font-size:20px;line-height:1.42;margin:0}
+#limitations .foot::after{margin-inline-start:auto}
 .gantt{--gantt-cols:285px repeat(7,minmax(0,1fr));margin-top:21px}
 .gantt-years,.gantt-months,.gantt-row{display:grid;grid-template-columns:var(--gantt-cols);gap:5px}
 .gantt-years{font-size:13px;color:var(--muted);font-weight:750;text-align:center}
@@ -399,8 +397,10 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .model-equation,.model-probability,.method-output{padding-inline:11px}
  .formula-indent{padding-left:0}
  .interpretations td,.interpretations th{padding:7px;font-size:15px}
- .coverage-figure{padding:12px}
- .coverage-row{grid-template-columns:91px minmax(0,1fr) 47px;gap:7px;font-size:14px}
+ .limitations-grid{grid-template-columns:minmax(0,1fr);gap:13px;margin-top:18px}
+ .limitations-grid article{padding:14px 15px}
+ .limitations-grid h3{font-size:20px;margin-bottom:6px}
+ .limitations-grid p{font-size:17px}
  .outcome-rows article{grid-template-columns:minmax(0,.45fr) minmax(0,.55fr);gap:10px}
  .outcome-rows img{height:100%;min-height:106px}
  .outcome-rows h3{font-size:19px}.outcome-rows p{font-size:16px}
@@ -1165,19 +1165,27 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="limitations" data-time="20" data-section="VII. Scope and Research Plan" aria-labelledby="limitations-h">
   <div class="slide-header"><span class="chapter">VII. Scope and Research Plan</span><span class="topic">Interpretation and limitations</span></div>
-  <h2 id="limitations-h" class="new-title">Where the Evidence Supports Inference</h2>
-  <div class="content-split "><div class="steps "><div><h3>Route proxies and sample coverage</h3><p>Matched trajectories may be segments of longer rides. Assess anchoring sensitivity and coverage across locations and thermal conditions.</p></div>
-<div><h3>Preference transfer</h3><p>Compare or reweight the trace sample by observed trip distance, time, or geography. Indego-specific preferences remain unidentified without Indego trajectories.</p></div>
-<div><h3>Exposure and scenario assumptions</h3><p>Test alternative heat measures and time windows. Intervention results depend on assumed effects, stable preferences, and fixed observed demand.</p></div></div>
-  <figure class="coverage-figure" aria-label="In the summer 2026 pilot, 55.6% of Indego trips were on station pairs with at least one matched Ride with GPS user; 31.1% with at least three; and 20.9% with at least five.">
- <h3>Trip coverage in the matching pilot</h3>
- <div class="coverage-row"><span>At least 1 user</span><div class="coverage-track"><i style="--share:55.6%"></i></div><strong>55.6%</strong></div>
- <div class="coverage-row"><span>At least 3 users</span><div class="coverage-track"><i style="--share:31.1%"></i></div><strong>31.1%</strong></div>
- <div class="coverage-row"><span>At least 5 users</span><div class="coverage-track"><i style="--share:20.9%"></i></div><strong>20.9%</strong></div>
- <figcaption>Share of summer 2026 Indego trips on station pairs with that many distinct matched Ride with GPS users. Station anchor distance: 75 m.</figcaption>
- </figure></div>
-  <footer class="foot"><span class="sources"><a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/06_rwgps_summer_2026/reports/findings_and_limitations.md">Summer 2026 trajectory audit</a> <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/07_od_panel_feasibility/reports/findings_and_recommendations.md">Station-pair feasibility audit</a></span></footer>
-  <aside class="speaker"><p>Show how raising the distinct-user threshold reduces the share of Indego trips represented in the matching pilot. The denominator includes short station pairs. Coverage is a diagnostic and will be assessed again for model estimation. Observational data support associations and model-based scenarios. Modeled street heat is a route attribute, and individual physiological effects are a separate question.</p></aside>
+  <h2 id="limitations-h" class="new-title">Limits of the Analysis</h2>
+  <div class="limitations-grid">
+    <article>
+      <h3>Which routes can we observe?</h3>
+      <p>Indego records trip endpoints. To study the routes between stations, we use recorded rides that pass both docks, sometimes as part of a longer trip.</p>
+    </article>
+    <article>
+      <h3>Whose route preferences do we estimate?</h3>
+      <p>We estimate preferences from Ride with GPS users. Applying them to Indego assumes the two groups weigh time, facilities, and heat similarly. Coverage varies by neighborhood and season.</p>
+    </article>
+    <article>
+      <h3>What does the heat measure capture?</h3>
+      <p>We estimate heat along the route based on street conditions and time of day. A rider’s heat stress also depends on speed, clothing, and physiology.</p>
+    </article>
+    <article>
+      <h3>How should the priority maps be read?</h3>
+      <p>The model estimates associations between route characteristics and choices. The maps project potential benefits of specific street changes, assuming fixed trip counts and stable route preferences.</p>
+    </article>
+  </div>
+  <footer class="foot"></footer>
+  <aside class="speaker"><p>Indego gives us trip endpoints. We estimate route preferences from a separate sample of riders. Street heat estimates describe conditions along the route. The maps show what might happen under specific changes. We’ll check whether priorities hold under different assumptions about routes, exposure, and rider preferences.</p></aside>
 </section>
 
 <section class="slide" id="timeline" data-time="15" data-section="VII. Scope and Research Plan" aria-labelledby="timeline-h">
