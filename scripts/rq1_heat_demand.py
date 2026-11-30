@@ -1,19 +1,21 @@
 """RQ1 pilot: how citywide Indego demand responds to hourly temperature in summer.
 
-Unit       hour h, June 1 - August 31, 2022-2026 (Philadelphia local time)
-Outcome    Y_h  = eligible Indego departures (all bike types, same-station returns included)
-Model      negative binomial (NB2), log link:
-             log E[Y_h] = s(T_h) + rain_day + hour x day-type + month + year + log(active stations in month)
-           s() = natural cubic regression spline (patsy cr, df=5); day type = weekday / weekend-or-holiday;
-           rain_day = daily precipitation category at KPHL (0, 0-5 mm, >=5 mm). Hourly precipitation is not in the
-           local ISD extract, so rain enters at the day level.
-           A second model lets the spline differ by period of day (morning 6-9, midday 10-15, evening 16-19,
-           night 20-5).
-Weather    NOAA ISD 72408013739 (KPHL): hourly mean of valid TMP / DEW reports within the local clock hour;
-           GHCN-Daily USW00013739 for precipitation.
-Report     response curves as incidence-rate ratios relative to 24 C, with 95% CI by the delta method; HC0
-           (sandwich) covariance clustered by day.
-Outputs    result/09_musa_pilots/tables/rq1_*.csv, rq1_summary.json
+Unit      hour h, June 1 - August 31, 2022-2026 (Philadelphia local time); 11,040 hours
+Outcome   Y_h = eligible Indego departures (all bike types)
+Weather   NOAA GHCNh USW00013739 (KPHL), routine METAR (FM-15) reports assigned to the local clock hour:
+          air temperature, relative humidity, precipitation in the hour, cloud cover (max oktas over layers),
+          wind speed. Heat index by the NWS (Rothfusz) formula.
+Models    negative binomial (NB2), log link, offset log(stations active in the month):
+  S1  s(T) + daily rain + hour x day-type + month + year                       (first pilot spec)
+  S2  s(T) + rain this hour + rain in previous 2 h + cloud + wind
+      + hour x day-type + week x year                                           (preferred)
+  S3  S2 with day fixed effects instead of week x year: only temperature differences between hours of
+      the same day, relative to the usual hour-of-day profile, identify s(T)   (strictest)
+  S2p S2 with a separate spline per period (morning 6-9, midday 10-15, evening 16-19, night)
+  S2h S2 with heat index instead of air temperature
+  s() = natural cubic regression spline, df 5 (4 per period), centred. Day type = weekday / weekend-or-holiday.
+Report    incidence-rate ratios vs 24 C with 95% CI (delta method, covariance clustered by day).
+Outputs   result/09_musa_pilots/tables/rq1_*.csv, rq1_summary.json
 
     python scripts/rq1_heat_demand.py
 """
@@ -36,32 +38,25 @@ OUT.mkdir(parents=True, exist_ok=True)
 YEARS = range(2022, 2027)
 REF_T = 24.0
 GRID = np.arange(16, 38.01, 0.5)
-HOLIDAYS = {"06-19", "07-04"}  # Juneteenth, Independence Day (observed dates handled below)
+HOLIDAYS = {"05-30", "06-19", "07-04", "07-05", "09-01"}
+OKTA = {"CLR": 0, "SKC": 0, "FEW": 2, "SCT": 4, "BKN": 7, "OVC": 8, "VV": 8}
 
 
-def isd_hourly():
-    w = pd.read_csv(W / "isd_72408013739_2016_2026.csv", dtype=str)
-
-    def val(s):
-        v = pd.to_numeric(s.str.slice(0, 5), errors="coerce")
-        q = s.str.slice(6, 7)
-        return (v / 10).where((v.abs() < 9000) & q.isin(list("014579ACIMPRU")))
-    w["t"], w["td"] = val(w.TMP), val(w.DEW)
-    t = pd.to_datetime(w.DATE, utc=True).dt.tz_convert("America/New_York")
-    w["h"] = t.dt.tz_localize(None).dt.floor("h")
-    w = w[w.h < "2025-01-01"]
-    # 2025-2026 from GHCNh (the ISD extract ends 2025-08-27); DATE is UTC, values in C
-    g = pd.concat([pd.read_csv(W / f"ghcnh_USW00013739_{y}.psv", sep="|", usecols=["DATE", "temperature", "dew_point_temperature"],
-                               dtype=str) for y in (2025, 2026)])
-    g["t"] = pd.to_numeric(g.temperature, errors="coerce")
-    g["td"] = pd.to_numeric(g.dew_point_temperature, errors="coerce")
+def weather():
+    cols = ["DATE", "temperature", "dew_point_temperature", "relative_humidity", "precipitation",
+            "precipitation_Report_Type", "wind_speed"] + [f"sky_cover_summation_{i}" for i in range(1, 5)]
+    g = pd.concat([pd.read_csv(W / f"ghcnh_USW00013739_{y}.psv", sep="|", usecols=cols, dtype=str) for y in YEARS])
     g["h"] = pd.to_datetime(g.DATE, utc=True).dt.tz_convert("America/New_York").dt.tz_localize(None).dt.floor("h")
-    w = pd.concat([w[["h", "t", "td"]], g[["h", "t", "td"]]])
-    h = w.groupby("h")[["t", "td"]].mean()
-    a, b = 17.625, 243.04
-    h["rh"] = 100 * np.exp(a * h.td / (b + h.td) - a * h.t / (b + h.t))
-    tf = h.t * 9 / 5 + 32
-    rh = h.rh
+    for c in ("temperature", "relative_humidity", "precipitation", "wind_speed"):
+        g[c] = pd.to_numeric(g[c], errors="coerce")
+    sky = g[[f"sky_cover_summation_{i}" for i in range(1, 5)]].apply(
+        lambda s: s.str.extract(r"^([A-Z]+)")[0].map(OKTA))
+    g["okta"] = sky.max(axis=1)
+    met = g[g.precipitation_Report_Type.str.strip().eq("FM15").fillna(False)]
+    h = pd.DataFrame({"t": g.groupby("h").temperature.mean(), "rh": g.groupby("h").relative_humidity.mean(),
+                      "wind": g.groupby("h").wind_speed.mean(), "okta": met.groupby("h").okta.max(),
+                      "prcp_h": met.groupby("h").precipitation.sum(min_count=1)})
+    tf, rh = h.t * 9 / 5 + 32, h.rh
     hi = (-42.379 + 2.04901523 * tf + 10.14333127 * rh - .22475541 * tf * rh - .00683783 * tf ** 2
           - .05481717 * rh ** 2 + .00122874 * tf ** 2 * rh + .00085282 * tf * rh ** 2 - .00000199 * tf ** 2 * rh ** 2)
     hi = np.where(tf < 80, 0.5 * (tf + 61 + (tf - 68) * 1.2 + rh * 0.094), hi)
@@ -78,104 +73,116 @@ def demand():
         d = d[d.eligible_flow & d.year.isin(YEARS) & d.month.astype(str).str[-2:].isin(["06", "07", "08"])]
         parts.append(d[["start_time_local", "start_station_id"]])
     d = pd.concat(parts)
-    d["h"] = d.start_time_local.dt.floor("h")
-    y = d.groupby("h").size().rename("trips")
-    d["ym"] = d.start_time_local.dt.to_period("M")
-    st = d.groupby("ym").start_station_id.nunique().rename("stations")
+    y = d.groupby(d.start_time_local.dt.floor("h")).size().rename("trips")
+    st = d.groupby(d.start_time_local.dt.to_period("M")).start_station_id.nunique().rename("stations")
     return y, st
 
 
 def main():
-    wx = isd_hourly()
+    wx = weather()
     y, st = demand()
     hours = pd.DatetimeIndex([h for yr in YEARS for h in pd.date_range(f"{yr}-06-01", f"{yr}-08-31 23:00", freq="h")])
     df = pd.DataFrame(index=hours)
     df["trips"] = y.reindex(hours).fillna(0).astype(int)
     df = df.join(wx)
-    df["t"] = df.t.interpolate(limit=2)
-    df["hi"] = df.hi.interpolate(limit=2)
+    for c in ("t", "hi", "rh", "wind"):
+        df[c] = df[c].interpolate(limit=3)
+    df["okta"] = df.okta.ffill(limit=2).fillna(4)
+    df["prcp_h"] = df.prcp_h.fillna(0)
+    df["rain_now"] = pd.cut(df.prcp_h, [-1, 0.05, 2.5, 1e9], labels=["none", "light", "heavy"]).astype(str)
+    df["rain_prev"] = (df.prcp_h.rolling(3, min_periods=1).sum().shift(1).fillna(0) > 0.05).astype(int)
+    df["cloud"] = pd.cut(df.okta, [-1, 2, 6, 9], labels=["clear", "partly", "overcast"]).astype(str)
     dd = pd.read_csv(W / "ghcnd_USW00013739_2016_2026.csv", parse_dates=["DATE"]).set_index("DATE")
-    df["prcp"] = dd.PRCP.reindex(df.index.normalize()).values
-    df["rain"] = pd.cut(df.prcp.fillna(0), [-1, 0.05, 5, 1e9], labels=["dry", "light", "wet"]).astype(str)
-    df["hour"] = df.index.hour
-    df["year"] = df.index.year
-    df["month"] = df.index.month
-    md = df.index.strftime("%m-%d")
-    hol = np.isin(md, list(HOLIDAYS))
+    df["prcp_d"] = dd.PRCP.reindex(df.index.normalize()).values
+    df["rain_day"] = pd.cut(df.prcp_d.fillna(0), [-1, 0.05, 5, 1e9], labels=["dry", "light", "wet"]).astype(str)
+    df["hour"], df["year"], df["month"] = df.index.hour, df.index.year, df.index.month
+    df["week"] = df.index.isocalendar().week.values
+    df["yw"] = df.year.astype(str) + "-" + df.week.astype(str)
+    hol = np.isin(df.index.strftime("%m-%d"), list(HOLIDAYS))
     df["daytype"] = np.where((df.index.dayofweek >= 5) | hol, "weekend", "weekday")
-    df["stations"] = st.reindex(df.index.to_period("M")).values
-    df["log_st"] = np.log(df.stations)
-    df["period"] = pd.cut(df.hour, [-1, 5, 9, 15, 19, 23], labels=["night", "morning", "midday", "evening", "night2"]).astype(str)
-    df.loc[df.period == "night2", "period"] = "night"
-    df["day"] = df.index.normalize()
-    df = df.dropna(subset=["t", "stations"])
+    df["log_st"] = np.log(st.reindex(df.index.to_period("M")).values)
+    df["period"] = pd.cut(df.hour, [-1, 5, 9, 15, 19, 23], labels=["night", "morning", "midday", "evening", "late"]).astype(str)
+    df.loc[df.period == "late", "period"] = "night"
+    df["day"] = df.index.normalize().astype(str)
+    df = df.dropna(subset=["t", "log_st"])
     df.to_csv(OUT / "rq1_hourly_panel.csv", index_label="hour_local")
+    groups = pd.factorize(df.day)[0]
 
-    f1 = "trips ~ cr(t, df=5, constraints='center') + C(rain) + C(hour):C(daytype) + C(daytype) + C(month) + C(year)"
-    # alpha from a quick NB fit, then GLM NB with clustered covariance
-    nb = smf.negativebinomial(f1, df, offset=df.log_st).fit(disp=0, maxiter=200)
-    alpha = float(nb.params["alpha"])
-    m1 = smf.glm(f1, df, offset=df.log_st, family=sm.families.NegativeBinomial(alpha=alpha)).fit(
-        cov_type="cluster", cov_kwds={"groups": pd.factorize(df.day)[0]})
+    S = "cr(t, df=5, constraints='center')"
+    ctrl2 = "C(rain_now, Treatment('none')) + rain_prev + C(cloud, Treatment('clear')) + wind + C(hour):C(daytype) + C(daytype)"
+    specs = {
+        "S1": f"trips ~ {S} + C(rain_day) + C(hour):C(daytype) + C(daytype) + C(month) + C(year)",
+        "S2": f"trips ~ {S} + {ctrl2} + C(yw)",
+        "S3": f"trips ~ {S} + {ctrl2} + C(day)",
+    }
+    alpha = float(smf.negativebinomial(specs["S1"], df, offset=df.log_st).fit(disp=0, maxiter=200).params["alpha"])
+
+    def fit(f):
+        return smf.glm(f, df, offset=df.log_st, family=sm.families.NegativeBinomial(alpha=alpha)).fit(
+            cov_type="cluster", cov_kwds={"groups": groups})
 
     def curve(model, extra=None, var="t", grid=GRID, ref=REF_T):
         di = model.model.data.model_spec
-        base = {"rain": "dry", "hour": 17, "daytype": "weekday", "month": 7, "year": 2025, "period": "evening"}
+        base = {"rain_day": "dry", "rain_now": "none", "rain_prev": 0, "cloud": "partly", "wind": 3.0, "hour": 17,
+                "daytype": "weekday", "month": 7, "year": 2025, "yw": "2025-29", "day": "2025-07-15",
+                "period": "evening"}
         base.update(extra or {})
         g = pd.DataFrame({**{k: [v] * len(grid) for k, v in base.items()}, var: grid})
         r = pd.DataFrame({**{k: [v] for k, v in base.items()}, var: [ref]})
-        Xg = np.asarray(build_design_matrices([di], g)[0])
-        Xr = np.asarray(build_design_matrices([di], r)[0])
-        D = Xg - Xr
+        D = np.asarray(build_design_matrices([di], g)[0]) - np.asarray(build_design_matrices([di], r)[0])
         b, V = model.params.values, model.cov_params().values
-        eta = D @ b
-        se = np.sqrt(np.einsum("ij,jk,ik->i", D, V, D))
+        eta, se = D @ b, np.sqrt(np.einsum("ij,jk,ik->i", D, V, D))
         return pd.DataFrame({var: grid, "irr": np.exp(eta), "lo": np.exp(eta - 1.96 * se), "up": np.exp(eta + 1.96 * se)})
 
-    c1 = curve(m1)
-    c1.to_csv(OUT / "rq1_curve_temperature.csv", index=False)
+    curves, fits = [], {}
+    for k, f in specs.items():
+        m = fit(f)
+        fits[k] = m
+        c = curve(m)
+        c["spec"] = k
+        curves.append(c)
+        print(k, "peak", c.loc[c.irr.idxmax(), "t"], "irr35", round(c.loc[(c.t - 35).abs().idxmin(), "irr"], 3))
+    curves = pd.concat(curves)
+    curves.to_csv(OUT / "rq1_curves_specs.csv", index=False)
 
-    f2 = "trips ~ cr(t, df=4, constraints='center'):C(period) + C(period) + C(rain) + C(hour):C(daytype) + C(daytype) + C(month) + C(year)"
-    m2 = smf.glm(f2, df, offset=df.log_st, family=sm.families.NegativeBinomial(alpha=alpha)).fit(
-        cov_type="cluster", cov_kwds={"groups": pd.factorize(df.day)[0]})
+    m2p = fit(specs["S2"].replace(S, "cr(t, df=4, constraints='center'):C(period) + C(period)"))
     per = []
     for p, hr in (("morning", 8), ("midday", 13), ("evening", 17)):
         lo, hi = df[df.period == p].t.quantile([.02, .98])
         g = GRID[(GRID >= np.floor(lo)) & (GRID <= np.ceil(hi))]
-        c = curve(m2, {"period": p, "hour": hr}, grid=g)
+        c = curve(m2p, {"period": p, "hour": hr}, grid=g)
         c["period"] = p
         per.append(c)
     per = pd.concat(per)
     per.to_csv(OUT / "rq1_curve_by_period.csv", index=False)
+    m2h = fit(specs["S2"].replace(S, S.replace("(t,", "(hi,")))
+    ch = curve(m2h, var="hi", grid=np.arange(16, 44.01, 0.5))
+    ch.to_csv(OUT / "rq1_curve_heat_index.csv", index=False)
 
-    # sensitivity: heat index instead of air temperature
-    f3 = f1.replace("cr(t, df=5, constraints='center')", "cr(hi, df=5, constraints='center')")
-    m3 = smf.glm(f3, df, offset=df.log_st, family=sm.families.NegativeBinomial(alpha=alpha)).fit(
-        cov_type="cluster", cov_kwds={"groups": pd.factorize(df.day)[0]})
-    c3 = curve(m3, var="hi")
-    c3.to_csv(OUT / "rq1_curve_heat_index.csv", index=False)
-
-    peak = c1.loc[c1.irr.idxmax()]
-    at = lambda c, t: c.loc[(c.iloc[:, 0] - t).abs().idxmin()]
+    at = lambda c, t, col="t": c.loc[(c[col] - t).abs().idxmin(), ["irr", "lo", "up"]].astype(float).round(3).tolist()
+    m2 = fits["S2"]
+    c2 = curves[curves.spec == "S2"].reset_index(drop=True)
+    pk = float(c2.loc[c2.irr.idxmax(), "t"])
     summ = {
         "hours": int(len(df)), "trips": int(df.trips.sum()), "days": int(df.day.nunique()), "alpha": alpha,
-        "deviance_explained": float(1 - m1.deviance / m1.null_deviance),
-        "peak_t": float(peak.t), "peak_irr": float(peak.irr),
-        "irr_30": at(c1, 30)[["irr", "lo", "up"]].astype(float).round(3).tolist(),
-        "irr_33": at(c1, 33)[["irr", "lo", "up"]].astype(float).round(3).tolist(),
-        "irr_35": at(c1, 35)[["irr", "lo", "up"]].astype(float).round(3).tolist(),
-        "irr_35_vs_peak": at(curve(m1, ref=float(peak.t)), 35)[["irr", "lo", "up"]].astype(float).round(3).tolist(),
-        "irr_hi40": at(c3, 40)[["irr", "lo", "up"]].astype(float).round(3).tolist(),
-        "period_35": {p: at(per[per.period == p], 35)[["irr", "lo", "up"]].astype(float).round(3).tolist() if (per[per.period == p].t >= 35).any() else None
-                      for p in ("morning", "midday", "evening")},
-        "period_32": {p: at(per[per.period == p], 32)[["irr", "lo", "up"]].astype(float).round(3).tolist() for p in ("morning", "midday", "evening")},
+        "specs": {k: {"peak_t": float(c.loc[c.irr.idxmax(), "t"]), "peak_irr": float(c.irr.max()),
+                      "irr_30": at(c, 30), "irr_35": at(c, 35),
+                      "irr_35_vs_peak": at(curve(fits[k], ref=float(c.loc[c.irr.idxmax(), "t"])), 35),
+                      "deviance_explained": float(1 - fits[k].deviance / fits[k].null_deviance)}
+                  for k, c in ((k, curves[curves.spec == k].reset_index(drop=True)) for k in specs)},
+        "period": {p: {"peak_t": float(g.loc[g.irr.idxmax(), "t"]), "max_t": float(g.t.max()),
+                       "irr_32": at(g.reset_index(drop=True), 32), "irr_max": g.iloc[-1][["irr", "lo", "up"]].astype(float).round(3).tolist()}
+                   for p, g in per.groupby("period")},
+        "hi_peak": float(ch.loc[ch.irr.idxmax(), "hi"]), "hi_40": at(ch, 40, "hi"),
+        "rain_now": {k: float(np.exp(m2.params.get(f"C(rain_now, Treatment('none'))[T.{k}]", np.nan))) for k in ("light", "heavy")},
+        "rain_prev": float(np.exp(m2.params.get("rain_prev", np.nan))),
+        "cloud": {k: float(np.exp(m2.params.get(f"C(cloud, Treatment('clear'))[T.{k}]", np.nan))) for k in ("overcast", "partly")},
         "hours_ge_32": int((df.t >= 32).sum()), "hours_ge_35": int((df.t >= 35).sum()),
-        "rain_light": float(np.exp(m1.params.get("C(rain)[T.light]", np.nan))),
-        "rain_wet": float(np.exp(m1.params.get("C(rain)[T.wet]", np.nan))),
-        "formula": f1, "ref_t": REF_T,
+        "temp_by_period": df.groupby("period").t.describe()[["mean", "50%", "max"]].round(1).to_dict("index"),
+        "pref_peak_t": pk, "ref_t": REF_T, "specs_formula": specs,
     }
-    (OUT / "rq1_summary.json").write_text(json.dumps(summ, indent=1))
-    print(json.dumps(summ, indent=1))
+    (OUT / "rq1_summary.json").write_text(json.dumps(summ, indent=1, default=float))
+    print(json.dumps({k: v for k, v in summ.items() if k != "specs_formula"}, indent=1, default=float))
 
 
 if __name__ == "__main__":

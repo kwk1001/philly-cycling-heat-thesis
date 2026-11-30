@@ -2,69 +2,157 @@
  "hours": 11040,
  "trips": 2000342,
  "days": 460,
- "alpha": 0.05118727330580068,
- "deviance_explained": 0.9157345638224521,
- "peak_t": 29.5,
- "peak_irr": 1.1092668951384481,
- "irr_30": [
-  1.108,
-  1.075,
-  1.142
- ],
- "irr_33": [
-  1.06,
-  1.015,
-  1.106
- ],
- "irr_35": [
-  1.0,
-  0.939,
-  1.064
- ],
- "irr_35_vs_peak": [
-  0.901,
-  0.853,
-  0.952
- ],
- "irr_hi40": [
-  1.017,
-  0.965,
-  1.071
- ],
- "period_35": {
-  "morning": null,
-  "midday": [
-   0.996,
-   0.938,
-   1.057
-  ],
-  "evening": [
-   1.012,
-   0.949,
-   1.08
-  ]
+ "alpha": 0.05186743671420801,
+ "specs": {
+  "S1": {
+   "peak_t": 29.5,
+   "peak_irr": 1.1077105991595777,
+   "irr_30": [
+    1.106,
+    1.074,
+    1.14
+   ],
+   "irr_35": [
+    0.999,
+    0.939,
+    1.063
+   ],
+   "irr_35_vs_peak": [
+    0.902,
+    0.854,
+    0.953
+   ],
+   "deviance_explained": 0.9146825044451425
+  },
+  "S2": {
+   "peak_t": 28.0,
+   "peak_irr": 1.0490844124072758,
+   "irr_30": [
+    1.035,
+    1.011,
+    1.06
+   ],
+   "irr_35": [
+    0.901,
+    0.864,
+    0.94
+   ],
+   "irr_35_vs_peak": [
+    0.859,
+    0.829,
+    0.891
+   ],
+   "deviance_explained": 0.9343610157431355
+  },
+  "S3": {
+   "peak_t": 29.5,
+   "peak_irr": 1.1060504461804304,
+   "irr_30": [
+    1.106,
+    1.067,
+    1.145
+   ],
+   "irr_35": [
+    1.024,
+    0.963,
+    1.089
+   ],
+   "irr_35_vs_peak": [
+    0.926,
+    0.889,
+    0.965
+   ],
+   "deviance_explained": 0.9426727888659113
+  }
  },
- "period_32": {
-  "morning": [
-   1.017,
-   0.963,
-   1.075
-  ],
-  "midday": [
-   1.068,
-   1.019,
-   1.12
-  ],
-  "evening": [
-   1.122,
-   1.062,
-   1.184
-  ]
+ "period": {
+  "evening": {
+   "peak_t": 28.0,
+   "max_t": 36.0,
+   "irr_32": [
+    0.991,
+    0.951,
+    1.033
+   ],
+   "irr_max": [
+    0.855,
+    0.805,
+    0.907
+   ]
+  },
+  "midday": {
+   "peak_t": 28.0,
+   "max_t": 36.0,
+   "irr_32": [
+    0.982,
+    0.945,
+    1.019
+   ],
+   "irr_max": [
+    0.863,
+    0.82,
+    0.908
+   ]
+  },
+  "morning": {
+   "peak_t": 27.0,
+   "max_t": 30.0,
+   "irr_32": [
+    0.979,
+    0.926,
+    1.035
+   ],
+   "irr_max": [
+    0.979,
+    0.926,
+    1.035
+   ]
+  }
  },
- "hours_ge_32": 719,
+ "hi_peak": 28.5,
+ "hi_40": [
+  0.883,
+  0.84,
+  0.928
+ ],
+ "rain_now": {
+  "light": 0.6652734830091397,
+  "heavy": 0.501950920796704
+ },
+ "rain_prev": 0.7853806051021606,
+ "cloud": {
+  "overcast": 0.9574139262709362,
+  "partly": 1.0182534503588172
+ },
+ "hours_ge_32": 718,
  "hours_ge_35": 164,
- "rain_light": 0.8881720239399165,
- "rain_wet": 0.8224832731376268,
- "formula": "trips ~ cr(t, df=5, constraints='center') + C(rain) + C(hour):C(daytype) + C(daytype) + C(month) + C(year)",
- "ref_t": 24.0
+ "temp_by_period": {
+  "evening": {
+   "mean": 28.2,
+   "50%": 28.3,
+   "max": 38.6
+  },
+  "midday": {
+   "mean": 28.2,
+   "50%": 28.3,
+   "max": 38.9
+  },
+  "morning": {
+   "mean": 23.4,
+   "50%": 23.6,
+   "max": 34.4
+  },
+  "night": {
+   "mean": 23.2,
+   "50%": 23.3,
+   "max": 35.2
+  }
+ },
+ "pref_peak_t": 28.0,
+ "ref_t": 24.0,
+ "specs_formula": {
+  "S1": "trips ~ cr(t, df=5, constraints='center') + C(rain_day) + C(hour):C(daytype) + C(daytype) + C(month) + C(year)",
+  "S2": "trips ~ cr(t, df=5, constraints='center') + C(rain_now, Treatment('none')) + rain_prev + C(cloud, Treatment('clear')) + wind + C(hour):C(daytype) + C(daytype) + C(yw)",
+  "S3": "trips ~ cr(t, df=5, constraints='center') + C(rain_now, Treatment('none')) + rain_prev + C(cloud, Treatment('clear')) + wind + C(hour):C(daytype) + C(daytype) + C(day)"
+ }
 }

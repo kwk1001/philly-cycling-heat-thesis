@@ -8,10 +8,14 @@ individual RWGPS tracks, so the outputs are as public as the report itself.
 """
 import json
 import math
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thesis_paths import RWGPS_DIR  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "result"
@@ -175,50 +179,18 @@ dump("matching.json", {"edges": {str(k): v for k, v in edges.items()}, "trips": 
 # ---------------------------------------------------------------- pilots.json (RQ1-RQ3 results)
 P = RES / "09_musa_pilots" / "tables"
 pil = {}
-pil["rq1"] = {"summary": json.loads((P / "rq1_summary.json").read_text(encoding="utf-8")),
-              "curve": pd.read_csv(P / "rq1_curve_temperature.csv").to_dict("list"),
+cs_ = pd.read_csv(P / "rq1_curves_specs.csv")
+pil["rq1"] = {"summary": {k: v for k, v in json.loads((P / "rq1_summary.json").read_text(encoding="utf-8")).items() if k != "specs_formula"},
+              "curves": {k: g.drop(columns="spec").to_dict("list") for k, g in cs_.groupby("spec")},
               "period": {k: g.drop(columns="period").to_dict("list") for k, g in pd.read_csv(P / "rq1_curve_by_period.csv").groupby("period")},
               "hi": pd.read_csv(P / "rq1_curve_heat_index.csv").to_dict("list")}
-pil["rq2"] = {"summary": json.loads((P / "rq2_summary.json").read_text(encoding="utf-8")),
-              "coef": pd.read_csv(P / "rq2_coefficients.csv").to_dict("records")}
+s2 = json.loads((P / "rq2_summary.json").read_text(encoding="utf-8"))
+pil["rq2"] = {"summary": s2, "coef": pd.read_csv(P / "rq2_coefficients.csv").to_dict("records")}
 pil["rq3"] = json.loads((P / "rq3_summary.json").read_text(encoding="utf-8"))
-dump("pilots.json", pil)
+pil["sun"] = pd.read_csv(P / "sun_positions.csv").round(2).to_dict("records")
 
-# ---------------------------------------------------------------- layers.json (canopy, trip load, RQ3 edges, RQ2 sets)
-BB = (-75.215, 39.925, -75.135, 39.985)
+TH = ROOT / "data" / "reference" / "thermal"
 r3 = pd.read_parquet(TH / "rq3_edges.parquet")
-inbb = np.array([BB[1] <= e[0] <= BB[3] and BB[0] <= e[1] <= BB[2] for e in E])
-r3 = r3[inbb[r3.edge_id.values]]
-lay = r3[r3.canopy10.notna()][["edge_id", "canopy10", "trip_km", "picked_shade", "prio_link"]].copy()
-lay["canopy10"] = (lay.canopy10 * 100).round().astype(int)
-lay["trip_km"] = lay.trip_km.round(1)
-top_link = set(r3.sort_values("prio_link", ascending=False).head(600).edge_id.tolist())
-lay["link"] = lay.edge_id.isin(top_link) & (lay.prio_link > 0)
-edges = {}
-use(lay.edge_id.tolist())
-# RQ2 choice sets: observed corridors are drawn only if >= 3 riders chose them
-cs = pd.read_parquet(TH / "rq2_choice_sets.parquet")
-cnt = pd.read_csv(P / "rq2_choice_counts.csv", dtype={"o": str, "d": str}).rename(columns={"chosen": "alt"})
-cs = cs.merge(cnt, on=["o", "d", "alt"], how="left").fillna({"n": 0})
-sets = []
-for (o, d), g in cs.groupby(["o", "d"], sort=False):
-    if len(g) < 2:
-        continue
-    alts = []
-    for r in g.itertuples():
-        show = r.kind != "observed" or r.n >= 3
-        alts.append({"kind": r.kind, "n": int(r.n), "len": round(r.len_m), "fac": round(r.fac_share, 3),
-                     "art": round(r.art_nofac_share, 3), "can": round(r.canopy, 3), "off": round(r.offstreet_share, 3),
-                     "e": use([int(x) for x in r.edges]) if show else None})
-    sets.append({"o": o, "d": d, "on": names.get(o, o), "dn": names.get(d, d), "alts": alts})
-stx = {s[0]: [s[1], s[2]] for s in D["stations"]}
-dump("layers.json", {"edges": {str(k): v for k, v in edges.items()},
-                     "cols": ["edge_id", "canopy", "trip_km", "shade", "link"],
-                     "rows": lay[["edge_id", "canopy10", "trip_km", "picked_shade", "link"]].astype(object).values.tolist(),
-                     "sets": sets,
-                     "stations": {k: [*stx[k], names.get(k, k)] for k in {x for z in sets for x in (z["o"], z["d"])} if k in stx}})
-
-# canopy by street type (length-weighted, edges inside the city raster)
 _e = pd.read_parquet(ROOT / "data/reference/osm/main/edges.parquet", columns=["edge_id", "highway", "length_m"]).merge(
     pd.read_parquet(TH / "edge_canopy.parquet"), on="edge_id").dropna(subset=["canopy10"])
 _grp = {"primary": "Primary / trunk", "trunk": "Primary / trunk", "secondary": "Secondary", "tertiary": "Tertiary",
@@ -229,4 +201,48 @@ _t = _e.dropna(subset=["g"]).groupby("g").apply(lambda x: pd.Series({"canopy": n
                                                                       "km": x.length_m.sum() / 1000}), include_groups=False)
 pil["can_class"] = _t.sort_values("canopy").reset_index().to_dict("list")
 pil["can_network"] = float(np.average(_e.canopy10, weights=_e.length_m))
+ok = r3.canopy10.notna() & (r3.trip_km > 0)
+pil["can_trip"] = float(np.average(r3.canopy10[ok], weights=r3.trip_km[ok]))
 dump("pilots.json", pil)
+
+# ---------------------------------------------------------------- layers.json (canopy, shade, RQ3 edges, RQ2 sets)
+BB = (-75.215, 39.925, -75.135, 39.985)
+inbb = np.array([BB[1] <= e[0] <= BB[3] and BB[0] <= e[1] <= BB[2] for e in E])
+z = r3[inbb[r3.edge_id.values] & r3.canopy10.notna()].copy()
+top_link = set(r3.sort_values("prio_link", ascending=False).head(600).edge_id.tolist())
+z["link"] = z.edge_id.isin(top_link) & (z.prio_link > 0)
+rows = [[int(r.edge_id), int(round(r.canopy10 * 100)), round(float(r.trip_km), 1), round(float(r.sun_km_hot), 2),
+         int(round(r.shade_jul1530 * 100)), bool(r.picked_shade), bool(r.link)] for r in z.itertuples()]
+edges = {}
+use(z.edge_id.tolist())
+
+al = pd.read_parquet(TH / "rq2_alts.parquet")
+al["sh"] = al.shade_jul.map(lambda a: [None if np.isnan(x) else round(float(x), 3) for x in a])
+
+
+def alt_rec(r):
+    show = r.kind != "observed" or r.riders >= 3
+    return {"kind": r.kind, "it": int(r.it), "n": int(r.riders), "dup": bool(r.ov_n > 0), "len": round(r.len_m), "fac": round(r.fac_share, 3),
+            "can": round(r.canopy, 3), "shade": r.sh, "sh1530": r.sh[8],
+            "e": use([int(x) for x in r.edges]) if show else None}
+
+
+su = pd.read_parquet(RWGPS_DIR / "routes/v6_a75/od_summary_2026.parquet", columns=["o", "d", "indego_trips"])
+cand = al.groupby(["o", "d"]).agg(n=("aid", "size"), obs=("kind", lambda k: (k == "observed").sum())).reset_index()
+cand = cand[(cand.n >= 3) & (cand.obs >= 1)].merge(su, on=["o", "d"]).sort_values("indego_trips", ascending=False)
+stx = {s[0]: [s[1], s[2]] for s in D["stations"]}
+inbb_st = {k for k, (la, lo) in stx.items() if BB[1] <= la <= BB[3] and BB[0] <= lo <= BB[2]}
+cand = cand[cand.o.isin(inbb_st) & cand.d.isin(inbb_st)].head(60)
+sets = []
+for o, d in zip(cand.o, cand.d):
+    g = al[(al.o == o) & (al.d == d)].sort_values(["kind", "riders"], ascending=[False, False])
+    g = pd.concat([g[g.kind == "observed"].sort_values("riders", ascending=False), g[g.kind != "observed"].sort_values("it")])
+    sets.append({"o": o, "d": d, "on": names.get(o, o), "dn": names.get(d, d), "alts": [alt_rec(r) for r in g.itertuples() if r.ov_n == 0]})
+g = al[(al.o == "3475") & (al.d == "3051")]
+g = pd.concat([g[g.kind == "observed"].sort_values("riders", ascending=False), g[g.kind != "observed"].sort_values("it")])
+gen = {"o": "3475", "d": "3051", "alts": [alt_rec(r) for r in g.itertuples()]} if len(g) else None
+used_st = {x for s_ in sets for x in (s_["o"], s_["d"])} | {"3475", "3051"}
+dump("layers.json", {"edges": {str(k): v for k, v in edges.items()},
+                     "cols": ["edge_id", "canopy", "trip_km", "sun_hot", "shade1530", "picked", "link"], "rows": rows,
+                     "sets": sets, "gen": gen,
+                     "stations": {k: [*stx[k], names.get(k, k)] for k in used_st if k in stx}})
