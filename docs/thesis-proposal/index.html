@@ -538,13 +538,9 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .priority-example figcaption{color:var(--muted);font-size:16px;margin:0 0 13px}
 .priority-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .priority-grid h3{font-size:20px;color:var(--blue-deep);margin:0 0 6px}
-.priority-grid img{width:100%;height:auto;border:1px solid var(--line)}
-.priority-grid p{font-size:16px;line-height:1.28;margin:6px 0 0}
-.priority-legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 17px;color:var(--muted);font-size:14px;margin-top:12px}
-.priority-legend span{display:flex;align-items:center;gap:6px}
-.priority-swatch{display:inline-block;width:22px;border-top:2px solid #8db7d4;border-radius:2px}
-.priority-swatch.medium{border-top:3px solid #548bb7}
-.priority-swatch.higher{border-top:4px solid #1f5b87}
+.priority-grid img{width:100%;height:auto}
+.priority-grid p{font-size:16px;line-height:1.28;margin:7px 0 0}
+.priority-output{font-size:15px;line-height:1.25;color:var(--muted);margin:11px 0 0}
 .scenario-panel{background:#edf4fa;border:1px solid #d1e1ec;margin-top:14px;padding:10px 14px}
 .scenario-panel h3{font-size:19px;margin:0 0 6px}
 .scenario-math{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
@@ -1115,30 +1111,25 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <div class="slide-header"><span class="chapter">VI. Targeted Network Improvements</span><span class="topic">2 of 2 · Scenario evaluation</span></div>
   <h2 class="new-title" id="rq3-priorities-h">Proposed Maps of Intervention Priorities</h2>
   <figure class="figure priority-example">
-    <figcaption><strong>Illustrative maps.</strong> Locations and priorities are hypothetical.</figcaption>
+    <figcaption><strong>Illustrative scenarios.</strong> Each pair shows what would change at a candidate site.</figcaption>
     <div class="priority-grid">
       <div>
         <h3>Shade existing routes</h3>
-        <img src="assets/priority-example-shade.webp" width="1170" height="600" alt="Schematic streets with candidate shade projects highlighted. The top horizontal segment has the highest example priority.">
-        <p>Find exposed street segments where added shade could benefit riders.</p>
+        <img src="assets/priority-example-shade.webp?v=2" width="1440" height="832" alt="Before and after the same street: the bicycle route stays in place, and new trees cast shade over it.">
+        <p>Lower heat exposure along a route that cyclists already use.</p>
       </div>
       <div>
         <h3>Upgrade cycling facilities</h3>
-        <img src="assets/priority-example-facilities.webp" width="1170" height="600" alt="The same schematic streets with candidate facility upgrades highlighted on a different set of segments.">
-        <p>Find facility gaps that make a lower-exposure route less attractive.</p>
+        <img src="assets/priority-example-facilities.webp?v=2" width="1440" height="832" alt="Before and after the same shaded street: a gap that sends cyclists into traffic is replaced by a continuous bike lane with physical separators.">
+        <p>Make an existing cooler route more attractive by adding protection.</p>
       </div>
       <div>
         <h3>Close network gaps</h3>
-        <img src="assets/priority-example-connections.webp" width="1170" height="600" alt="The same schematic streets with potential new connections highlighted and their endpoints marked with circles.">
-        <p>Find missing links that could give riders a more direct way to reach lower-exposure routes.</p>
+        <img src="assets/priority-example-connections.webp?v=2" width="1440" height="832" alt="Before and after a connection to a shaded trail: the same two endpoints are linked by a detour in the first map and a new direct crossing in the second.">
+        <p>Give riders a more direct way to reach the cooler trail.</p>
       </div>
     </div>
-    <div class="priority-legend">
-      <strong>Priority within each map</strong>
-      <span><i class="priority-swatch lower" aria-hidden="true"></i> Lower</span>
-      <span><i class="priority-swatch medium" aria-hidden="true"></i> Medium</span>
-      <span><i class="priority-swatch higher" aria-hidden="true"></i> Higher</span>
-    </div>
+    <p class="priority-output"><strong>Final maps:</strong> Rank candidate sites within each intervention type by the expected reduction in heat exposure.</p>
   </figure>
   <div class="scenario-panel">
     <h3>How each candidate is ranked</h3>
@@ -1149,7 +1140,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <p>Hold trip counts fixed. Update feasible routes, choice probabilities, and exposure as the intervention requires.</p>
   </div>
   <footer class="foot"></footer>
-  <aside class="speaker"><p>These are three proposed map layers on the same example street network. The first shows where to add shade to routes riders already use. The second shows where improving facilities could make a cooler route more competitive. The third shows where a missing connection could make a cooler route feasible or more direct. The lines indicate example priorities within each type. To calculate those priorities, compare the baseline with each candidate intervention. Update the route network, attributes and choice probabilities as needed, and weight the predicted exposure reduction by the observed number of Indego trips for each station pair and thermal condition. A darker line indicates a larger estimated benefit within that intervention type.</p></aside>
+  <aside class="speaker"><p>The diagrams show three hypothetical interventions. On the left, the route stays in place and new trees reduce its exposure. In the middle, a protected lane fills a gap on an already cooler street. On the right, a new crossing creates a direct link to a shaded trail. For each candidate, compare baseline and intervention conditions, update feasible routes, choice probabilities, and exposure as needed, and weight the predicted reduction by observed Indego trips. The final maps rank candidate sites within each intervention type.</p></aside>
 </section>
 
 <section class="slide" id="expected-findings" data-time="15" data-section="VII. Scope and Research Plan" aria-labelledby="expected-findings-h">
