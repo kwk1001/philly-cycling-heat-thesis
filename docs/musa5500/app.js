@@ -548,14 +548,18 @@ Promise.all([load('pilots'), load('layers')]).then(([P, Ly]) => {
   /* ---- 4.4 planting */
   const A = r3.A, B = r3.B;
   set('#rq3-hot', pct(r3.hot_daytime_trip_share));
-  set('#rq3-a', `Tree shade along hot-hour trips rises from <b>${pct(r3.tree_shade_hot_trip_km, 1)}</b> to <b>${pct(A.tree_shade_hot_after, 1)}</b>; <b>${pct(A.share_trips_touching)}</b> of trips use at least one of these segments. Main streets: ${A.top_streets.slice(0, 5).map(s => s.street).join(', ')}.`);
-  set('#rq3-b', `Such a route exists for <b>${pct(B.share_hot_trips_shadier)}</b> of hot-hour trips (median +${Math.round(B.shade_gain_median * 100)} points of shade, ${Math.round((B.len_ratio_median - 1) * 100)}% longer). These routes have ${pct(B.fac_cool_mean)} bike facility, against ${pct(B.fac_main_mean)} on current routes. Streets on them without a facility: ${B.top_streets.slice(0, 5).map(s => s.street).join(', ')}.`);
-  set('#concl-plant', `New trees on ${A.km} km of busy streets would raise shade on hot-hour trips from ${pct(r3.tree_shade_hot_trip_km)} to ${pct(A.tree_shade_hot_after)} and reach ${pct(A.share_trips_touching)} of trips.`);
+  set('#rq3-plant-km', fmt(A.km));
+  set('#rq3-plant-cover', pct(A.cover_target));
+  set('#rq3-plant-block', pct(1 - r3.tau));
+  set('#rq3-plant-shade', pct(A.cover_target * (1 - r3.tau)));
+  set('#rq3-a', `<strong>Result.</strong> With routes fixed, shade across hot-hour trip distance rises from <b>${pct(r3.tree_shade_hot_trip_km)}</b> to <b>${pct(A.tree_shade_hot_after)}</b>. An estimated <b>${pct(A.share_trips_touching)}</b> of all summer trips use at least one selected segment.`);
+  set('#rq3-b', `<strong>Result.</strong> A qualifying route exists for <b>${pct(B.share_hot_trips_shadier)}</b> of the hot daytime trips evaluated. The median gain is <b>${Math.round(B.shade_gain_median * 100)} percentage points</b> of shade for <b>${pct(B.len_ratio_median - 1)} more distance</b>.`);
+  set('#concl-plant', `Planting on ${A.km} km of streets raises estimated shade along hot-hour trip distance from ${pct(r3.tree_shade_hot_trip_km)} to ${pct(A.tree_shade_hot_after)}. About ${pct(A.share_trips_touching)} of all summer trips use at least one selected segment.`);
 
-  layers(P, Ly);
+  layers(Ly);
 });
 
-function layers(P, Ly) {
+function layers(Ly) {
   const cols = Object.fromEntries(Ly.cols.map((c, i) => [c, i]));
   const rows = Ly.rows.map(r => ({ id: r[cols.edge_id], ts: r[cols.tree_jul], sun: r[cols.unshaded_hot], plant: r[cols.picked], link: r[cols.link] }));
   const geo = id => pairs(Ly.edges[id]);
@@ -585,20 +589,39 @@ function layers(P, Ly) {
     $$('#ts-map-tabs button').forEach(b => b.onclick = () => { $$('#ts-map-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); mode = b.dataset.k; draw(); });
   });
 
+  const scenarioButtons = $$('#rq3-tabs button');
+  const scenarioPanels = $$('#s-plan [data-scenario]');
+  let scenario = 'plant', drawScenarioMap;
+  const selectScenario = k => {
+    scenario = k;
+    scenarioButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+    scenarioPanels.forEach(panel => { panel.hidden = panel.dataset.scenario !== k; });
+    $('#rq3-map').setAttribute('aria-label', k === 'plant' ? 'Street tree planting priorities' : 'Bike facility gaps on shadier routes');
+    set('#rq3-key', k === 'plant'
+      ? '<span><i style="background:#1d5c27"></i>Selected segments for tree planting</span><span class="small">Grey: other segments used by hot daytime trips</span>'
+      : `<span><i style="background:${C.alt}"></i>Streets on qualifying routes without a bike facility in the riding direction</span>`);
+    drawScenarioMap?.(k);
+  };
+  scenarioButtons.forEach(b => b.onclick = () => selectScenario(b.dataset.k));
+  selectScenario(scenario);
   whenVisible($('#rq3-map'), () => {
     const map = L.map('rq3-map', { scrollWheelZoom: false, preferCanvas: true }).setView([39.95, -75.168], 14); tiles().addTo(map);
     const r = renderer(), layer = L.layerGroup().addTo(map);
-    const draw = k => {
+    drawScenarioMap = k => {
+      const planting = k === 'plant';
+      const highlightColor = planting ? '#1d5c27' : C.alt;
+      const highlightWidth = planting ? 5.5 : 4.5;
       layer.clearLayers();
       rows.forEach(e => {
-        if (k === 'plant') { if (e.sun > 0 || e.plant) L.polyline(geo(e.id), { renderer: r, color: e.plant ? '#1d5c27' : '#cdd5dc', weight: e.plant ? 5.5 : 1.5, opacity: e.plant ? 1 : .7 }).addTo(layer); }
-        else if (e.sun > 0 || e.link) L.polyline(geo(e.id), { renderer: r, color: e.link ? C.alt : '#cdd5dc', weight: e.link ? 4.5 : 1.5, opacity: e.link ? 1 : .7 }).addTo(layer);
+        const highlighted = planting ? e.plant : e.link;
+        if (e.sun <= 0 && !highlighted) return;
+        L.polyline(geo(e.id), {
+          renderer: r, color: highlighted ? highlightColor : '#cdd5dc',
+          weight: highlighted ? highlightWidth : 1.5, opacity: highlighted ? 1 : .7,
+        }).addTo(layer);
       });
-      set('#rq3-key', k === 'plant' ? `<span><i style="background:#1d5c27;height:7px"></i>top ${P.rq3.A.km} km for planting</span><span class="small">grey: other segments used by Indego trips</span>`
-        : `<span><i style="background:${C.alt};height:7px"></i>streets on more shaded routes without a bike facility</span>`);
     };
-    $$('#rq3-tabs button').forEach(b => b.onclick = () => { $$('#rq3-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(b.dataset.k); });
-    draw('plant');
+    drawScenarioMap(scenario);
   });
 
   whenVisible($('#gen-map'), () => {

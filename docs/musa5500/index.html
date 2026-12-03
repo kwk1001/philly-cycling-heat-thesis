@@ -72,7 +72,7 @@
         <a href="#s-a1"><b>4.1 Shade on today's trips</b>How much shade trips receive, by hour</a>
         <a href="#explorer"><b>4.2 Observed vs shortest routes</b>Distance and bicycle facility coverage</a>
         <a href="#s-choice"><b>4.3 Route choice model</b>Effect of shade with facilities held equal</a>
-        <a href="#s-plan"><b>4.4 Planting scenarios</b>Where trees would reach the most trips</a>
+        <a href="#s-plan"><b>4.4 Shade improvements</b>Where to add trees or improve access to shade</a>
       </div>
     </div>
     <p class="scope rv d2"><b>Study period.</b> Every analysis uses June–August 2026: Indego trips of that summer and RWGPS rides recorded in the same months. The 2016–2026 Indego history is background only. Tree shade is computed for the 15th of June, July and August at each daytime hour. A hot hour is one with air temperature ≥ 30 °C at Philadelphia International Airport.</p>
@@ -316,17 +316,35 @@
   </div>
 </section>
 
-<section class="scene alt" id="s-plan" data-part="4 · Analysis" data-title="4.4 Planting scenarios">
+<section class="scene alt" id="s-plan" data-part="4 · Analysis" data-title="4.4 Shade improvements">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">4.4 · Planting scenarios</p><h2>Where new trees would reach the most trips</h2>
-      <p class="lead">Trips keep the routes assigned in 4.1; the scenarios do not predict route changes. Only hot daytime hours are counted (<span id="rq3-hot">24%</span> of trips).</p></header>
-    <div class="grid g46 rv d1">
-      <div class="stack">
-        <div class="card"><p class="eyebrow">A · Plant along busy streets</p><p style="margin:0;font-size:16px">Rank street segments by sun-exposed trip-km in hot hours. On the top 20 km, new street trees cover 40% of the street. <span id="rq3-a"></span></p></div>
-        <div class="card"><p class="eyebrow">B · Make shaded routes practical</p><p style="margin:0;font-size:16px">For each station pair, find the legal route with the most tree shade at 15:30 in July. Keep it if it is ≤ 15% longer and ≥ 10 points more shaded. <span id="rq3-b"></span></p></div>
+    <header class="sh rv"><p class="kicker">4.4 · Shade improvements</p><h2>Where to add trees or improve access to shade</h2>
+      <p class="lead">Both scenarios start from existing Indego trips. Daytime trips at 30 °C or above account for <span id="rq3-hot">24%</span> of summer trips in the analysis.</p></header>
+    <div class="rv d1">
+      <div class="ctl">
+        <div class="seg" id="rq3-tabs" role="group" aria-label="Scenario">
+          <button type="button" aria-pressed="true" aria-controls="rq3-panel-plant" data-k="plant">A · Plant street trees</button>
+          <button type="button" aria-pressed="false" aria-controls="rq3-panel-link" data-k="link">B · Connect shadier routes</button>
+        </div>
       </div>
-      <div><div class="ctl"><div class="seg" id="rq3-tabs" role="group" aria-label="Scenario"><button aria-pressed="true" data-k="plant">A · streets to plant</button><button aria-pressed="false" data-k="link">B · shaded routes without a facility</button></div></div>
-        <div class="map" id="rq3-map" role="region" aria-label="Scenario map"></div><div class="mapkey" id="rq3-key"></div></div>
+      <div class="grid g46">
+        <div>
+          <section class="card rwgps" id="rq3-panel-plant" data-scenario="plant">
+            <h3>Plant trees along existing routes</h3>
+            <p><strong>How we calculated it.</strong> Rank street segments by hot-hour trip count × segment length × unshaded share, summed across departure times. Select up to <span id="rq3-plant-km">20</span> km. Assume crowns cover <span id="rq3-plant-cover">40%</span> of each selected segment and block <span id="rq3-plant-block">80%</span> of the light under them, giving at least <span id="rq3-plant-shade">32%</span> tree shade.</p>
+            <p id="rq3-a"><strong>Result.</strong> With routes fixed, shade across hot-hour trip distance rises from <b>15%</b> to <b>18%</b>. An estimated <b>62%</b> of all summer trips use at least one selected segment.</p>
+          </section>
+          <section class="card alt" id="rq3-panel-link" data-scenario="link" hidden>
+            <h3>Fill gaps on shadier routes</h3>
+            <p><strong>How we calculated it.</strong> For each station pair, find the legal route that minimizes distance plus 1.5 times sun-exposed distance at 3:30 p.m. on July 15. Keep it if it has at least 10 percentage points more shade and is at most 15% longer than the most-used assigned route.</p>
+            <p id="rq3-b"><strong>Result.</strong> A qualifying route exists for <b>14%</b> of the hot daytime trips evaluated. The median gain is <b>13 percentage points</b> of shade for <b>3% more distance</b>.</p>
+          </section>
+        </div>
+        <div>
+          <div class="map" id="rq3-map" role="region" aria-label="Street tree planting priorities"></div>
+          <div class="mapkey" id="rq3-key"></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -339,7 +357,7 @@
         <li>Public GPS rides give observed routes for station pairs that carry a third of summer 2026 Indego trips.</li>
         <li id="concl-shade">Tree shade on bike-share trips is lowest around midday, when it is hottest.</li>
         <li>Riders value bike facilities consistently; tree shade gains weight in hot hours.</li>
-        <li id="concl-plant">New trees on 20 km of busy streets would reach about 62% of trips.</li></ol></div>
+        <li id="concl-plant">Planting on 20 km of streets raises estimated shade along hot-hour trip distance from 15% to 18%. About 62% of all summer trips use at least one selected segment.</li></ol></div>
       <div class="card"><h3>Limitations</h3><ul style="margin:6px 0 0;padding-left:22px;font-size:17px">
         <li>RWGPS riders differ from Indego riders; routes should be reweighted by trip distance, time and location.</li>
         <li>Generated alternatives miss about half of chosen routes, so the shade estimates depend on the choice set.</li>
@@ -428,6 +446,6 @@ for m in (6, 7, 8):
 </script>
 
 <script src="vendor/leaflet.js"></script>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
