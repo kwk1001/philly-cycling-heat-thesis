@@ -143,12 +143,17 @@ def use(ids):
 st = {s[0]: [s[1], s[2]] for s in D["stations"]}
 TH = ROOT / "data" / "reference" / "thermal"
 _lenm = pd.read_parquet(ROOT / "data/reference/osm/main/edges.parquet", columns=["edge_id", "length_m"]).set_index("edge_id").length_m
-_can = pd.read_parquet(TH / "edge_canopy.parquet").set_index("edge_id").canopy10.reindex(_lenm.index)
+_z = np.load(TH / "edge_shade.npz")
+_TREE = _z["tree_only_shade"].astype(np.float32)                 # [edge, month, hour]
+_MONTHS, _HOURS = [int(x) for x in _z["months"]], [int(x) for x in _z["hours"]]
+_JUL = _TREE[:, _MONTHS.index(7), :]                              # July 15, 07:30-19:30
+_JUL_DAY = np.nanmean(_JUL, axis=1)                              # daytime mean per edge
 
 
-def canopy_of(ids):
+def tree_of(ids):
+    """Length-weighted July daytime tree shade of a route."""
     ids = [e for e in ids if e >= 0]
-    c, l = _can.values[ids], _lenm.values[ids]
+    c, l = _JUL_DAY[ids], _lenm.values[ids]
     ok = ~np.isnan(c)
     return float((c[ok] * l[ok]).sum() / l[ok].sum()) if ok.any() else None
 
@@ -158,9 +163,9 @@ for o in D["ods"]:
     ods.append({
         "o": o["o"], "d": o["d"], "on": names.get(o["o"], o["o"]), "dn": names.get(o["d"], o["d"]),
         "indego": o["indego"], "users": o["users"], "sl": o["sl"], "n_cl": o["n_cl"],
-        "cl": [{**{k: c[k] for k in ("share", "users", "fac", "low", "art", "wf", "gap", "len")}, "can": canopy_of(c["e"]),
+        "cl": [{**{k: c[k] for k in ("share", "users", "fac", "low", "art", "wf", "gap", "len")}, "ts": tree_of(c["e"]),
                 "e": use(c["e"])} for c in o["cl"]],
-        "sp": {**o["spf"], "can": canopy_of(o["sp"]), "e": use(o["sp"])},
+        "sp": {**o["spf"], "ts": tree_of(o["sp"]), "e": use(o["sp"])},
     })
 used_st = {x for o in ods for x in (o["o"], o["d"])}
 dump("routes.json", {"edges": {str(k): v for k, v in edges.items()},
@@ -188,29 +193,23 @@ s2 = json.loads((P / "rq2_summary.json").read_text(encoding="utf-8"))
 pil["rq2"] = {"summary": s2, "coef": pd.read_csv(P / "rq2_coefficients.csv").to_dict("records")}
 pil["rq3"] = json.loads((P / "rq3_summary.json").read_text(encoding="utf-8"))
 
-TH = ROOT / "data" / "reference" / "thermal"
 r3 = pd.read_parquet(TH / "rq3_edges.parquet")
-_e = pd.read_parquet(ROOT / "data/reference/osm/main/edges.parquet", columns=["edge_id", "highway", "length_m"]).merge(
-    pd.read_parquet(TH / "edge_canopy.parquet"), on="edge_id").dropna(subset=["canopy10"])
-_grp = {"primary": "Primary / trunk", "trunk": "Primary / trunk", "secondary": "Secondary", "tertiary": "Tertiary",
-        "residential": "Residential", "living_street": "Residential", "service": "Service / alley",
-        "cycleway": "Cycleway / trail", "path": "Park path / footway", "footway": "Park path / footway"}
-_e["g"] = _e.highway.str.replace("_link", "", regex=False).map(_grp)
-_t = _e.dropna(subset=["g"]).groupby("g").apply(lambda x: pd.Series({"canopy": np.average(x.canopy10, weights=x.length_m),
-                                                                      "km": x.length_m.sum() / 1000}), include_groups=False)
-pil["can_class"] = _t.sort_values("canopy").reset_index().to_dict("list")
-pil["can_network"] = float(np.average(_e.canopy10, weights=_e.length_m))
-ok = r3.canopy10.notna() & (r3.trip_km > 0)
-pil["can_trip"] = float(np.average(r3.canopy10[ok], weights=r3.trip_km[ok]))
+ok = ~np.isnan(_JUL_DAY)
+pil["tree"] = {"hours": _HOURS, "tau": float(_z["tau"]),
+               "network_by_hour": [float(np.average(np.nan_to_num(_JUL[ok, k]), weights=_lenm.values[ok])) for k in range(len(_HOURS))],
+               "network_day": float(np.average(_JUL_DAY[ok], weights=_lenm.values[ok])),
+               "validation": json.loads((P / "tree_height_validation.json").read_text(encoding="utf-8"))["all"],
+               "validation_sites": json.loads((P / "tree_height_validation.json").read_text(encoding="utf-8"))["sites"],
+               "sun_jul": pd.read_csv(P / "sun_positions.csv").query("month == 7")[["hour", "azimuth", "elevation"]].round(1).to_dict("records")}
 dump("pilots.json", pil)
 
-# ---------------------------------------------------------------- layers.json (canopy, RQ3 edges, RQ2 choice set example)
+# ---------------------------------------------------------------- layers.json (tree shade, RQ3 edges, RQ2 choice set example)
 BB = (-75.215, 39.925, -75.135, 39.985)
 inbb = np.array([BB[1] <= e[0] <= BB[3] and BB[0] <= e[1] <= BB[2] for e in E])
-z = r3[inbb[r3.edge_id.values] & r3.canopy10.notna()].copy()
+z = r3[inbb[r3.edge_id.values] & r3.tree_jul_day.notna()].copy()
 top_link = set(r3.sort_values("prio_link", ascending=False).head(600).edge_id.tolist())
 z["link"] = z.edge_id.isin(top_link) & (z.prio_link > 0)
-rows = [[int(r.edge_id), int(round(r.canopy10 * 100)), round(float(r.unshaded_hot_km), 2),
+rows = [[int(r.edge_id), [int(round(x * 100)) for x in np.nan_to_num(_JUL[int(r.edge_id)])], round(float(r.unshaded_hot_km), 2),
          bool(r.picked_plant), bool(r.link)] for r in z.itertuples()]
 edges = {}
 use(z.edge_id.tolist())
@@ -221,7 +220,7 @@ al = pd.read_parquet(TH / "rq2_alts.parquet")
 def alt_rec(r):
     show = r.kind != "observed" or r.riders >= 3
     return {"kind": r.kind, "it": int(r.it), "n": int(r.riders), "dup": bool(r.ov_n > 0), "len": round(r.len_m), "fac": round(r.fac_share, 3),
-            "can": round(r.canopy, 3),
+            "ts": round(float(r.tree_day), 3), "tsh": [round(float(x), 3) for x in np.nan_to_num(r.tree_jul)],
             "e": use([int(x) for x in r.edges]) if show else None}
 
 
@@ -241,6 +240,6 @@ g = pd.concat([g[g.kind == "observed"].sort_values("riders", ascending=False), g
 gen = {"o": "3475", "d": "3051", "alts": [alt_rec(r) for r in g.itertuples()]} if len(g) else None
 used_st = {x for s_ in sets for x in (s_["o"], s_["d"])} | {"3475", "3051"}
 dump("layers.json", {"edges": {str(k): v for k, v in edges.items()},
-                     "cols": ["edge_id", "canopy", "unshaded_hot", "picked", "link"], "rows": rows,
+                     "cols": ["edge_id", "tree_jul", "unshaded_hot", "picked", "link"], "hours": _HOURS, "rows": rows,
                      "sets": sets, "gen": gen,
                      "stations": {k: [*stx[k], names.get(k, k)] for k in used_st if k in stx}})

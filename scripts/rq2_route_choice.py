@@ -18,9 +18,12 @@ Choice-set designs
   standard   the rider's own corridor + generated paths that do not overlap it   (one set per rider)
   observed   observed corridors only (ODs with >= 2 corridors)
 Attributes  length (km); in the riding direction: facility share, arterial-without-facility share;
-            off-street path share; minor-street share; intersections per km; tree canopy within 10 m
-            (thermal_canopy.py); path size ln PS_i = ln sum_a (l_a / L_i) / N_a.
-Models      M1 base (no canopy)   M2 + canopy   M3 + canopy + canopy x hot   M4 = M3 on daytime choices (07-19)
+            off-street path share; minor-street share; intersections per km;
+            tree shade at the departure month and hour (thermal_shadow.py, tree_only_shade: share of sunlight
+            blocked by trees, length-weighted along the route);
+            path size ln PS_i = ln sum_a (l_a / L_i) / N_a.
+Models      daytime choices (departure 07:00-19:59) only:
+            M1 base (no shade)   M2 + tree shade   M3 + tree shade + tree shade x hot
             hot = KPHL air temperature >= 30 C in the departure hour.
             Conditional logit, maximum likelihood, rider-clustered sandwich SEs, WTP by the delta method.
 Outputs     result/09_musa_pilots/tables/rq2_*.csv|json ; data/reference/thermal/rq2_alts.parquet
@@ -126,8 +129,9 @@ def main():
     bdir = bike_dir(ed)
     fac = pd.read_parquet(ROOT / f"data/reference/bike_facility/{NET_NAME}/edge_facility.parquet").set_index("edge_id").loc[np.arange(len(ed))]
     L = ed.length_m.values
-    can = pd.read_parquet(TH / "edge_canopy.parquet").set_index("edge_id").canopy10.reindex(np.arange(len(ed))).values
-    HOURS = list(range(7, 20))
+    z = np.load(TH / "edge_shade.npz")
+    TREE = z["tree_only_shade"].astype(np.float32)                 # [edge, month, hour]
+    MONTHS, HOURS = [int(x) for x in z["months"]], [int(x) for x in z["hours"]]
 
     # ---------------- sample
     su = pd.read_parquet(RD / "od_summary_2026.parquet")
@@ -190,16 +194,17 @@ def main():
         shared = np.where((b[:-1] == a[1:]) | (b[:-1] == b[1:]), b[:-1], a[:-1])
         return int((deg[shared] >= 3).sum())
 
-    def lw(vals, e):
-        x, l = vals[e], L[e]
-        ok = ~np.isnan(x)
-        return float((x[ok] * l[ok]).sum() / l[ok].sum()) if ok.sum() and l[ok].sum() > 0 else np.nan
-
     al["offstreet_share"] = [L[e][offst[e]].sum() / max(L[e].sum(), 1) for e in al.edges]
     al["minor_share"] = [L[e][minor[e]].sum() / max(L[e].sum(), 1) for e in al.edges]
     al["xing_per_km"] = [xings(e) / max(L[e].sum() / 1000, 0.05) for e in al.edges]
-    al["canopy"] = [lw(can, e) for e in al.edges]
-    al["canopy"] = al.canopy.fillna(al.canopy.median())
+    tree_mh = np.full((len(al), len(MONTHS), len(HOURS)), np.nan, np.float32)
+    for i, e in enumerate(al.edges.values):
+        l = L[e][:, None, None]
+        tt = TREE[e]
+        ok = ~np.isnan(tt)
+        den = (l * ok).sum(0)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            tree_mh[i] = np.where(den > 0, np.nansum(np.nan_to_num(tt) * l, 0) / den, np.nan)
     al["len_km"] = al.len_m / 1000
     print(f"{len(al):,} alternatives scored; {time.time() - t0:.0f}s", flush=True)
 
@@ -207,7 +212,7 @@ def main():
     ob = ob.merge(obs_alts[["o", "d", "cluster"]].drop_duplicates(), on=["o", "d", "cluster"])
     obs_aid = dict(zip(zip(al.o, al.d, al.cluster), al.aid))
     by_od = {k: g for k, g in al.groupby(["o", "d"], sort=False)}
-    ob["day"] = ob.hour.isin(HOURS)
+    ob["day"] = ob.hour.isin(HOURS) & ob.month.isin(MONTHS)
     ob["hot"] = (ob.temp >= HOT_C).astype(float)
     ob = ob.reset_index(drop=True)
 
@@ -245,9 +250,16 @@ def main():
             lnps[s0:s0 + len(a)] = cache[key]
         o = ob.loc[ks]
         X = pd.DataFrame({c: al[c].values[aid] for c in ["len_km", "fac_share", "art_nofac_share", "offstreet_share",
-                                                         "minor_share", "xing_per_km", "canopy"]})
+                                                         "minor_share", "xing_per_km"]})
         X["ln_ps"] = lnps
-        X["canopy_hot"] = X.canopy * o.hot.values
+        mi = {m: i for i, m in enumerate(MONTHS)}
+        hi = {h: i for i, h in enumerate(HOURS)}
+        mm = o.month.map(mi).fillna(-1).astype(int).values
+        hh = o.hour.map(hi).fillna(-1).astype(int).values
+        okt = (mm >= 0) & (hh >= 0)
+        X["tree_t"] = np.where(okt, tree_mh[aid, np.maximum(mm, 0), np.maximum(hh, 0)], np.nan)
+        X["tree_t"] = X["tree_t"].fillna(X["tree_t"].median())      # night choices are dropped in estimation
+        X["tree_t_hot"] = X.tree_t * o.hot.values
         return X, off, chosen, o.user_hash.values[off[:-1]], o.day.values[off[:-1]], ks[off[:-1]]
 
     def fit(X, off, chosen, users, keep, cols):
@@ -321,10 +333,9 @@ def main():
                      "converged": bool(res.success)}
 
     BASE = ["len_km", "fac_share", "art_nofac_share", "offstreet_share", "minor_share", "xing_per_km"]
-    MODELS = {"M1": (BASE + ["ln_ps"], False),
-              "M2": (BASE + ["canopy", "ln_ps"], False),
-              "M3": (BASE + ["canopy", "canopy_hot", "ln_ps"], False),
-              "M4": (BASE + ["canopy", "canopy_hot", "ln_ps"], True)}
+    MODELS = {"M1": (BASE + ["ln_ps"], True),
+              "M2": (BASE + ["tree_t", "ln_ps"], True),
+              "M3": (BASE + ["tree_t", "tree_t_hot", "ln_ps"], True)}
     tabs, summ = [], {"hot_c": HOT_C, "penalty": PENALTY, "n_penalty": N_PEN, "same": SAME, "designs": {},
                       "sample": {"ods": int(len(sel)), "obs": int(len(ob)), "riders": int(ob.user_hash.nunique()),
                                  "indego_trips": int(sel.indego_trips.sum()), "day_share": float(ob.day.mean()),
@@ -347,7 +358,7 @@ def main():
     isch = np.zeros(len(X), bool)
     isch[chosen] = True
     summ["chosen_vs_other"] = {c: [float(X[c][isch].mean()), float(X[c][~isch].mean())]
-                               for c in ["len_km", "fac_share", "art_nofac_share", "canopy"]}
+                               for c in ["len_km", "fac_share", "art_nofac_share", "tree_t"]}
     summ["alt_kinds"] = al.kind.value_counts().to_dict()
     # how often the generator (shortest + link penalty) reproduces the rider's own corridor (>= 80% overlap)
     gen_ov = {}
@@ -360,8 +371,11 @@ def main():
     print("generator reproduces own corridor:", summ["generator_coverage"], flush=True)
     (OUT / "rq2_summary.json").write_text(json.dumps(summ, indent=1, default=float))
     keep_cols = ["aid", "o", "d", "kind", "cluster", "riders", "it", "edges", "len_m", "fac_share",
-                 "art_nofac_share", "offstreet_share", "minor_share", "xing_per_km", "canopy"]
+                 "art_nofac_share", "offstreet_share", "minor_share", "xing_per_km"]
     a2 = al[keep_cols].copy()
+    jul = tree_mh[:, MONTHS.index(7), :]
+    a2["tree_jul"] = list(jul)                                   # July 15, 07:30-19:30
+    a2["tree_day"] = np.nanmean(jul, axis=1)
     a2["ov_n"] = al.ov.map(len)
     a2.to_parquet(TH / "rq2_alts.parquet", index=False)
     print(f"done {time.time() - t0:.0f}s", flush=True)
