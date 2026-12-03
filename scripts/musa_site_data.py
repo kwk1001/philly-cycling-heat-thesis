@@ -187,7 +187,6 @@ pil["rq1"] = {"summary": {k: v for k, v in json.loads((P / "rq1_summary.json").r
 s2 = json.loads((P / "rq2_summary.json").read_text(encoding="utf-8"))
 pil["rq2"] = {"summary": s2, "coef": pd.read_csv(P / "rq2_coefficients.csv").to_dict("records")}
 pil["rq3"] = json.loads((P / "rq3_summary.json").read_text(encoding="utf-8"))
-pil["sun"] = pd.read_csv(P / "sun_positions.csv").round(2).to_dict("records")
 
 TH = ROOT / "data" / "reference" / "thermal"
 r3 = pd.read_parquet(TH / "rq3_edges.parquet")
@@ -205,25 +204,24 @@ ok = r3.canopy10.notna() & (r3.trip_km > 0)
 pil["can_trip"] = float(np.average(r3.canopy10[ok], weights=r3.trip_km[ok]))
 dump("pilots.json", pil)
 
-# ---------------------------------------------------------------- layers.json (canopy, shade, RQ3 edges, RQ2 sets)
+# ---------------------------------------------------------------- layers.json (canopy, RQ3 edges, RQ2 choice set example)
 BB = (-75.215, 39.925, -75.135, 39.985)
 inbb = np.array([BB[1] <= e[0] <= BB[3] and BB[0] <= e[1] <= BB[2] for e in E])
 z = r3[inbb[r3.edge_id.values] & r3.canopy10.notna()].copy()
 top_link = set(r3.sort_values("prio_link", ascending=False).head(600).edge_id.tolist())
 z["link"] = z.edge_id.isin(top_link) & (z.prio_link > 0)
-rows = [[int(r.edge_id), int(round(r.canopy10 * 100)), round(float(r.trip_km), 1), round(float(r.sun_km_hot), 2),
-         int(round(r.shade_jul1530 * 100)), bool(r.picked_shade), bool(r.link)] for r in z.itertuples()]
+rows = [[int(r.edge_id), int(round(r.canopy10 * 100)), round(float(r.unshaded_hot_km), 2),
+         bool(r.picked_plant), bool(r.link)] for r in z.itertuples()]
 edges = {}
 use(z.edge_id.tolist())
 
 al = pd.read_parquet(TH / "rq2_alts.parquet")
-al["sh"] = al.shade_jul.map(lambda a: [None if np.isnan(x) else round(float(x), 3) for x in a])
 
 
 def alt_rec(r):
     show = r.kind != "observed" or r.riders >= 3
     return {"kind": r.kind, "it": int(r.it), "n": int(r.riders), "dup": bool(r.ov_n > 0), "len": round(r.len_m), "fac": round(r.fac_share, 3),
-            "can": round(r.canopy, 3), "shade": r.sh, "sh1530": r.sh[8],
+            "can": round(r.canopy, 3),
             "e": use([int(x) for x in r.edges]) if show else None}
 
 
@@ -232,7 +230,7 @@ cand = al.groupby(["o", "d"]).agg(n=("aid", "size"), obs=("kind", lambda k: (k =
 cand = cand[(cand.n >= 3) & (cand.obs >= 1)].merge(su, on=["o", "d"]).sort_values("indego_trips", ascending=False)
 stx = {s[0]: [s[1], s[2]] for s in D["stations"]}
 inbb_st = {k for k, (la, lo) in stx.items() if BB[1] <= la <= BB[3] and BB[0] <= lo <= BB[2]}
-cand = cand[cand.o.isin(inbb_st) & cand.d.isin(inbb_st)].head(60)
+cand = cand[cand.o.isin(inbb_st) & cand.d.isin(inbb_st)].head(0)   # the choice-set explorer is no longer shown
 sets = []
 for o, d in zip(cand.o, cand.d):
     g = al[(al.o == o) & (al.d == d)].sort_values(["kind", "riders"], ascending=[False, False])
@@ -243,6 +241,6 @@ g = pd.concat([g[g.kind == "observed"].sort_values("riders", ascending=False), g
 gen = {"o": "3475", "d": "3051", "alts": [alt_rec(r) for r in g.itertuples()]} if len(g) else None
 used_st = {x for s_ in sets for x in (s_["o"], s_["d"])} | {"3475", "3051"}
 dump("layers.json", {"edges": {str(k): v for k, v in edges.items()},
-                     "cols": ["edge_id", "canopy", "trip_km", "sun_hot", "shade1530", "picked", "link"], "rows": rows,
+                     "cols": ["edge_id", "canopy", "unshaded_hot", "picked", "link"], "rows": rows,
                      "sets": sets, "gen": gen,
                      "stations": {k: [*stx[k], names.get(k, k)] for k in used_st if k in stx}})

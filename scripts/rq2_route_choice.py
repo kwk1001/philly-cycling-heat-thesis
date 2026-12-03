@@ -18,11 +18,9 @@ Choice-set designs
   standard   the rider's own corridor + generated paths that do not overlap it   (one set per rider)
   observed   observed corridors only (ODs with >= 2 corridors)
 Attributes  length (km); in the riding direction: facility share, arterial-without-facility share;
-            off-street path share; minor-street share; intersections per km; tree canopy within 10 m;
-            time-specific shade at the departure hour (thermal_shadow.py): building shadow, and
-            shade = building shadow or canopy; path size ln PS_i = ln sum_a (l_a / L_i) / N_a.
-Models      M1 base (no shade)   M2 + canopy   M3 daytime (07-19) + shade(t)
-            M4 M3 + shade(t) x hot   M5 daytime + canopy + building shadow(t) + both x hot
+            off-street path share; minor-street share; intersections per km; tree canopy within 10 m
+            (thermal_canopy.py); path size ln PS_i = ln sum_a (l_a / L_i) / N_a.
+Models      M1 base (no canopy)   M2 + canopy   M3 + canopy + canopy x hot   M4 = M3 on daytime choices (07-19)
             hot = KPHL air temperature >= 30 C in the departure hour.
             Conditional logit, maximum likelihood, rider-clustered sandwich SEs, WTP by the delta method.
 Outputs     result/09_musa_pilots/tables/rq2_*.csv|json ; data/reference/thermal/rq2_alts.parquet
@@ -129,9 +127,7 @@ def main():
     fac = pd.read_parquet(ROOT / f"data/reference/bike_facility/{NET_NAME}/edge_facility.parquet").set_index("edge_id").loc[np.arange(len(ed))]
     L = ed.length_m.values
     can = pd.read_parquet(TH / "edge_canopy.parquet").set_index("edge_id").canopy10.reindex(np.arange(len(ed))).values
-    sh = np.load(TH / "edge_shade.npz")
-    SH, BS = sh["shade"].astype(np.float32), sh["bshadow"].astype(np.float32)   # [edge, month, hour]
-    MONTHS, HOURS = [int(x) for x in sh["months"]], [int(x) for x in sh["hours"]]
+    HOURS = list(range(7, 20))
 
     # ---------------- sample
     su = pd.read_parquet(RD / "od_summary_2026.parquet")
@@ -204,16 +200,6 @@ def main():
     al["xing_per_km"] = [xings(e) / max(L[e].sum() / 1000, 0.05) for e in al.edges]
     al["canopy"] = [lw(can, e) for e in al.edges]
     al["canopy"] = al.canopy.fillna(al.canopy.median())
-    shade_mh = np.full((len(al), len(MONTHS), len(HOURS)), np.nan, np.float32)
-    bsh_mh = np.full_like(shade_mh, np.nan)
-    for i, e in enumerate(al.edges.values):
-        l = L[e][:, None, None]
-        s, b = SH[e], BS[e]
-        ok = ~np.isnan(s)
-        den = (l * ok).sum(0)
-        with np.errstate(invalid="ignore", divide="ignore"):
-            shade_mh[i] = np.where(den > 0, np.nansum(s * l, 0) / den, np.nan)
-            bsh_mh[i] = np.where(den > 0, np.nansum(b * l, 0) / den, np.nan)
     al["len_km"] = al.len_m / 1000
     print(f"{len(al):,} alternatives scored; {time.time() - t0:.0f}s", flush=True)
 
@@ -221,9 +207,7 @@ def main():
     ob = ob.merge(obs_alts[["o", "d", "cluster"]].drop_duplicates(), on=["o", "d", "cluster"])
     obs_aid = dict(zip(zip(al.o, al.d, al.cluster), al.aid))
     by_od = {k: g for k, g in al.groupby(["o", "d"], sort=False)}
-    mi = {m: i for i, m in enumerate(MONTHS)}
-    hi = {h: i for i, h in enumerate(HOURS)}
-    ob["day"] = ob.hour.isin(HOURS) & ob.month.isin(MONTHS)
+    ob["day"] = ob.hour.isin(HOURS)
     ob["hot"] = (ob.temp >= HOT_C).astype(float)
     ob = ob.reset_index(drop=True)
 
@@ -263,17 +247,7 @@ def main():
         X = pd.DataFrame({c: al[c].values[aid] for c in ["len_km", "fac_share", "art_nofac_share", "offstreet_share",
                                                          "minor_share", "xing_per_km", "canopy"]})
         X["ln_ps"] = lnps
-        mm = o.month.map(mi).fillna(-1).astype(int).values
-        hh = o.hour.map(hi).fillna(-1).astype(int).values
-        okt = (mm >= 0) & (hh >= 0)
-        X["shade_t"] = np.where(okt, shade_mh[aid, np.maximum(mm, 0), np.maximum(hh, 0)], np.nan)
-        X["bshadow_t"] = np.where(okt, bsh_mh[aid, np.maximum(mm, 0), np.maximum(hh, 0)], np.nan)
-        for c in ("shade_t", "bshadow_t"):
-            X[c] = X[c].fillna(X[c].median())
-        hot = o.hot.values
-        X["shade_t_hot"] = X.shade_t * hot
-        X["bshadow_t_hot"] = X.bshadow_t * hot
-        X["canopy_hot"] = X.canopy * hot
+        X["canopy_hot"] = X.canopy * o.hot.values
         return X, off, chosen, o.user_hash.values[off[:-1]], o.day.values[off[:-1]], ks[off[:-1]]
 
     def fit(X, off, chosen, users, keep, cols):
@@ -349,9 +323,8 @@ def main():
     BASE = ["len_km", "fac_share", "art_nofac_share", "offstreet_share", "minor_share", "xing_per_km"]
     MODELS = {"M1": (BASE + ["ln_ps"], False),
               "M2": (BASE + ["canopy", "ln_ps"], False),
-              "M3": (BASE + ["shade_t", "ln_ps"], True),
-              "M4": (BASE + ["shade_t", "shade_t_hot", "ln_ps"], True),
-              "M5": (BASE + ["canopy", "bshadow_t", "canopy_hot", "bshadow_t_hot", "ln_ps"], True)}
+              "M3": (BASE + ["canopy", "canopy_hot", "ln_ps"], False),
+              "M4": (BASE + ["canopy", "canopy_hot", "ln_ps"], True)}
     tabs, summ = [], {"hot_c": HOT_C, "penalty": PENALTY, "n_penalty": N_PEN, "same": SAME, "designs": {},
                       "sample": {"ods": int(len(sel)), "obs": int(len(ob)), "riders": int(ob.user_hash.nunique()),
                                  "indego_trips": int(sel.indego_trips.sum()), "day_share": float(ob.day.mean()),
@@ -374,7 +347,7 @@ def main():
     isch = np.zeros(len(X), bool)
     isch[chosen] = True
     summ["chosen_vs_other"] = {c: [float(X[c][isch].mean()), float(X[c][~isch].mean())]
-                               for c in ["len_km", "fac_share", "art_nofac_share", "canopy", "shade_t", "bshadow_t"]}
+                               for c in ["len_km", "fac_share", "art_nofac_share", "canopy"]}
     summ["alt_kinds"] = al.kind.value_counts().to_dict()
     # how often the generator (shortest + link penalty) reproduces the rider's own corridor (>= 80% overlap)
     gen_ov = {}
@@ -390,7 +363,6 @@ def main():
                  "art_nofac_share", "offstreet_share", "minor_share", "xing_per_km", "canopy"]
     a2 = al[keep_cols].copy()
     a2["ov_n"] = al.ov.map(len)
-    a2["shade_jul"] = list(shade_mh[:, MONTHS.index(7), :])
     a2.to_parquet(TH / "rq2_alts.parquet", index=False)
     print(f"done {time.time() - t0:.0f}s", flush=True)
 

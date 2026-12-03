@@ -1,21 +1,20 @@
-"""RQ3: where would shade or facility improvements reduce sun exposure on existing Indego trips (summer 2026)?
+"""RQ3: where would street trees or bike lanes add tree shade to existing Indego trips (summer 2026)?
 
 Route assignment (fixed routes, no behavioural response)
   ODs with >= 3 RWGPS riders: Indego trips split over observed routes by rider share (v6_a75 route sets).
   Other ODs (straight line >= 500 m): station-to-station shortest legal path.  Shorter ODs are left out.
-Time-specific exposure
-  Each Indego trip keeps its departure month and hour. Daytime trips (07:00-19:59) take the edge shade of that
-  month and hour (thermal_shadow.py: building shadow or canopy). Sun-exposed trip-km = trips x length x (1 - shade).
-  Hot = KPHL air temperature >= 30 C in the departure hour.
-A  Shade a corridor riders already use
-   priority = sun-exposed trip-km on hot daytime hours, street edges only. Scenario: on the top SHADE_KM km,
-   street trees bring canopy to SHADE_TARGET: shade' = max(shade, b + (1 - b) * SHADE_TARGET), b = building shadow.
-B  Make a shadier route practical
-   For each OD, the shade-seeking legal path for a July 15:30 departure (weight = length x (1 + 1.5 (1 - shade))).
-   It is a shadier option when its 15:30 shade is >= 10 pp above the assigned route and it is <= 15% longer.
-   Candidate links = its street edges (not paths, footways or service lanes) without a facility in the riding
-   direction, weighted by the OD's daytime trips.
-Outputs result/09_musa_pilots/tables/rq3_*.csv|json ; data/reference/thermal/rq3_edges.parquet
+Exposure
+  Tree canopy within 10 m of each edge (thermal_canopy.py). Unshaded trip-km = trips x length x (1 - canopy).
+  Hot = KPHL air temperature >= 30 C in the departure hour; priorities use hot-hour trips only.
+A  Plant trees on streets riders already use
+   priority = unshaded trip-km on hot hours, street edges only. Scenario: canopy on the top PLANT_KM km rises
+   to CANOPY_TARGET (edges already above it are unchanged).
+B  Make a more shaded route practical
+   For each OD, the canopy-seeking legal path (weight = length x (1 + 1.5 (1 - canopy))). It is a more shaded
+   option when its canopy is >= 10 pp above the assigned route and it is <= 15% longer.
+   Candidate links = its street edges (not paths, footways or service lanes) without a bike facility in the
+   riding direction, weighted by the OD's hot-hour trips.
+Outputs result/09_musa_pilots/tables/rq3_summary.json ; data/reference/thermal/rq3_edges.parquet
 
     python scripts/rq3_interventions.py
 """
@@ -39,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RD = RWGPS_DIR / "routes/v6_a75"
 TH = ROOT / "data/reference/thermal"
 OUT = ROOT / "result/09_musa_pilots/tables"
-SHADE_KM, SHADE_TARGET = 20.0, 0.40
+PLANT_KM, CANOPY_TARGET = 20.0, 0.40
 HOT_C = 30.0
 NOT_HOME = {"footway", "service", "pedestrian", "track", "path"}
 OFFSTREET = {"footway", "path", "pedestrian", "track", "cycleway"}
@@ -50,32 +49,27 @@ def main():
     bdir = bike_dir(ed)
     fac = pd.read_parquet(ROOT / f"data/reference/bike_facility/{NET_NAME}/edge_facility.parquet").set_index("edge_id").loc[np.arange(len(ed))]
     can = pd.read_parquet(TH / "edge_canopy.parquet").set_index("edge_id").canopy10.reindex(np.arange(len(ed))).values
-    z = np.load(TH / "edge_shade.npz")
-    SH, BS = z["shade"].astype(np.float32), z["bshadow"].astype(np.float32)
-    MONTHS, HOURS = [int(x) for x in z["months"]], [int(x) for x in z["hours"]]
-    mi, hi = {m: i for i, m in enumerate(MONTHS)}, {h: i for i, h in enumerate(HOURS)}
-    has = ~np.isnan(SH[:, 0, 0])
-    SH0, BS0 = np.nan_to_num(SH), np.nan_to_num(BS)
+    has = ~np.isnan(can)
+    can0 = np.nan_to_num(can)
     L = ed.length_m.values
     u, v = ed.u.values, ed.v.values
     nn = int(max(u.max(), v.max())) + 1
+    n = len(ed)
 
-    # ---------------- Indego trips by OD x month x hour, and hot hours
+    # ---------------- Indego trips by OD and hot / not hot
     pf = pq.ParquetFile(ROOT / "data/indego/trips.parquet")
     parts = []
     for b in pf.iter_batches(columns=["start_time_local", "start_station_id", "end_station_id", "eligible_flow", "year", "flag_same_station"],
                              batch_size=500_000):
         d = b.to_pandas()
-        d = d[d.eligible_flow & ~d.flag_same_station & (d.year == 2026)]
-        d = d[d.start_time_local.dt.month.isin(MONTHS)]
+        d = d[d.eligible_flow & ~d.flag_same_station & (d.year == 2026) & d.start_time_local.dt.month.isin([6, 7, 8])]
         parts.append(d)
     d = pd.concat(parts)
-    d["h"] = d.start_time_local.dt.floor("h")
     wx = pd.read_csv(OUT / "rq1_hourly_panel.csv", parse_dates=["hour_local"]).set_index("hour_local").t
-    d["hot"] = (wx.reindex(d.h).values >= HOT_C)
-    d["month"], d["hour"] = d.start_time_local.dt.month, d.start_time_local.dt.hour
-    T = (d.groupby([d.start_station_id.astype(str).rename("o"), d.end_station_id.astype(str).rename("d"), "month", "hour", "hot"])
-           .size().rename("n").reset_index())
+    d["hot"] = wx.reindex(d.start_time_local.dt.floor("h")).values >= HOT_C
+    T = (d.groupby([d.start_station_id.astype(str).rename("o"), d.end_station_id.astype(str).rename("d")])
+           .agg(n=("hot", "size"), hot=("hot", "sum")).reset_index())
+    Tg = T.set_index(["o", "d"])
 
     # ---------------- route assignment
     su = pd.read_parquet(RD / "od_summary_2026.parquet", columns=["o", "d", "sl", "n_users", "indego_trips"])
@@ -84,7 +78,7 @@ def main():
     routes = pd.read_parquet(RD / "routes_2026.parquet", columns=["route_id", "edges"]).set_index("route_id").edges
     shortest = pd.read_parquet(RD / "shortest_2026.parquet").set_index(["o", "d"]).sp_edges
     cov = su[su.n_users >= 3]
-    assign = []            # (o, d, share, edges, source)
+    assign = []
     for (o, dd), g in orr.merge(cov[["o", "d"]], on=["o", "d"]).groupby(["o", "d"], sort=False):
         for rid, s in zip(g.route_id, g.share):
             e = np.asarray(routes[rid], dtype=np.int64)
@@ -94,78 +88,43 @@ def main():
         if e is not None and len(e):
             assign.append((o, dd, 1.0, np.asarray(e, dtype=np.int64), "shortest"))
     A = pd.DataFrame(assign, columns=["o", "d", "share", "edges", "src"])
-    Tg = {k: g for k, g in T.groupby(["o", "d"], sort=False)}
 
-    n = len(ed)
-    load = np.zeros(n)                 # all trip-km
-    sun_km = np.zeros(n)               # daytime sun-exposed trip-km
-    sun_hot = np.zeros(n)              # hot-hour daytime sun-exposed trip-km
-    day_km = np.zeros(n)
-    hot_km = np.zeros(n)
-    hour_tot = np.zeros(len(HOURS))
-    hour_sh = np.zeros(len(HOURS))
-    trips_total = trips_obs = 0.0
+    load = np.zeros(n)      # all trip-km
+    hot_km = np.zeros(n)    # hot-hour trip-km
+    trips_total = trips_obs = trips_hot = 0.0
     for o, dd, s, e, src in A.itertuples(index=False):
-        g = Tg.get((o, dd))
-        if g is None or len(e) == 0:
+        if (o, dd) not in Tg.index or len(e) == 0:
             continue
-        tot = g.n.sum() * s
-        trips_total += tot
-        trips_obs += tot if src == "observed" else 0
-        np.add.at(load, e, tot * L[e] / 1000)
-        dg = g[g.hour.isin(HOURS)]
-        for m_, h_, hot_, nn_ in zip(dg.month, dg.hour, dg.hot, dg.n):
-            w = nn_ * s
-            sh = SH0[e, mi[m_], hi[h_]]
-            ex = w * L[e] * (1 - sh) / 1000
-            np.add.at(sun_km, e, ex)
-            np.add.at(day_km, e, w * L[e] / 1000)
-            if hot_:
-                np.add.at(sun_hot, e, ex)
-                np.add.at(hot_km, e, w * L[e] / 1000)
-            ok = has[e]
-            hour_tot[hi[h_]] += w * L[e][ok].sum()
-            hour_sh[hi[h_]] += w * (L[e][ok] * sh[ok]).sum()
-    base_day = 1 - sun_km[has].sum() / day_km[has].sum()
-    base_hot = 1 - sun_hot[has].sum() / max(hot_km[has].sum(), 1e-9)
-    print(f"trips {trips_total:,.0f} (observed routes {trips_obs / trips_total:.1%}); daytime shaded share {base_day:.3f}; hot {base_hot:.3f}")
+        nt, nh = Tg.loc[(o, dd)]
+        trips_total += nt * s
+        trips_hot += nh * s
+        trips_obs += nt * s if src == "observed" else 0
+        np.add.at(load, e, nt * s * L[e] / 1000)
+        np.add.at(hot_km, e, nh * s * L[e] / 1000)
+    unshaded_hot = hot_km * (1 - can0)
+    canopy_all = (load * can0)[has].sum() / load[has].sum()
+    canopy_hot = (hot_km * can0)[has].sum() / hot_km[has].sum()
+    print(f"trips {trips_total:,.0f} (observed routes {trips_obs / trips_total:.1%}, hot {trips_hot / trips_total:.1%}); "
+          f"trip-km-weighted canopy {canopy_all:.3f}, hot {canopy_hot:.3f}")
 
     # ---------------- A
     street = ~ed.highway.isin(OFFSTREET).values
-    prio = np.where(street & has, sun_hot, 0)
+    prio = np.where(street & has, unshaded_hot, 0)
     order = np.argsort(-prio)
-    pick = order[np.cumsum(L[order]) / 1000 <= SHADE_KM]
+    pick = order[np.cumsum(L[order]) / 1000 <= PLANT_KM]
     picked = np.zeros(n, bool)
     picked[pick] = True
-    # recompute hot-hour shaded share with the scenario (exact, per trip and hour)
-    gain_hot = gain_day = 0.0
-    touch = 0.0
-    for o, dd, s, e, src in A.itertuples(index=False):
-        if not picked[e].any():
-            continue
-        g = Tg.get((o, dd))
-        if g is None:
-            continue
-        touch += g.n.sum() * s
-        ep = e[picked[e]]
-        dg = g[g.hour.isin(HOURS)]
-        for m_, h_, hot_, nn_ in zip(dg.month, dg.hour, dg.hot, dg.n):
-            sh = SH0[ep, mi[m_], hi[h_]]
-            b = BS0[ep, mi[m_], hi[h_]]
-            new = np.maximum(sh, b + (1 - b) * SHADE_TARGET)
-            dk = nn_ * s * (L[ep] * (new - sh)).sum() / 1000
-            gain_day += dk
-            if hot_:
-                gain_hot += dk
-    after_day = base_day + gain_day / day_km[has].sum()
-    after_hot = base_hot + gain_hot / max(hot_km[has].sum(), 1e-9)
+    new = can0.copy()
+    new[pick] = np.maximum(new[pick], CANOPY_TARGET)
+    canopy_hot_after = (hot_km * new)[has].sum() / hot_km[has].sum()
+    touch = sum(Tg.loc[(o, dd)].n * s for o, dd, s, e, src in A.itertuples(index=False)
+                if (o, dd) in Tg.index and len(e) and picked[e].any())
 
-    # ---------------- B: shade-seeking paths for a July 15:30 departure
-    s1530 = SH0[:, mi[7], hi[15]]
+    # ---------------- B
     fw, bw = bdir >= 0, bdir <= 0
     Ar = pd.DataFrame({"a": np.r_[u[fw], v[bw]], "b": np.r_[v[fw], u[bw]], "e": np.r_[np.flatnonzero(fw), np.flatnonzero(bw)]})
     Ar = Ar[Ar.a != Ar.b]
-    Ar["w"] = L[Ar.e] * (1 + 1.5 * (1 - s1530[Ar.e]))
+    Ar["w"] = L[Ar.e] * (1 + 1.5 * (1 - can0[Ar.e]))
     Ar = Ar.sort_values("w").drop_duplicates(["a", "b"])
     Gm = csr_matrix((Ar.w.values, (Ar.a.values, Ar.b.values)), shape=(nn, nn))
     pe = dict(zip(zip(Ar.a.values.tolist(), Ar.b.values.tolist()), Ar.e.values.tolist()))
@@ -181,13 +140,13 @@ def main():
     cand = np.flatnonzero(sn)
     home = dict(zip(st.station_id, cand[cKDTree(np.c_[x[cand], y[cand]]).query(st[["x", "y"]].values)[1]]))
     main_route = A.sort_values("share", ascending=False).drop_duplicates(["o", "d"])
-    daytrips = T[T.hour.isin(HOURS)].groupby(["o", "d"]).n.sum()
-    main_route = main_route.assign(t=daytrips.reindex(pd.MultiIndex.from_frame(main_route[["o", "d"]])).fillna(0).values)
-    main_route = main_route[(main_route.t > 0) & main_route.o.isin(home) & main_route.d.isin(home)]
+    main_route = main_route[main_route.o.isin(home) & main_route.d.isin(home)]
+    main_route = main_route.merge(T[["o", "d", "hot"]], on=["o", "d"])
+    main_route = main_route[main_route.hot > 0]
     res = []
     for o, g in main_route.groupby("o"):
         D, P = dijkstra(Gm, indices=home[o], return_predecessors=True, limit=30000)
-        for dd, t, e in zip(g.d, g.t, g.edges):
+        for dd, t, e in zip(g.d, g.hot, g.edges):
             tn = home[dd]
             if not np.isfinite(D[tn]):
                 continue
@@ -198,12 +157,12 @@ def main():
                 k = p
             res.append((o, dd, t, e, np.array(out[::-1], dtype=np.int64)))
     cp = pd.DataFrame(res, columns=["o", "d", "t", "e", "ce"])
-    lw = lambda e: (s1530[e] * L[e]).sum() / max(L[e].sum(), 1)
-    cp["sh_main"] = [lw(e) for e in cp.e]
-    cp["sh_cool"] = [lw(e) for e in cp.ce]
+    lw = lambda e: (can0[e] * L[e]).sum() / max(L[e].sum(), 1)
+    cp["can_main"] = [lw(e) for e in cp.e]
+    cp["can_cool"] = [lw(e) for e in cp.ce]
     cp["len_main"] = [L[e].sum() for e in cp.e]
     cp["len_cool"] = [L[e].sum() for e in cp.ce]
-    cp["shadier"] = (cp.sh_cool >= cp.sh_main + 0.10) & (cp.len_cool <= 1.15 * cp.len_main)
+    cp["shadier"] = (cp.can_cool >= cp.can_main + 0.10) & (cp.len_cool <= 1.15 * cp.len_main)
     sh_ = cp[cp.shadier].reset_index(drop=True)
     fs = score(list(sh_.ce.values), sh_[["o", "d"]], ed, fac, bdir)
     fm = score(list(sh_.e.values), sh_[["o", "d"]], ed, fac, bdir)
@@ -214,41 +173,36 @@ def main():
         on = np.where(dd_ > 0, fac.fac_fwd.values[e], np.where(dd_ < 0, fac.fac_bwd.values[e], fac.fac_fwd.values[e] | fac.fac_bwd.values[e]))
         np.add.at(gap, e[~on & linkable[e]], t)
 
-    out = pd.DataFrame({"edge_id": ed.edge_id.values, "trip_km": load, "sun_km_day": sun_km, "sun_km_hot": sun_hot,
-                        "shade_jul1530": s1530, "bshadow_jul1530": BS0[:, mi[7], hi[15]], "canopy10": can,
-                        "picked_shade": picked, "prio_link": gap, "name": ed.name.values, "highway": ed.highway.values,
-                        "length_m": L})
+    out = pd.DataFrame({"edge_id": ed.edge_id.values, "trip_km": load, "hot_km": hot_km, "unshaded_hot_km": unshaded_hot,
+                        "canopy10": can, "prio_plant": np.where(picked, prio, 0), "picked_plant": picked, "prio_link": gap, "name": ed.name.values,
+                        "highway": ed.highway.values, "length_m": L})
     out.to_parquet(TH / "rq3_edges.parquet", index=False)
 
     def top_streets(col, n_=8):
         t = out[out[col] > 0].copy()
         t["street"] = t.name.fillna("(unnamed)")
-        g = t.groupby("street").agg(score=(col, "sum"), km=("length_m", lambda s: s.sum() / 1000),
-                                    shade=("shade_jul1530", "mean")).sort_values("score", ascending=False)
+        g = t.groupby("street").agg(score=(col, "sum"), km=("length_m", lambda s_: s_.sum() / 1000),
+                                    canopy=("canopy10", "mean")).sort_values("score", ascending=False)
         return g.head(n_).round(3).reset_index().to_dict("records")
 
-    tp = out[picked]
     summ = {
         "trips_total": float(trips_total), "share_observed_routes": float(trips_obs / trips_total),
-        "daytime_trip_share": float(T[T.hour.isin(HOURS)].n.sum() / T.n.sum()),
-        "hot_trip_share": float(T[T.hot].n.sum() / T.n.sum()),
-        "shaded_day": float(base_day), "shaded_hot": float(base_hot),
-        "hour_profile": {"hour": HOURS, "shaded": (hour_sh / np.maximum(hour_tot, 1)).round(4).tolist(),
-                         "trip_km": (hour_tot / 1000).round(0).tolist()},
-        "A": {"km": SHADE_KM, "target": SHADE_TARGET, "edges": int(len(pick)), "shaded_day_after": float(after_day),
-              "shaded_hot_after": float(after_hot), "share_hot_sun_km_on_picked": float(sun_hot[pick].sum() / sun_hot.sum()),
+        "hot_trip_share": float(trips_hot / trips_total),
+        "canopy_trip_km": float(canopy_all), "canopy_hot_trip_km": float(canopy_hot),
+        "A": {"km": PLANT_KM, "target": CANOPY_TARGET, "edges": int(len(pick)), "canopy_hot_after": float(canopy_hot_after),
+              "share_unshaded_hot_on_picked": float(unshaded_hot[pick].sum() / unshaded_hot.sum()),
               "trips_touching": float(touch), "share_trips_touching": float(touch / trips_total),
-              "mean_shade_picked_1530": float(tp.shade_jul1530.mean()), "top_streets": top_streets("sun_km_hot")},
-        "B": {"ods_checked": int(len(cp)), "ods_shadier": int(len(sh_)), "daytrips_shadier": float(sh_.t.sum()),
-              "share_daytrips_shadier": float(sh_.t.sum() / cp.t.sum()),
-              "shade_gain_median": float((sh_.sh_cool - sh_.sh_main).median()),
+              "mean_canopy_picked_before": float(can0[pick].mean()), "top_streets": top_streets("prio_plant")},
+        "B": {"ods_checked": int(len(cp)), "ods_shadier": int(len(sh_)), "hot_trips_shadier": float(sh_.t.sum()),
+              "share_hot_trips_shadier": float(sh_.t.sum() / cp.t.sum()),
+              "canopy_gain_median": float((sh_.can_cool - sh_.can_main).median()),
               "len_ratio_median": float((sh_.len_cool / sh_.len_main).median()),
               "fac_main_mean": float(np.average(fm.fac_share.fillna(0), weights=sh_.t)),
               "fac_cool_mean": float(np.average(fs.fac_share.fillna(0), weights=sh_.t)),
               "top_streets": top_streets("prio_link")},
     }
     (OUT / "rq3_summary.json").write_text(json.dumps(summ, indent=1, default=float))
-    print(json.dumps({k: v for k, v in summ.items() if k != "hour_profile"}, indent=1, default=float))
+    print(json.dumps({k: v for k, v in summ.items()}, indent=1, default=float))
 
 
 if __name__ == "__main__":

@@ -1,175 +1,126 @@
 {
  "trips_total": 479286.00000001915,
  "share_observed_routes": 0.33083378191729534,
- "daytime_trip_share": 0.7767064412706512,
- "hot_trip_share": 0.2521583310093572,
- "shaded_day": 0.44269180334501057,
- "shaded_hot": 0.403016005246729,
- "hour_profile": {
-  "hour": [
-   7,
-   8,
-   9,
-   10,
-   11,
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18,
-   19
-  ],
-  "shaded": [
-   0.7249,
-   0.5334,
-   0.3802,
-   0.3355,
-   0.2996,
-   0.2558,
-   0.2236,
-   0.2962,
-   0.3663,
-   0.4355,
-   0.4703,
-   0.5044,
-   0.7743
-  ],
-  "trip_km": [
-   52942.0,
-   79034.0,
-   58517.0,
-   48535.0,
-   54160.0,
-   60629.0,
-   63326.0,
-   69381.0,
-   78024.0,
-   99431.0,
-   121720.0,
-   100036.0,
-   81461.0
-  ]
- },
+ "hot_trip_share": 0.2520582700099668,
+ "canopy_trip_km": 0.11300573920439069,
+ "canopy_hot_trip_km": 0.11410030428998065,
  "A": {
   "km": 20.0,
   "target": 0.4,
-  "edges": 143,
-  "shaded_day_after": 0.4720114101126644,
-  "shaded_hot_after": 0.4339178997987629,
-  "share_hot_sun_km_on_picked": 0.1404628049406251,
-  "trips_touching": 281776.6916900943,
-  "share_trips_touching": 0.5879092894223554,
-  "mean_shade_picked_1530": 0.12791807949543,
+  "edges": 158,
+  "canopy_hot_after": 0.15628242338969836,
+  "share_unshaded_hot_on_picked": 0.131688376404226,
+  "trips_touching": 301243.58697249764,
+  "share_trips_touching": 0.6285257382282929,
+  "mean_canopy_picked_before": 0.05641066466067691,
   "top_streets": [
    {
-    "street": "Spring Garden Street",
-    "score": 8168.224,
-    "km": 9.61,
-    "shade": 0.13099999725818634
-   },
-   {
-    "street": "Schuylkill River Trail",
-    "score": 7248.657,
-    "km": 9.961,
-    "shade": 0.16699999570846558
+    "street": "Chestnut Street",
+    "score": 4708.834,
+    "km": 2.243,
+    "canopy": 0.076
    },
    {
     "street": "South Street",
-    "score": 5292.899,
-    "km": 4.336,
-    "shade": 0.24799999594688416
-   },
-   {
-    "street": "South Broad Street",
-    "score": 5006.53,
-    "km": 14.047,
-    "shade": 0.17800000309944153
-   },
-   {
-    "street": "Market Street",
-    "score": 4785.883,
-    "km": 12.18,
-    "shade": 0.20800000429153442
-   },
-   {
-    "street": "Washington Avenue",
-    "score": 4663.309,
-    "km": 4.734,
-    "shade": 0.020999999716877937
+    "score": 3620.161,
+    "km": 1.109,
+    "canopy": 0.024
    },
    {
     "street": "Benjamin Franklin Parkway",
-    "score": 4278.779,
-    "km": 3.999,
-    "shade": 0.35199999809265137
+    "score": 3444.291,
+    "km": 1.997,
+    "canopy": 0.128
+   },
+   {
+    "street": "Market Street",
+    "score": 3102.362,
+    "km": 1.378,
+    "canopy": 0.036
    },
    {
     "street": "Walnut Street",
-    "score": 3424.922,
-    "km": 8.206,
-    "shade": 0.35199999809265137
+    "score": 2333.797,
+    "km": 1.393,
+    "canopy": 0.026
+   },
+   {
+    "street": "Spruce Street",
+    "score": 1902.042,
+    "km": 1.034,
+    "canopy": 0.1
+   },
+   {
+    "street": "South Broad Street",
+    "score": 1839.754,
+    "km": 0.807,
+    "canopy": 0.03
+   },
+   {
+    "street": "Spring Garden Street",
+    "score": 1839.343,
+    "km": 0.965,
+    "canopy": 0.019
    }
   ]
  },
  "B": {
-  "ods_checked": 45532,
-  "ods_shadier": 22274,
-  "daytrips_shadier": 145871.0,
-  "share_daytrips_shadier": 0.3917272456287814,
-  "shade_gain_median": 0.17354057491582248,
-  "len_ratio_median": 1.0398055745004888,
-  "fac_main_mean": 0.5014421744231333,
-  "fac_cool_mean": 0.4156116439641356,
+  "ods_checked": 30341,
+  "ods_shadier": 2512,
+  "hot_trips_shadier": 8892.0,
+  "share_hot_trips_shadier": 0.07361231839066186,
+  "canopy_gain_median": 0.12489525270024704,
+  "len_ratio_median": 1.027461197842244,
+  "fac_main_mean": 0.5036028179988921,
+  "fac_cool_mean": 0.4874565627413093,
   "top_streets": [
    {
-    "street": "North 3rd Street",
-    "score": 184789.0,
-    "km": 2.392,
-    "shade": 0.4009999930858612
+    "street": "South 4th Street",
+    "score": 13799.0,
+    "km": 3.157,
+    "canopy": 0.152
    },
    {
-    "street": "South 7th Street",
-    "score": 170982.0,
-    "km": 4.308,
-    "shade": 0.3840000033378601
-   },
-   {
-    "street": "South 12th Street",
-    "score": 169811.0,
-    "km": 3.713,
-    "shade": 0.4959999918937683
-   },
-   {
-    "street": "Walnut Street",
-    "score": 142276.0,
-    "km": 2.987,
-    "shade": 0.7310000061988831
-   },
-   {
-    "street": "South Broad Street",
-    "score": 136046.0,
-    "km": 11.151,
-    "shade": 0.19699999690055847
+    "street": "South 17th Street",
+    "score": 13237.0,
+    "km": 3.872,
+    "canopy": 0.087
    },
    {
     "street": "North 4th Street",
-    "score": 134297.0,
-    "km": 3.505,
-    "shade": 0.35199999809265137
+    "score": 10707.0,
+    "km": 2.562,
+    "canopy": 0.128
    },
    {
-    "street": "North Broad Street",
-    "score": 114043.0,
-    "km": 6.559,
-    "shade": 0.2590000033378601
+    "street": "Christian Street",
+    "score": 9677.0,
+    "km": 3.991,
+    "canopy": 0.125
    },
    {
-    "street": "South 8th Street",
-    "score": 107324.0,
-    "km": 4.083,
-    "shade": 0.3790000081062317
+    "street": "South Broad Street",
+    "score": 8253.0,
+    "km": 9.785,
+    "canopy": 0.081
+   },
+   {
+    "street": "Locust Street",
+    "score": 7808.0,
+    "km": 3.292,
+    "canopy": 0.165
+   },
+   {
+    "street": "South 10th Street",
+    "score": 7466.0,
+    "km": 1.791,
+    "canopy": 0.116
+   },
+   {
+    "street": "Lombard Street",
+    "score": 5416.0,
+    "km": 2.837,
+    "canopy": 0.208
    }
   ]
  }
