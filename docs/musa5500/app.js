@@ -191,7 +191,6 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 $$('.rv').forEach(n => io.observe(n));
 function current() { let k = 0; scenes.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) k = i; }); return k; }
 function onScroll() {
-  document.body.classList.toggle('at-hero', scrollY < innerHeight * .6);
   $('#progress').style.width = (scrollY / (document.documentElement.scrollHeight - innerHeight) * 100).toFixed(1) + '%';
   const k = current(), s = scenes[k];
   $('#where').innerHTML = `<b>${s.dataset.part || ''}</b> ${s.dataset.title || ''}`;
@@ -210,6 +209,16 @@ const go = k => { k = Math.max(0, Math.min(scenes.length - 1, k)); scenes[k].scr
 })();
 $('#btn-prev').onclick = () => go(current() - 1);
 $('#btn-next').onclick = () => go(current() + 1);
+const controlsToggle = $('#btn-controls');
+const controlsPanel = $('#bar-panel');
+function setControlsExpanded(expanded) {
+  const label = expanded ? 'Hide presentation controls' : 'Show presentation controls';
+  controlsToggle.setAttribute('aria-expanded', String(expanded));
+  controlsToggle.setAttribute('aria-label', label);
+  controlsToggle.title = label;
+  controlsPanel.hidden = !expanded;
+}
+controlsToggle.onclick = () => setControlsExpanded(controlsPanel.hidden);
 let t0 = 0, timer;
 $('#btn-present').onclick = e => {
   const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
@@ -219,8 +228,19 @@ $('#btn-present').onclick = e => {
   if (on) { t0 = Date.now(); timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('#timer').style.color = s > 600 ? C.heat : ''; }, 500); }
 };
 addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const toc = $('#toc');
+    if (toc.classList.contains('open')) {
+      toc.classList.remove('open');
+      $('#btn-toc').focus();
+    } else if (!controlsPanel.hidden) {
+      setControlsExpanded(false);
+      controlsToggle.focus();
+    }
+    return;
+  }
   if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
-  if (e.key === 'Escape') $('#toc').classList.remove('open');
+  if (e.key === ' ' && document.activeElement.closest('button, a, summary')) return;
   const fwd = ['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !e.shiftKey);
   const back = ['ArrowLeft', 'PageUp'].includes(e.key) || (e.key === ' ' && e.shiftKey);
   if (!fwd && !back) return;
@@ -306,6 +326,10 @@ function whenVisible(node, fn) {
   set('#hmm-steps', steps.map((s, i) => `<button type="button">${i + 1} · ${s.b}</button>`).join(''));
   $$('#hmm-steps button').forEach((b, i) => b.onclick = () => { k = i; draw(); });
   draw();
+  const resetWhenOffscreen = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && k !== 0) { k = 0; draw(); }
+  });
+  resetWhenOffscreen.observe($('#s-hmm'));
 })();
 
 /* ================================================================ data-driven sections */
@@ -342,7 +366,10 @@ load('site').then(S => {
   const sp = S.sp;
   set('#sp-kpis', kp(fmt(sp.n), 'station-to-station routes, summer 2026') + kp(fmt(sp.users), 'riders') + kp(sp.det_med.toFixed(2), 'median length relative to the shortest legal route'));
   const all = S.rfac[S.rfac.length - 1];
-  set('#rx-n', fmt(all[1])); set('#rx-det', Math.round((all[9] - 1) * 100) + '%'); set('#rx-fac', `${pct(all[3])} vs ${pct(all[4])}`);
+  set('#rx-n', fmt(all[1]));
+  set('#rx-det', `${all[9] >= 1 ? '+' : ''}${pct(all[9] - 1, 1)}`);
+  set('#rx-fac-obs', pct(all[3], 1));
+  set('#rx-fac-sp', pct(all[4], 1));
 });
 
 /* ---------------------------------------------------------------- Indego stations and bike facilities */
@@ -381,7 +408,9 @@ whenVisible($('#mm-map'), () => load('matching').then(M => {
     map.fitBounds(L.latLngBounds(g), { padding: [20, 20] });
     set('#mm-stat', `This ride: matched length / GPS length ${t.ratio}, mean offset ${t.off} m, ${t.e.length} segment traversals.`);
   };
-  pick.onchange = () => draw(+pick.value); draw(0);
+  pick.value = M.trips.length > 1 ? '1' : '0';
+  pick.onchange = () => draw(+pick.value);
+  draw(+pick.value);
 }));
 
 load('routes').then(R => {
@@ -569,20 +598,30 @@ function layers(P, Ly) {
     const G = Ly.gen; if (!G) return;
     const map = L.map('gen-map', { scrollWheelZoom: false }).setView([39.968, -75.18], 16); tiles().addTo(map);
     const layer = L.layerGroup().addTo(map);
-    const steps = [{ label: 'Observed routes', f: a => a.kind === 'observed' }, ...G.alts.filter(a => a.kind !== 'observed').map(a => ({ label: a.kind === 'shortest' ? 'Shortest' : `Penalty ${a.it}`, f: x => x === a }))];
+    const steps = [
+      { label: 'Observed routes', note: 'Recorded corridors for this station pair.', matches: a => a.kind === 'observed' },
+      ...G.alts.filter(a => a.kind !== 'observed').map(a => ({
+        label: a.kind === 'shortest' ? 'Shortest' : `Round ${a.it}`,
+        note: a.kind === 'shortest'
+          ? 'Search costs are the actual segment lengths.'
+          : `Round ${a.it} uses the accumulated penalties and the same start and end nodes.`,
+        matches: candidate => candidate === a,
+      })),
+    ];
     let k = 0;
     const name = a => (a.kind === 'observed' ? `Observed (${a.n >= 3 ? a.n : '< 3'} riders)` : a.kind === 'shortest' ? 'Generated · shortest' : `Generated · penalty ${a.it}`) + (a.dup ? ' <span class="note">same as an observed route, not added</span>' : '');
     const draw = () => {
       layer.clearLayers(); const all = [];
       G.alts.forEach(a => {
-        if (!a.e || !steps.slice(0, k + 1).some(s => s.f(a))) return;
-        const cur = steps[k].f(a);
+        if (!a.e || !steps.slice(0, k + 1).some(s => s.matches(a))) return;
+        const cur = steps[k].matches(a);
         all.push(L.polyline(a.e.filter(e => Ly.edges[e]).map(geo), a.kind === 'observed' ? { color: C.rwgps, weight: 4 + Math.min(8, a.n / 5), opacity: cur ? .95 : .45 } : { color: C.alt, weight: cur ? 6 : 3.5, dashArray: '8 6', opacity: cur ? 1 : .55 }).addTo(layer));
       });
       [G.o, G.d].forEach(s => { const p = Ly.stations[s]; if (p) L.circleMarker([p[0], p[1]], { radius: 8, color: '#fff', weight: 2, fillColor: C.indego, fillOpacity: 1 }).bindTooltip(p[2]).addTo(layer); });
       if (all.length) map.fitBounds(L.featureGroup(all).getBounds(), { padding: [30, 30] });
       $$('#gen-steps button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
-      set('#gen-table', '<thead><tr><th>Route</th><th class="n">m</th><th class="n">Facility</th><th class="n">Tree shade</th></tr></thead><tbody>' + G.alts.filter((a, i) => a.kind !== 'observed' || i < 2).map(a => `<tr class="${steps[k].f(a) ? 'hl' : ''}"><td><span style="color:${a.kind === 'observed' ? C.rwgps : C.alt}">■</span> ${name(a)}</td><td class="n">${fmt(a.len)}</td><td class="n">${pct(a.fac)}</td><td class="n">${pct(a.ts)}</td></tr>`).join('') + '</tbody>');
+      $('#gen-note').textContent = `${steps[k].note} Only rounds that produced a route passing the screen are shown.`;
+      set('#gen-table', '<thead><tr><th>Route</th><th class="n">Actual m</th><th class="n">Facility</th><th class="n">Tree shade</th></tr></thead><tbody>' + G.alts.filter((a, i) => a.kind !== 'observed' || i < 2).map(a => `<tr class="${steps[k].matches(a) ? 'hl' : ''}"><td><span style="color:${a.kind === 'observed' ? C.rwgps : C.alt}">■</span> ${name(a)}</td><td class="n">${fmt(a.len)}</td><td class="n">${pct(a.fac)}</td><td class="n">${pct(a.ts)}</td></tr>`).join('') + '</tbody>');
     };
     set('#gen-steps', steps.map(s => `<button type="button">${s.label}</button>`).join(''));
     $$('#gen-steps button').forEach((b, i) => b.onclick = () => { k = i; draw(); });

@@ -6,9 +6,9 @@
 <title>Tree Shade and Bike-Share Route Choice in Philadelphia | MUSA 5500</title>
 <meta name="description" content="MUSA 5500 final project: Indego trips, public GPS rides, bike facilities and hour-by-hour tree shade, used to study route choice in hot hours in Philadelphia.">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
-<body class="at-hero">
+<body>
 <div class="progress"><i id="progress"></i></div>
 
 <!-- ============================================================ title -->
@@ -47,7 +47,7 @@
         <div class="card"><p class="eyebrow" id="ex-cl-h">Most common recorded route · 1,099 m</p><img class="photo" style="height:110px" src="assets/fig/shaded-trail.webp" alt="Trail separated from traffic with tree shade."><p class="small" style="margin-top:10px" id="ex-cl">84% bike facility · 40% tree shade</p></div>
       </div>
     </div>
-    <p class="takeaway rv d3">The longer route has both more bike facility and more shade. Bike facilities are the main known reason riders leave the shortest path, so the effect of shade can only be measured with facilities held constant.<small>Tree shade: share of sunlight blocked by trees along the route, July daytime average.</small></p>
+    <p class="takeaway rv d3">The longer route has more bike facility and more shade. The route choice model estimates how each attribute relates to route choice.<small>Tree shade: share of sunlight blocked by trees along the route, July daytime average.</small></p>
   </div>
 </section>
 
@@ -58,7 +58,7 @@
       <div class="fcol" style="--c:var(--c-indego)">
         <p class="fh">2 · Route data</p>
         <a href="#s-indego"><b>Indego trips</b>Station pairs and departure times, no routes</a>
-        <a href="#s-rwgps"><b>RWGPS GPS rides</b>Public rides from the API</a>
+        <a href="#s-rwgps"><b>Ride with GPS</b>Public ride records and how we collected them</a>
         <a href="#s-hmm"><b>Map matching</b>GPS points → street segments</a>
         <a href="#s-sub"><b>Station-to-station routes</b>Rides linked to Indego station pairs</a>
       </div>
@@ -70,7 +70,7 @@
       <div class="fcol" style="--c:var(--c-alt)">
         <p class="fh">4 · Analysis</p>
         <a href="#s-a1"><b>4.1 Shade on today's trips</b>How much shade trips receive, by hour</a>
-        <a href="#explorer"><b>4.2 Chosen vs shortest routes</b>What riders gain by detouring</a>
+        <a href="#explorer"><b>4.2 Observed vs shortest routes</b>Distance and bicycle facility coverage</a>
         <a href="#s-choice"><b>4.3 Route choice model</b>Effect of shade with facilities held equal</a>
         <a href="#s-plan"><b>4.4 Planting scenarios</b>Where trees would reach the most trips</a>
       </div>
@@ -80,6 +80,13 @@
 </section>
 
 <!-- ============================================================ 2 · route data -->
+<section class="scene divider" id="part-route" data-part="2 · Route data" data-title="Route data">
+  <div class="scene-in">
+    <h2>Route data</h2>
+    <p class="lead">Indego tells us where and when trips start and end. Public ride tracks show which streets connect those stations.</p>
+  </div>
+</section>
+
 <section class="scene alt" id="s-indego" data-part="2 · Route data" data-title="Indego trips and stations">
   <div class="scene-in">
     <header class="sh rv"><p class="kicker">2 · Route data · Indego</p><h2>Ten years of Indego trips and a growing station network</h2>
@@ -164,10 +171,17 @@
 </section>
 
 <!-- ============================================================ 3 · street environment -->
+<section class="scene divider" id="part-street" data-part="3 · Street environment" data-title="Street environment">
+  <div class="scene-in">
+    <h2>Street environment</h2>
+    <p class="lead">For each street segment, we record where bicycle facilities are available and estimate how its tree shade changes through the day.</p>
+  </div>
+</section>
+
 <section class="scene" id="s-fac" data-part="3 · Street environment" data-title="Bike facilities">
   <div class="scene-in">
     <header class="sh rv"><p class="kicker">3 · Street environment · Bike facilities</p><h2>Bike facilities on every segment, by direction of travel</h2>
-      <p class="lead">Riders detour mainly for bike lanes and trails, and in Philadelphia many shaded routes are also trails or bike lanes. Facilities are therefore measured first, so that the route choice model can separate their effect from the effect of shade.</p></header>
+      <p class="lead">Many shaded routes in Philadelphia also use bike lanes or trails. We measure both attributes so that the route choice model can estimate how each relates to riders’ choices.</p></header>
     <div class="grid g46 rv d1">
       <div class="stack">
         <ol class="steps compact">
@@ -221,6 +235,13 @@
 </section>
 
 <!-- ============================================================ 4 · analysis -->
+<section class="scene divider" id="part-analysis" data-part="4 · Analysis" data-title="Analysis">
+  <div class="scene-in">
+    <h2>Analysis</h2>
+    <p class="lead">How much tree shade do today’s trips get? We compare routes and model rider preferences, then identify streets where new shade could reach existing trips.</p>
+  </div>
+</section>
+
 <section class="scene alt" id="s-a1" data-part="4 · Analysis" data-title="4.1 Shade on today's trips">
   <div class="scene-in">
     <header class="sh rv"><p class="kicker">4.1 · Shade on today's trips</p><h2>Bike-share trips get the least tree shade at midday</h2>
@@ -234,14 +255,26 @@
   </div>
 </section>
 
-<section class="scene" id="explorer" data-part="4 · Analysis" data-title="4.2 Chosen vs shortest routes">
+<section class="scene" id="explorer" data-part="4 · Analysis" data-title="4.2 Observed vs shortest routes">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">4.2 · Chosen vs shortest routes</p><h2>Riders accept a small detour for more bike facility</h2>
-      <p class="lead">Across <span id="rx-n">9,636</span> station pairs with at least 3 riders, observed routes are <span id="rx-det">8%</span> longer than the shortest legal route and have <span id="rx-fac">64% vs 54%</span> bike facility. This comparison cannot show whether shade matters, because shade and facilities often occur together.</p></header>
+    <header class="sh rv"><p class="kicker">4.2 · Observed vs shortest routes</p><h2>Observed routes are longer and use more bike facilities</h2>
+      <p class="lead">For each of <b id="rx-n">9,636</b> station pairs with at least three Ride with GPS riders, we compare the recorded routes with the shortest legal route between the same stations.</p></header>
     <div class="grid g64 rv d1">
       <div><div class="map" id="rx-map" role="region" aria-label="Observed route explorer"></div>
         <div class="mapkey"><span><i style="background:var(--c-rwgps)"></i>observed routes (width = share of riders)</span><span style="color:var(--c-alt)"><i class="dash" style="background:var(--c-alt)"></i>shortest legal route</span></div></div>
-      <div class="panel"><select id="rx-pick" aria-label="Station pair"></select><div class="od-head" id="rx-head"></div><div class="routes" id="rx-routes"></div><div class="bars" id="rx-bars"></div></div>
+      <div class="panel">
+        <table class="tbl rx-summary">
+          <caption>Across all eligible station pairs</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col" class="n">Recorded</th><th scope="col" class="n">Shortest</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Extra distance, median across pairs</th><td class="n" id="rx-det">+8.1%</td><td class="n">0%</td></tr>
+            <tr><th scope="row">Distance with a bike facility</th><td class="n" id="rx-fac-obs">63.7%</td><td class="n" id="rx-fac-sp">54.2%</td></tr>
+          </tbody>
+        </table>
+        <p class="note rx-note">Within each pair, recorded routes are weighted by rider share. Across pairs, facility shares are weighted by Indego trip counts. The route choice model tests how facilities and shade relate to route choice.</p>
+        <label class="rx-example" for="rx-pick">Explore one station pair</label>
+        <select id="rx-pick"></select><div class="od-head" id="rx-head"></div><div class="routes" id="rx-routes"></div><div class="bars" id="rx-bars"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -254,11 +287,12 @@
       <div class="stack">
         <ol class="steps compact">
           <li><b>Observed routes</b>Routes taken by at least 2 riders between the same stations.</li>
-          <li><b>Shortest legal route</b>Dijkstra search on the network, respecting one-way rules.</li>
-          <li><b>Link penalty, 4 rounds</b>Lengths of the segments just used × 1.5, then search again; each round shifts the route to parallel streets.</li>
-          <li><b>Keep distinct, plausible routes</b>Drop routes with ≥ 80% overlap or more than 1.6 × the shortest length.</li>
+          <li><b>Start with the shortest legal route</b>Dijkstra’s algorithm finds the route with the lowest total segment length between the same two network nodes, following legal bicycle directions.</li>
+          <li><b>Raise costs and search again, up to four rounds</b>After each search, multiply the current cost of every segment on the route just found by 1.5. Run Dijkstra again between the same nodes using the updated costs. A 100 m segment costs 150 m after one penalty and 225 m if it is used and penalized again.</li>
+          <li><b>Screen the generated routes</b>Using actual distances, discard candidates longer than 1.6 times the shortest route or sharing at least 80% of the longer route’s length with an earlier retained route.</li>
         </ol>
         <div class="genbtns" id="gen-steps"></div>
+        <p class="note gen-note" id="gen-note"></p>
         <div class="scroll-x"><table class="tbl" id="gen-table" style="font-size:14.5px"></table></div>
       </div>
       <div><div class="map" id="gen-map" role="region" aria-label="Choice set for Lemon Hill West to 23rd and Fairmount"></div>
@@ -321,13 +355,16 @@
 </footer>
 
 <div class="bar" role="toolbar" aria-label="Presentation">
-  <span class="where" id="where"></span>
-  <button id="btn-toc" type="button" title="Contents">☰</button>
-  <button id="btn-prev" type="button" title="Previous (←)">‹</button>
-  <span class="count" id="count"></span>
-  <button id="btn-next" type="button" title="Next (→ or space)">›</button>
-  <button id="btn-present" type="button" aria-pressed="false" title="Snap to screens and start a timer">Present</button>
-  <span class="timer" id="timer" hidden>0:00</span>
+  <div class="bar-panel" id="bar-panel" hidden>
+    <span class="where" id="where"></span>
+    <button id="btn-toc" type="button" aria-label="Contents" title="Contents">☰</button>
+    <button id="btn-prev" type="button" aria-label="Previous slide" title="Previous (←)">‹</button>
+    <span class="count" id="count"></span>
+    <button id="btn-next" type="button" aria-label="Next slide" title="Next (→ or space)">›</button>
+    <button id="btn-present" type="button" aria-pressed="false" title="Snap to screens and start a timer">Present</button>
+    <span class="timer" id="timer" hidden>0:00</span>
+  </div>
+  <button class="bar-toggle" id="btn-controls" type="button" aria-expanded="false" aria-controls="bar-panel" aria-label="Show presentation controls" title="Show presentation controls"><span aria-hidden="true"></span></button>
 </div>
 <div class="toc" id="toc"><div class="tpanel"></div></div>
 <div class="tip" id="tip" role="status"></div>
@@ -391,6 +428,6 @@ for m in (6, 7, 8):
 </script>
 
 <script src="vendor/leaflet.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
