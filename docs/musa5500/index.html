@@ -301,15 +301,15 @@
   </div>
 </section>
 
-<section class="scene" data-part="4 · Analysis" data-title="4.3 Route choice results">
+<section class="scene" id="s-rq2-results" data-part="4 · Analysis" data-title="4.3 Route choice results">
   <div class="scene-in">
     <header class="sh rv"><p class="kicker">4.3 · Route choice model · Result</p><h2>Bike facilities matter most; tree shade gains weight in hot hours</h2>
-      <p class="lead" style="font-size:clamp(16px,1.15vw,19px)">Path-size logit on <b id="rq2-n">140,776</b> daytime choices by <b id="rq2-r">1,486</b> riders between <b id="rq2-ods">11,087</b> station pairs. Route attributes: length, bike facility, arterial without facility, off-street path, minor street, intersections, tree shade at the departure month and hour, and tree shade × hot hour (<span id="rq2-hotshare">18%</span> of choices). Three ways of building the alternatives are compared.</p></header>
+      <p class="lead" style="font-size:clamp(16px,1.15vw,19px)">The main path-size logit model uses <b id="rq2-n">125,974</b> daytime rider and station pair observations from <b id="rq2-r">1,455</b> riders. We compare it with a model using only observed routes (<b id="rq2-n-obs">99,149</b> observations). Both account for route length, bike facilities, street type, intersections and tree shade at departure.</p></header>
     <div class="grid g64 rv d1">
       <div class="chart" id="ch-rq2"></div>
       <div class="stack">
-        <p class="takeaway" style="margin:0">Bike facility is positive in all three designs: +10 percentage points is worth <span id="rq2-wtp">490–1,230 m</span> of extra distance.</p>
-        <p class="takeaway alt" style="margin:0" id="rq2-hot-take">Tree shade × hot hour is positive in all three designs and significant in two: in hot hours, riders give more weight to shade.</p>
+        <p class="takeaway" style="margin:0">In both models, 10 percentage points more bike facility coverage is equivalent to <span id="rq2-wtp">500–1,260 m</span> of extra distance.</p>
+        <p class="takeaway alt" style="margin:0" id="rq2-hot-take">Tree shade has a stronger association with route choice during hot hours in both models. The shade × hot hour interaction is significant at the 5% level in both.</p>
         <p class="takeaway heat" style="margin:0">Outside hot hours, the effect of tree shade changes sign with the design. The generator reproduces the chosen route in only <span id="rq2-cover">51%</span> of cases, so this estimate depends on how alternatives are built.</p>
       </div>
     </div>
@@ -428,6 +428,6 @@ for m in (6, 7, 8):
 </script>
 
 <script src="vendor/leaflet.js"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

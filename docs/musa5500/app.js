@@ -516,12 +516,13 @@ Promise.all([load('pilots'), load('layers')]).then(([P, Ly]) => {
 
   /* ---- 4.3 route choice */
   const r2 = P.rq2, s2 = r2.summary, D = s2.designs;
-  set('#rq2-n', fmt(D.main.obs)); set('#rq2-r', fmt(D.main.fits.M1.riders)); set('#rq2-ods', fmt(s2.sample.ods));
-  set('#rq2-hotshare', pct(s2.sample.hot_share)); set('#rq2-cover', pct(s2.generator_coverage.any_generated));
+  set('#rq2-n', fmt(D.main.fits.M3.n)); set('#rq2-r', fmt(D.main.fits.M3.riders));
+  set('#rq2-n-obs', fmt(D.observed.fits.M3.n));
+  set('#rq2-cover', pct(s2.generator_coverage.any_generated));
   const w = d => D[d].fits.M1.wtp_m_per_10pp.fac_share[0];
   const ws = ['main', 'observed'].map(w).sort((a, b) => a - b);
   set('#rq2-wtp', `${fmt(Math.round(ws[0] / 10) * 10)}–${fmt(Math.round(ws[1] / 10) * 10)} m`);
-  const dn = { main: ['Main: observed + generated', C.rwgps], standard: ['Standard: own route + generated', C.alt], observed: ['Observed routes only', C.grey] };
+  const dn = { main: ['Main: observed + generated', C.rwgps], observed: ['Observed routes only', C.grey] };
   const coef = (d, m, t) => r2.coef.find(c => c.design === d && c.model === m && c.term === t);
   const terms = [['M1', 'len_km', 'Length (per km)', 1], ['M1', 'fac_share', 'Bike facility', .1], ['M1', 'art_nofac_share', 'Arterial, no facility', .1],
     ['M3', 'tree_t', 'Tree shade', .1], ['M3', 'tree_t_hot', 'Tree shade × hot hour', .1]];
@@ -530,12 +531,18 @@ Promise.all([load('pilots'), load('layers')]).then(([P, Ly]) => {
     rows: terms.map(t => t[2]), xfmt: v => v.toFixed(1), labelW: 170,
     groups: Object.entries(dn).map(([k, [n, c]]) => ({ name: n, color: c, values: terms.map(([m, t, , sc]) => { const x = coef(k, m, t); return x ? [x.coef * sc, x.se * sc] : null; }) })),
   });
-  const ds = ['main', 'standard', 'observed'], hz = ds.map(d => coef(d, 'M3', 'tree_t_hot'));
+  const ds = Object.keys(dn), hz = ds.map(d => coef(d, 'M3', 'tree_t_hot'));
   if (hz.every(Boolean)) {
-    const pos = hz.filter(c => c.coef > 0).length, sig = hz.filter(c => c.coef > 0 && c.z > 1.96).length;
-    const words = ['none', 'one', 'two', 'all three'];
-    set('#rq2-hot-take', pos === 3 ? `Tree shade × hot hour is positive in all three designs and significant at the 5% level in ${words[sig]}: in hot hours, riders give more weight to shade.`
-      : 'Tree shade × hot hour: ' + hz.map((c, i) => `${ds[i]} ${c.coef.toFixed(2)} (z ${c.z.toFixed(1)})`).join(', ') + '.');
+    const positive = hz.every(c => c.coef > 0);
+    const significant = hz.filter(c => c.z > 1.96).length;
+    const significance = [
+      'The shade × hot hour interaction is statistically uncertain in both.',
+      'The shade × hot hour interaction is significant at the 5% level in one model.',
+      'The shade × hot hour interaction is significant at the 5% level in both.',
+    ];
+    set('#rq2-hot-take', positive
+      ? `Tree shade has a stronger association with route choice during hot hours in both models. ${significance[significant]}`
+      : 'Tree shade × hot hour: ' + hz.map((c, i) => `${dn[ds[i]][0]} ${c.coef.toFixed(2)} (z ${c.z.toFixed(1)})`).join(', ') + '.');
   }
 
   /* ---- 4.4 planting */
