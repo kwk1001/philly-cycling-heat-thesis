@@ -1,4 +1,4 @@
-/* MUSA 5500 project page: one idea per screen ("scenes"). Tokens follow the thesis proposal deck. */
+/* MUSA 5500 project page: one idea per screen ("scenes"). Shared design tokens. */
 :root{
   --ink:#152a3d;--text:#24384a;--muted:#55697c;--faint:#8597a8;--paper:#fbfaf7;--alt:#f1f4f7;
   --blue:#1d4f83;--blue-deep:#173d65;--blue-mid:#3970a6;--blue-light:#e6eef7;--line:#d8e1ea;--navy:#0f2740;
@@ -266,3 +266,26 @@ ol.steps.compact li{padding-bottom:10px;font-size:16.5px}ol.steps.compact li b{f
   #gen-table td,#gen-table th{padding:3px 8px;font-size:13.5px}
   img.fig.limit{max-height:calc(100vh - 330px)}
 }
+
+/* research question list */
+.rq-list{list-style:none;counter-reset:q;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--line);max-width:1300px}
+.rq-list li{counter-increment:q;padding:20px 32px 0 0;font-size:clamp(17px,1.3vw,21px);line-height:1.45;color:var(--text)}
+.rq-list li+li{padding-left:32px;border-left:1px solid var(--line)}
+.rq-list li b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px}
+.rq-list li b::before{content:"Q" counter(q) " · "}
+@media (max-width:980px){.rq-list{grid-template-columns:1fr}.rq-list li+li{padding-left:0;border-left:0}}
+
+/* workflow: three columns */
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);position:relative}
+.fcol{display:flex;flex-direction:column;gap:10px;position:relative}
+.fcol:not(:last-child)::after{content:"";position:absolute;right:calc(-1 * clamp(20px,2.4vw,40px) / 2 - 5px);top:50%;width:10px;height:10px;border-top:2px solid var(--faint);border-right:2px solid var(--faint);transform:rotate(45deg)}
+.fcol .fh{margin:0 0 4px;font-size:14px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--c);border-bottom:3px solid var(--c);padding-bottom:6px}
+.fcol a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:11px 14px;font-size:15px;line-height:1.35;color:var(--muted);transition:transform .2s,box-shadow .2s}
+.fcol a:hover{transform:translateX(3px);box-shadow:0 8px 20px #1d4f831c}
+.fcol a b{display:block;font-size:17px;color:var(--ink);margin-bottom:2px}
+.scope{margin:26px 0 0;max-width:1300px;font-size:16.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+@media (max-width:980px){.flow{grid-template-columns:1fr}.fcol::after{display:none}}
+@media (max-height:840px){.fcol a{padding:8px 12px;font-size:14px}.fcol a b{font-size:15.5px}.scope{font-size:15px;margin-top:16px;padding:10px 14px}.rq-list{margin-top:28px}}
+.stepper output{min-width:60px}
+#st-map{height:clamp(300px,calc(100vh - 420px),560px)}#s-choice .map{height:clamp(300px,calc(100vh - 400px),580px)}
+@media (max-height:840px){.scene{padding:30px var(--padx) 52px}#s-fac ol.steps.compact li{padding-bottom:4px}#explorer .lead{font-size:15px}#s-choice .lead{font-size:15px}}

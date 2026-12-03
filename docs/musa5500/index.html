@@ -4,110 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tree Shade and Bike-Share Route Choice in Philadelphia | MUSA 5500</title>
-<meta name="description" content="MUSA 5500 final project: bike-share demand under heat, observed cycling routes, street tree canopy, and route choice in Philadelphia.">
+<meta name="description" content="MUSA 5500 final project: Indego trips, public GPS rides, bike facilities and hour-by-hour tree shade, used to study route choice in hot hours in Philadelphia.">
 <link rel="stylesheet" href="vendor/leaflet.css">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="at-hero">
 <div class="progress"><i id="progress"></i></div>
 
-<!-- ============================================================ 0 · title -->
+<!-- ============================================================ title -->
 <section class="scene hero" data-part="" data-title="Title">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="veil"></div>
   <div class="scene-in">
     <p class="kicker">MUSA 5500 · Geospatial Data Science in Python · Final project</p>
     <h1>Tree Shade and Bike-Share Route Choice in Philadelphia</h1>
-    <p class="sub">Combining Indego trips, public GPS rides and street tree canopy to see which streets bike-share trips use, how much shade those streets provide, and whether riders choose shade when it is hot.</p>
+    <p class="sub">Indego trips, public GPS rides, bike facilities and hour-by-hour tree shade in summer 2026: do riders choose shaded routes when it is hot, and where would new street trees reach the most trips?</p>
     <p class="by"><strong>Weikang Kong</strong> · University of Pennsylvania, Weitzman School of Design</p>
   </div>
-  <div class="legend"><span><i style="background:#3fd39a"></i>observed corridors, summer 2026</span><span>faint lines: the cycling network</span></div>
+  <div class="legend"><span><i style="background:#3fd39a"></i>observed routes, summer 2026</span><span>faint lines: the street network</span></div>
 </section>
 
 <!-- ============================================================ 1 · question -->
 <section class="scene" data-part="1 · Question" data-title="Research question">
   <div class="scene-in">
     <p class="kicker rv">1 · Research question</p>
-    <p class="statement rv d1">When it is hot, do bike-share riders use streets with <em>tree shade</em>, and would more shade on the right streets reach the trips people <em>already make</em>?</p>
-    <div class="grid g3 rv d2" style="margin-top:48px">
-      <div class="card heat"><p class="eyebrow">Context</p><h3>Summers are getting hotter</h3><p>2015–2025 were the eleven warmest years on record (WMO). Cyclists are exposed for the whole trip.</p></div>
-      <div class="card rwgps"><p class="eyebrow">Planning measure</p><h3>Street trees can be targeted</h3><p>Tree planting is one of the few heat measures a city can place street by street.</p></div>
-      <div class="card indego"><p class="eyebrow">Scope</p><h3>Existing bike-share trips</h3><p>Indego, summer 2026: where riders go, which streets they use, and how much canopy those streets have.</p></div>
-    </div>
+    <p class="statement rv d1">Do Indego riders choose routes with more <em>tree shade</em> when it is hot, and on which streets would new trees shade the most <em>existing trips</em>?</p>
+    <ol class="rq-list rv d2">
+      <li><b>Route choice</b>Between the same two stations, and with length and bike facilities held equal, is a route with more tree shade more likely to be chosen, and more so in hot hours?</li>
+      <li><b>Planting</b>With trips on the routes they take today, which street segments carry the most riding without tree shade in hot hours?</li>
+    </ol>
   </div>
 </section>
 
 <section class="scene alt" data-part="1 · Question" data-title="Example: one station pair, two routes">
   <div class="scene-in">
     <header class="sh rv"><p class="kicker">1 · Example</p><h2>One station pair, two common routes</h2>
-      <p class="lead">Lemon Hill West → 23rd &amp; Fairmount had 154 Indego trips in summer 2026. Riders who record their rides use two routes. The longer one has more bike facility and twice the tree canopy.</p></header>
+      <p class="lead">Lemon Hill West → 23rd &amp; Fairmount had <b id="ex-trips">154</b> Indego trips in summer 2026. Riders who record their rides mostly take the longer route along the river trail.</p></header>
     <div class="grid g64">
-      <figure class="rv d1"><img class="fig limit" src="../thesis-proposal/assets/lemon-hill-comparison.webp" alt="Two routes from Lemon Hill West to 23rd and Fairmount over tree canopy."><figcaption>Shortest legal route (orange) and the most common recorded route (blue) over 2018 tree canopy.</figcaption></figure>
+      <figure class="rv d1"><img class="fig limit" src="assets/fig/lemon-hill-comparison.webp" alt="Two routes from Lemon Hill West to 23rd and Fairmount over tree cover."><figcaption>Shortest legal route (orange) and the most common recorded route (blue). Green: trees.</figcaption></figure>
       <div class="stack rv d2">
-        <div class="card"><p class="eyebrow">Shortest legal route · 804 m</p><img class="photo" style="height:110px" src="../thesis-proposal/assets/fairmount-avenue.webp" alt="Fairmount Avenue without a marked bike lane."><p class="small" style="margin-top:10px">47% bike facility · 18% canopy</p></div>
-        <div class="card"><p class="eyebrow">Most common recorded route · 1,099 m</p><img class="photo" style="height:110px" src="../thesis-proposal/assets/shaded-trail.webp" alt="Trail separated from traffic with tree shade."><p class="small" style="margin-top:10px">84% bike facility · 37% canopy</p></div>
+        <div class="card"><p class="eyebrow" id="ex-sp-h">Shortest legal route · 804 m</p><img class="photo" style="height:110px" src="assets/fig/fairmount-avenue.webp" alt="Fairmount Avenue without a marked bike lane."><p class="small" style="margin-top:10px" id="ex-sp">47% bike facility · 21% tree shade</p></div>
+        <div class="card"><p class="eyebrow" id="ex-cl-h">Most common recorded route · 1,099 m</p><img class="photo" style="height:110px" src="assets/fig/shaded-trail.webp" alt="Trail separated from traffic with tree shade."><p class="small" style="margin-top:10px" id="ex-cl">84% bike facility · 40% tree shade</p></div>
       </div>
     </div>
-    <p class="takeaway rv d3">The question for the whole project: how much of such a choice reflects the bike facility, and how much the shade?</p>
+    <p class="takeaway rv d3">The longer route has both more bike facility and more shade. Bike facilities are the main known reason riders leave the shortest path, so the effect of shade can only be measured with facilities held constant.<small>Tree shade: share of sunlight blocked by trees along the route, July daytime average.</small></p>
   </div>
 </section>
 
 <section class="scene" data-part="1 · Question" data-title="Data and workflow">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">1 · Data and workflow</p><h2>Three data sets on one street network</h2></header>
-    <div class="grid g3 rv d1">
-      <div class="card indego"><p class="eyebrow">Indego trip records</p><h3>Where and when</h3><p>10.3 million trips, 2016–2026, with stations and departure times. No route information.</p></div>
-      <div class="card rwgps"><p class="eyebrow">Ride with GPS (RWGPS)</p><h3>Which streets</h3><p>Public GPS rides at 1-second resolution. Detailed routes, but mostly recreational riders.</p></div>
-      <div class="card heat"><p class="eyebrow">Land cover 2018</p><h3>How much canopy</h3><p>0.5 ft tree canopy raster, summarised for every street segment.</p></div>
-    </div>
-    <nav class="pipe rv d2" aria-label="Workflow" style="margin-top:34px">
-      <a href="#s-demand" style="--c:var(--c-indego)"><small>Part 2</small><b>Demand and heat</b>Hourly trips vs temperature</a>
-      <a href="#s-rwgps" style="--c:var(--c-rwgps)"><small>Part 3</small><b>Collect GPS rides</b>RWGPS API</a>
-      <a href="#s-hmm" style="--c:var(--c-grey)"><small>Part 3</small><b>Map matching</b>GPS points → street segments</a>
-      <a href="#s-sub" style="--c:var(--c-rwgps)"><small>Part 3</small><b>Station-to-station routes</b>Link rides to Indego pairs</a>
-      <a href="#s-canopy" style="--c:var(--c-heat)"><small>Part 4</small><b>Canopy per segment</b>Shade along every route</a>
-      <a href="#s-choice" style="--c:var(--c-alt)"><small>Parts 5–6</small><b>Choice and planning</b>Route choice model, planting scenarios</a>
-    </nav>
-  </div>
-</section>
-
-<!-- ============================================================ 2 · demand -->
-<section class="scene alt" id="s-demand" data-part="2 · Demand" data-title="Indego trip records">
-  <div class="scene-in">
-    <header class="sh rv"><p class="kicker">2 · Do people still ride in the heat?</p><h2>Ten years of Indego trips in one table</h2>
-      <p class="lead">43 quarterly files were combined into one trip table. The duration unit was inferred per file, exact duplicates were removed, and each station was placed at its location in the month of the trip.</p></header>
-    <div class="grid g64 rv d1">
-      <div class="chart" id="ch-weekly"></div>
-      <div class="kpis" style="grid-template-columns:1fr 1fr">
-        <div><b>10.30M</b><span>trips after removing 105,462 duplicates</span></div>
-        <div><b>394</b><span>station IDs with monthly locations</span></div>
-        <div><b>1.25M</b><span>trips in 2025, up from 0.60M in 2016</span></div>
-        <div><b>23</b><span>trips per station pair per year in 2025, down from 61</span></div>
+    <header class="sh rv"><p class="kicker">1 · Data and workflow</p><h2>Two kinds of data preparation, then four analyses</h2></header>
+    <div class="flow rv d1">
+      <div class="fcol" style="--c:var(--c-indego)">
+        <p class="fh">2 · Route data</p>
+        <a href="#s-indego"><b>Indego trips</b>Station pairs and departure times, no routes</a>
+        <a href="#s-rwgps"><b>RWGPS GPS rides</b>Public rides from the API</a>
+        <a href="#s-hmm"><b>Map matching</b>GPS points → street segments</a>
+        <a href="#s-sub"><b>Station-to-station routes</b>Rides linked to Indego station pairs</a>
+      </div>
+      <div class="fcol" style="--c:var(--c-rwgps)">
+        <p class="fh">3 · Street environment</p>
+        <a href="#s-fac"><b>Bike facilities</b>City bike network joined to OpenStreetMap, by direction</a>
+        <a href="#s-shade"><b>Tree shade by hour</b>Tree height, sun position and cast shadows</a>
+      </div>
+      <div class="fcol" style="--c:var(--c-alt)">
+        <p class="fh">4 · Analysis</p>
+        <a href="#s-a1"><b>4.1 Shade on today's trips</b>How much shade trips receive, by hour</a>
+        <a href="#explorer"><b>4.2 Chosen vs shortest routes</b>What riders gain by detouring</a>
+        <a href="#s-choice"><b>4.3 Route choice model</b>Effect of shade with facilities held equal</a>
+        <a href="#s-plan"><b>4.4 Planting scenarios</b>Where trees would reach the most trips</a>
       </div>
     </div>
+    <p class="scope rv d2"><b>Study period.</b> Every analysis uses June–August 2026: Indego trips of that summer and RWGPS rides recorded in the same months. The 2016–2026 Indego history is background only. Tree shade is computed for the 15th of June, July and August at each daytime hour. A hot hour is one with air temperature ≥ 30 °C at Philadelphia International Airport.</p>
   </div>
 </section>
 
-<section class="scene" data-part="2 · Demand" data-title="Hourly demand and temperature">
+<!-- ============================================================ 2 · route data -->
+<section class="scene alt" id="s-indego" data-part="2 · Route data" data-title="Indego trips and stations">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">2 · Do people still ride in the heat?</p><h2>Demand peaks near 28 °C and falls on hot hours</h2></header>
-    <div class="grid g64 rv d1">
-      <div class="chart" id="ch-rq1"></div>
+    <header class="sh rv"><p class="kicker">2 · Route data · Indego</p><h2>Ten years of Indego trips and a growing station network</h2>
+      <p class="lead">43 quarterly files were combined into one table of 10.3 million trips. Each trip has its start and end station and departure time, but no route. Each station is placed at its location in the month of the trip.</p></header>
+    <div class="grid g2 rv d1">
       <div class="stack">
-        <div class="eq" style="font-size:clamp(17px,1.25vw,21px)">log E[<span class="v">Y</span><sub>h</sub>] = <span class="v">s</span>(<span class="v">T</span><sub>h</sub>) + rain, cloud, wind + hour × day type + week × year + log(stations)</div>
-        <p class="small"><span class="v">Y</span><sub>h</sub> = Indego departures in hour <span class="v">h</span>; summers 2022–2026, <b id="rq1-n">11,040</b> hours. Negative binomial model; <span class="v">s</span>(·) is a spline in airport temperature. Standard errors are clustered by day.</p>
-        <div class="kpis" id="rq1-kpis"></div>
-        <p class="small">Without hourly rain and cloud controls, demand appears to rise by 11% up to 29.5 °C, because cool summer hours are often wet. With them, the rise is 5% and the decline above 28 °C remains.</p>
+        <div class="chart" id="ch-weekly"></div>
+        <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+          <div><b>479,286</b><span>trips of ≥ 0.5 km in June–August 2026, used in the analysis</span></div>
+          <div><b id="st-now">319</b><span>stations with trips in August 2026</span></div>
+          <div><b id="st-first">73</b><span>stations in January 2016</span></div>
+        </div>
       </div>
+      <div><div class="map" id="st-map" role="region" aria-label="Indego stations by year opened"></div>
+        <div class="stepper"><button type="button" id="st-play">▶ Play</button><input type="range" id="st-year" min="2016" max="2026" step="1" value="2026" aria-label="Year"><output id="st-out">2026</output></div>
+        <div class="mapkey" id="st-key"></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ 3 · routes -->
-<section class="scene alt" id="s-rwgps" data-part="3 · Routes" data-title="Collecting GPS rides">
+<section class="scene" id="s-rwgps" data-part="2 · Route data" data-title="Collecting GPS rides">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">3 · Which streets do riders use?</p><h2>Public GPS rides from the Ride with GPS API</h2>
-      <p class="lead">Public rides are listed by bounding box and time window; windows with too many results are split until each fits. Each track is downloaded as compressed JSON and reduced to time, latitude, longitude and elevation.</p></header>
+    <header class="sh rv"><p class="kicker">2 · Route data · Ride with GPS</p><h2>Public GPS rides from the Ride with GPS API</h2>
+      <p class="lead">Public rides are listed by bounding box and time window; windows with too many results are split until each fits. Each track is downloaded and reduced to time, latitude, longitude and elevation. Rides from June–August 2026 are used.</p></header>
     <div class="grid g2 rv d1">
       <div class="stack"><div class="funnel" id="funnel"></div>
         <details class="code"><summary>Paging through one discovery window<span class="file">scripts/rwgps_pipeline.py</span></summary><pre><code data-src="code-explore"></code></pre></details></div>
@@ -118,30 +114,16 @@
           <div><b>76%</b><span>of riding time in the highest-income quartile of tracts</span></div>
           <div><b>1 s</b><span>between consecutive points for 93% of points</span></div>
         </div>
-        <p class="takeaway" style="margin-top:8px">RWGPS riders are mostly recreational, so the data are not used as demand. They are used only as evidence of which streets riders take between two stations.</p>
+        <p class="takeaway" style="margin-top:8px">RWGPS riders are mostly recreational, so their rides are not used to measure demand. They are used only as evidence of which streets riders take between two Indego stations.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="scene" data-part="3 · Routes" data-title="Street network and bike facilities">
+<section class="scene alt" id="s-hmm" data-part="2 · Route data" data-title="How map matching works">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">3 · Which streets do riders use?</p><h2>A rideable street network with bike facilities by direction</h2></header>
-    <div class="grid g2 rv d1">
-      <ol class="steps">
-        <li><b>Network from OpenStreetMap</b>Streets, service roads, cycleways and paths. Footways only where cycling is permitted. Crosswalks removed. The largest connected network is kept: 79,136 segments.</li>
-        <li><b>City bike network joined to it</b>City bike lanes are matched to OSM segments (within 20 m and 30°), and each lane is assigned to a travel direction.</li>
-        <li><b>One-way rules</b>Each segment records which directions are legal for bicycles. Alternatives in Part 5 use only legal directions.</li>
-      </ol>
-      <div class="chart" id="ch-fac"></div>
-    </div>
-  </div>
-</section>
-
-<section class="scene alt" id="s-hmm" data-part="3 · Routes" data-title="How map matching works">
-  <div class="scene-in">
-    <header class="sh rv"><p class="kicker">3 · Map matching</p><h2>From GPS points to a sequence of street segments</h2>
-      <p class="lead">GPS points are a few metres off. Snapping each point to its nearest segment fails where two streets, or a street and a trail, run close together. Map matching chooses the sequence of segments that best explains all points together.</p></header>
+    <header class="sh rv"><p class="kicker">2 · Route data · Map matching</p><h2>From GPS points to a sequence of street segments</h2>
+      <p class="lead">Rides are matched to a network built from OpenStreetMap: streets, cycleways and paths where cycling is allowed, 79,136 segments. GPS points are a few metres off, so snapping each point to its nearest segment fails where two streets, or a street and a trail, run close together. Map matching chooses the sequence of segments that best explains all points together.</p></header>
     <div class="grid g64 rv d1">
       <div class="chart" style="padding:12px"><svg id="hmm-svg" viewBox="0 0 900 400" role="img" aria-label="Map matching illustration"></svg>
         <div class="genbtns" id="hmm-steps" style="margin:8px 4px 4px"></div></div>
@@ -153,9 +135,9 @@
   </div>
 </section>
 
-<section class="scene" data-part="3 · Routes" data-title="Map matching results">
+<section class="scene" data-part="2 · Route data" data-title="Map matching results">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">3 · Map matching</p><h2>Matched rides on the network</h2></header>
+    <header class="sh rv"><p class="kicker">2 · Route data · Map matching</p><h2>Matched rides on the network</h2></header>
     <div class="grid g64 rv d1">
       <div><div class="map" id="mm-map" role="region" aria-label="Map matching example"></div>
         <div class="mapkey"><select id="mm-pick" aria-label="Example track" style="font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px"></select>
@@ -163,28 +145,99 @@
       <div class="stack">
         <div class="kpis" id="mm-kpis" style="grid-template-columns:1fr 1fr"></div>
         <p class="small" id="mm-stat"></p>
-        <p class="takeaway heat"><span id="wrongfac">21%</span> of rides include a stretch against a one-way bike lane. Observed routes are therefore matched on a permissive network, while alternatives are generated on the legal network.</p>
+        <p class="takeaway heat"><span id="wrongfac">21%</span> of rides include a stretch against a one-way rule. Recorded rides are therefore matched with one-way rules relaxed, while the alternative routes in 4.3 use only legal directions.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="scene alt" id="s-sub" data-part="3 · Routes" data-title="Station-to-station routes">
+<section class="scene alt" id="s-sub" data-part="2 · Route data" data-title="Linking rides to Indego station pairs">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">3 · Linking rides to Indego</p><h2>Each matched ride is cut into station-to-station routes</h2>
-      <p class="lead">A ride that passes within 75 m of one Indego station and later of another provides one observed route between them, whatever the purpose of the whole ride.</p></header>
-    <figure class="rv d1"><img class="fig" src="../thesis-proposal/assets/pilot-trajectory-stages.webp" alt="One ride shown as GPS points, matched segments, station anchors and the extracted route."><figcaption>GPS points → matched segments → 75 m station anchors → the extracted 675 m route.</figcaption></figure>
+    <header class="sh rv"><p class="kicker">2 · Route data · Linking to Indego</p><h2>Each matched ride is cut into station-to-station routes</h2>
+      <p class="lead">A ride that passes within 75 m of one Indego station and later within 75 m of another provides one observed route between them, whatever the purpose of the whole ride. Indego trips between those stations are then split over the observed routes in proportion to the riders who used each.</p></header>
+    <figure class="rv d1"><img class="fig" src="assets/fig/pilot-trajectory-stages.webp" alt="One ride shown as GPS points, matched segments, station anchors and the extracted route."><figcaption>GPS points → matched segments → 75 m station anchors → the extracted 675 m route.</figcaption></figure>
     <div class="grid g2 rv d2" style="margin-top:24px">
       <div class="kpis" id="sp-kpis"></div>
-      <p class="takeaway" style="margin:0">Summer 2026 rides cover 33% of Indego trips with at least 3 riders per station pair. Pooling rides from 2016–2026 raises coverage to 78%.</p>
+      <p class="takeaway" style="margin:0">Station pairs with at least 3 riders carry 33% of summer 2026 Indego trips. Trips between other stations are placed on the shortest legal route.</p>
     </div>
   </div>
 </section>
 
-<section class="scene" id="explorer" data-part="3 · Routes" data-title="Observed routes">
+<!-- ============================================================ 3 · street environment -->
+<section class="scene" id="s-fac" data-part="3 · Street environment" data-title="Bike facilities">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">3 · Result</p><h2>Riders accept a small detour for more bike facility</h2>
-      <p class="lead">Across all covered station pairs, observed routes are 8% longer than the shortest legal route and have 64% bike facility, compared with 54%.</p></header>
+    <header class="sh rv"><p class="kicker">3 · Street environment · Bike facilities</p><h2>Bike facilities on every segment, by direction of travel</h2>
+      <p class="lead">Riders detour mainly for bike lanes and trails, and in Philadelphia many shaded routes are also trails or bike lanes. Facilities are therefore measured first, so that the route choice model can separate their effect from the effect of shade.</p></header>
+    <div class="grid g46 rv d1">
+      <div class="stack">
+        <ol class="steps compact">
+          <li><b>City bike network joined to OpenStreetMap</b>City bike lanes are matched to network segments within 20 m and 30°; facilities recorded only in OpenStreetMap are added.</li>
+          <li><b>Six classes</b>Protected, buffered, painted lane, shared lane, off-street trail and bike-permitted path.</li>
+          <li><b>Direction</b>Each segment records in which directions a facility exists and which directions are legal for bicycles.</li>
+        </ol>
+        <div class="chart" id="ch-fac"></div>
+      </div>
+      <div><div class="map" id="fac-map" role="region" aria-label="Bike facilities by class"></div><div class="mapkey" id="fac-key"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene alt" id="s-shade" data-part="3 · Street environment" data-title="Tree shade: method">
+  <div class="scene-in">
+    <header class="sh rv"><p class="kicker">3 · Street environment · Tree shade</p><h2>Tree shade on every street segment, hour by hour</h2>
+      <p class="lead">A tree shades a street where its crown hangs over it, and also where its shadow falls. Shadows move with the sun, so the same street can be sunny at noon and shaded at 6 pm.</p></header>
+    <div class="grid g46 rv d1">
+      <ol class="steps compact">
+        <li><b>Where the trees are</b>Tree cover from the 2018 land cover (0.5 ft), on a 2 m grid.</li>
+        <li><b>How tall they are</b>Meta / WRI canopy height map (about 1 m), checked against the city's 2022 lidar.</li>
+        <li><b>Where the sun is</b>NOAA solar position for the 15th of June, July and August, every hour from 7:30 to 19:30.</li>
+        <li><b>Which points are shaded</b>A point is shaded if a crown is above it, or if a tree in the direction of the sun is taller than the sun's ray at that distance. Crowns let 20% of sunlight through.</li>
+        <li><b>Shade per segment</b>Points every 2 m along the segment, at 0, ±2.5 and ±5 m across. Tree shade = share of sunlight blocked by trees.</li>
+      </ol>
+      <div class="stack">
+        <div class="chart" style="padding:12px"><div class="ctl"><div class="seg" id="ts-diag-tabs" role="group" aria-label="Time"><button aria-pressed="false" data-h="9">9:30</button><button aria-pressed="true" data-h="13">13:30</button><button aria-pressed="false" data-h="18">18:30</button></div></div>
+          <svg id="ts-diag" viewBox="0 0 620 300" role="img" aria-label="Side view of a tree, the sun and sample points on a street"></svg></div>
+        <details class="code"><summary>Casting tree shadows for one hour<span class="file">scripts/thermal_shadow.py</span></summary><pre><code data-src="code-treeshade"></code></pre></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" data-part="3 · Street environment" data-title="Tree shade through a July day">
+  <div class="scene-in">
+    <header class="sh rv"><p class="kicker">3 · Street environment · Tree shade</p><h2>Shadows are long in the morning and evening, short at midday</h2></header>
+    <div class="grid g64 rv d1">
+      <div>
+        <div class="shadow-frame"><img id="ts-img" src="assets/treeshade/jul15_13.webp" alt="Tree shadows around Rittenhouse Square on July 15"><span class="sunbadge" id="ts-sun"></span><span class="north">N ↑</span><span class="scale">1.8 km across</span></div>
+        <div class="stepper"><button id="ts-play" type="button">▶ Play</button><input id="ts-range" type="range" min="0" max="12" value="6" aria-label="Hour"><output id="ts-time">13:30</output></div>
+        <p class="note">Rittenhouse and Fitler Squares, July 15. Trees green, tree shadows dark green, buildings beige (building shadows are not included).</p>
+      </div>
+      <div class="stack">
+        <div class="chart" id="ch-tshour"></div>
+        <div class="card" style="padding:14px 16px"><p class="eyebrow">Tree height check</p><p style="font-size:15.5px;margin:0">Meta heights vs the 2022 city lidar on <b id="tv-n">35,527</b> tree cells in 6 areas: median <b id="tv-meta">14.0</b> m vs <b id="tv-lidar">14.7</b> m, mean absolute difference <b id="tv-mae">4.9</b> m. Heights are right on average and noisy for single trees.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 4 · analysis -->
+<section class="scene alt" id="s-a1" data-part="4 · Analysis" data-title="4.1 Shade on today's trips">
+  <div class="scene-in">
+    <header class="sh rv"><p class="kicker">4.1 · Shade on today's trips</p><h2>Bike-share trips get the least tree shade at midday</h2>
+      <p class="lead">Each daytime Indego trip of summer 2026 is placed on its routes (observed routes for <span id="a1-obs">33%</span> of trips, otherwise the shortest legal route) and takes the tree shade of its month and departure hour.</p></header>
+    <div class="grid g46 rv d1">
+      <div class="stack"><div class="kpis" id="ts-kpis" style="grid-template-columns:1fr 1fr"></div><div class="chart" id="ch-tstrip"></div></div>
+      <div><div class="ctl"><div class="seg" id="ts-map-tabs" role="group" aria-label="Layer"><button aria-pressed="true" data-k="shade">Tree shade by hour</button><button aria-pressed="false" data-k="sun">Sun-exposed trip-km, hot hours</button></div>
+          <span id="ts-hour-ctl" class="stepper" style="margin:0;flex:1;min-width:240px"><input id="ts-map-range" type="range" min="0" max="12" value="6" aria-label="Hour"><output id="ts-map-time">13:30</output></span></div>
+        <div class="map" id="ts-map" role="region" aria-label="Tree shade by street segment"></div><div class="mapkey" id="ts-key"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="explorer" data-part="4 · Analysis" data-title="4.2 Chosen vs shortest routes">
+  <div class="scene-in">
+    <header class="sh rv"><p class="kicker">4.2 · Chosen vs shortest routes</p><h2>Riders accept a small detour for more bike facility</h2>
+      <p class="lead">Across <span id="rx-n">9,636</span> station pairs with at least 3 riders, observed routes are <span id="rx-det">8%</span> longer than the shortest legal route and have <span id="rx-fac">64% vs 54%</span> bike facility. This comparison cannot show whether shade matters, because shade and facilities often occur together.</p></header>
     <div class="grid g64 rv d1">
       <div><div class="map" id="rx-map" role="region" aria-label="Observed route explorer"></div>
         <div class="mapkey"><span><i style="background:var(--c-rwgps)"></i>observed routes (width = share of riders)</span><span style="color:var(--c-alt)"><i class="dash" style="background:var(--c-alt)"></i>shortest legal route</span></div></div>
@@ -193,40 +246,14 @@
   </div>
 </section>
 
-<!-- ============================================================ 4 · canopy -->
-<section class="scene alt" id="s-canopy" data-part="4 · Canopy" data-title="Measuring canopy along streets">
+<section class="scene alt" id="s-choice" data-part="4 · Analysis" data-title="4.3 Choice sets">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">4 · How much shade do these streets have?</p><h2>Tree canopy measured on every street segment</h2>
-      <p class="lead">The 2018 land cover raster (0.5 ft cells) marks tree canopy. Points are placed every 2 m along each segment and at nine offsets up to ±10 m across it; canopy share is the fraction of points on canopy.</p></header>
-    <div class="grid g46 rv d1">
-      <div class="stack">
-        <div class="chart" style="padding:12px"><svg id="canopy-svg" viewBox="0 0 560 290" role="img" aria-label="Sampling points across a street segment"></svg></div>
-        <details class="code"><summary>Sampling the canopy raster along each segment<span class="file">scripts/thermal_canopy.py</span></summary><pre><code data-src="code-canopy"></code></pre></details>
-      </div>
-      <div><div class="map" id="can-map" role="region" aria-label="Canopy by street segment"></div><div class="mapkey" id="can-key"></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="scene" data-part="4 · Canopy" data-title="Canopy on the streets riders use">
-  <div class="scene-in">
-    <header class="sh rv"><p class="kicker">4 · Result</p><h2>The busiest streets have the least canopy</h2></header>
-    <div class="grid g46 rv d1">
-      <div class="stack"><div class="kpis" id="can-kpis" style="grid-template-columns:1fr 1fr"></div><div class="chart" id="ch-canclass"></div></div>
-      <div><div class="map" id="sun-map" role="region" aria-label="Unshaded trip-kilometres on hot hours"></div><div class="mapkey" id="sun-key"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================================ 5 · route choice -->
-<section class="scene alt" id="s-choice" data-part="5 · Route choice" data-title="Building choice sets">
-  <div class="scene-in">
-    <header class="sh rv"><p class="kicker">5 · Do riders choose shade?</p><h2>Comparing each chosen route with its alternatives</h2>
-      <p class="lead">Each chosen route is compared with other routes available for the same station pair: routes other riders took, and routes generated on the legal network.</p></header>
+    <header class="sh rv"><p class="kicker">4.3 · Route choice model</p><h2>Comparing each chosen route with its alternatives</h2>
+      <p class="lead">The model compares the route a rider took with other routes between the same two stations. Alternatives come from two sources: routes other riders took, and routes generated on the legal network.</p></header>
     <div class="grid g2 rv d1">
       <div class="stack">
         <ol class="steps compact">
-          <li><b>Observed routes</b>Routes taken by at least 2 riders on the same station pair.</li>
+          <li><b>Observed routes</b>Routes taken by at least 2 riders between the same stations.</li>
           <li><b>Shortest legal route</b>Dijkstra search on the network, respecting one-way rules.</li>
           <li><b>Link penalty, 4 rounds</b>Lengths of the segments just used × 1.5, then search again; each round shifts the route to parallel streets.</li>
           <li><b>Keep distinct, plausible routes</b>Drop routes with ≥ 80% overlap or more than 1.6 × the shortest length.</li>
@@ -240,60 +267,57 @@
   </div>
 </section>
 
-<section class="scene" data-part="5 · Route choice" data-title="Route choice results">
+<section class="scene" data-part="4 · Analysis" data-title="4.3 Route choice results">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">5 · Result</p><h2>Bike facilities matter most; canopy gains weight on hot hours</h2>
-      <p class="lead" style="font-size:clamp(17px,1.25vw,20px)">Path-size logit, summer 2026: <b id="rq2-n">140,776</b> choices by <b id="rq2-r">1,486</b> riders on <b id="rq2-ods">11,087</b> station pairs. Utility includes length, bike facility, arterial without facility, off-street paths, minor streets, intersections, canopy, and canopy × hot hour (≥ 30 °C, <span id="rq2-hotshare">18%</span> of choices). Three choice-set designs are compared.</p></header>
+    <header class="sh rv"><p class="kicker">4.3 · Route choice model · Result</p><h2>Bike facilities matter most; tree shade gains weight in hot hours</h2>
+      <p class="lead" style="font-size:clamp(16px,1.15vw,19px)">Path-size logit on <b id="rq2-n">140,776</b> daytime choices by <b id="rq2-r">1,486</b> riders between <b id="rq2-ods">11,087</b> station pairs. Route attributes: length, bike facility, arterial without facility, off-street path, minor street, intersections, tree shade at the departure month and hour, and tree shade × hot hour (<span id="rq2-hotshare">18%</span> of choices). Three ways of building the alternatives are compared.</p></header>
     <div class="grid g64 rv d1">
       <div class="chart" id="ch-rq2"></div>
       <div class="stack">
         <p class="takeaway" style="margin:0">Bike facility is positive in all three designs: +10 percentage points is worth <span id="rq2-wtp">490–1,230 m</span> of extra distance.</p>
-        <p class="takeaway alt" style="margin:0" id="rq2-hot-take">Canopy × hot hour is positive in all three designs (significant at the 5% level in the main design): tree canopy counts for more when it is hot.</p>
-        <p class="takeaway heat" style="margin:0">The average effect of canopy changes sign with the design. The generator reproduces the chosen route in only <span id="rq2-cover">51%</span> of cases, so this estimate depends on how alternatives are built.</p>
+        <p class="takeaway alt" style="margin:0" id="rq2-hot-take">Tree shade × hot hour is positive in all three designs and significant in two: in hot hours, riders give more weight to shade.</p>
+        <p class="takeaway heat" style="margin:0">Outside hot hours, the effect of tree shade changes sign with the design. The generator reproduces the chosen route in only <span id="rq2-cover">51%</span> of cases, so this estimate depends on how alternatives are built.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================ 6 · planning -->
-<section class="scene alt" data-part="6 · Planning" data-title="Where to add trees">
+<section class="scene alt" id="s-plan" data-part="4 · Analysis" data-title="4.4 Planting scenarios">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">6 · Where would trees help most?</p><h2>Two planting scenarios for existing trips</h2>
-      <p class="lead">Summer 2026 Indego trips are placed on observed routes where at least 3 riders exist (<span id="rq3-obs">33%</span> of trips) and on the shortest legal route otherwise. Routes are held fixed.</p></header>
+    <header class="sh rv"><p class="kicker">4.4 · Planting scenarios</p><h2>Where new trees would reach the most trips</h2>
+      <p class="lead">Trips keep the routes assigned in 4.1; the scenarios do not predict route changes. Only hot daytime hours are counted (<span id="rq3-hot">24%</span> of trips).</p></header>
     <div class="grid g46 rv d1">
       <div class="stack">
-        <div class="card"><p class="eyebrow">A · Plant along busy streets</p><p style="margin:0;font-size:16px">Rank street segments by unshaded trip-km on hot hours and raise canopy to 40% on the top 20 km. <span id="rq3-a"></span></p></div>
-        <div class="card"><p class="eyebrow">B · Improve shaded alternatives</p><p style="margin:0;font-size:16px">For each station pair, find the most shaded legal route that is ≤ 15% longer and ≥ 10 points more shaded. <span id="rq3-b"></span></p></div>
+        <div class="card"><p class="eyebrow">A · Plant along busy streets</p><p style="margin:0;font-size:16px">Rank street segments by sun-exposed trip-km in hot hours. On the top 20 km, new street trees cover 40% of the street. <span id="rq3-a"></span></p></div>
+        <div class="card"><p class="eyebrow">B · Make shaded routes practical</p><p style="margin:0;font-size:16px">For each station pair, find the legal route with the most tree shade at 15:30 in July. Keep it if it is ≤ 15% longer and ≥ 10 points more shaded. <span id="rq3-b"></span></p></div>
       </div>
-      <div><div class="ctl"><div class="seg" id="rq3-tabs" role="group" aria-label="Scenario"><button aria-pressed="true" data-k="plant">A · streets to plant</button><button aria-pressed="false" data-k="link">B · missing bike facilities</button></div></div>
+      <div><div class="ctl"><div class="seg" id="rq3-tabs" role="group" aria-label="Scenario"><button aria-pressed="true" data-k="plant">A · streets to plant</button><button aria-pressed="false" data-k="link">B · shaded routes without a facility</button></div></div>
         <div class="map" id="rq3-map" role="region" aria-label="Scenario map"></div><div class="mapkey" id="rq3-key"></div></div>
     </div>
   </div>
 </section>
 
-<section class="scene" data-part="6 · Planning" data-title="Conclusions and next steps">
+<section class="scene" data-part="5 · Conclusions" data-title="Conclusions">
   <div class="scene-in">
-    <header class="sh rv"><p class="kicker">Conclusions</p><h2>What the pilot shows, and what the thesis needs next</h2></header>
+    <header class="sh rv"><p class="kicker">5 · Conclusions</p><h2>Findings and limitations</h2></header>
     <div class="grid g2 rv d1">
       <div class="card"><h3>Findings</h3><ol style="margin:6px 0 0;padding-left:22px;font-size:17px" id="concl-list">
-        <li>Hourly demand peaks near 28 °C and is 14% lower at 35 °C.</li>
-        <li>Public GPS rides provide route evidence for up to 78% of bike-share trips.</li>
-        <li>Streets carrying the most trips have about 11% canopy, below the network average of 13%.</li>
-        <li>Riders value bike facilities consistently; canopy gains weight on hot hours.</li>
-        <li id="concl-plant">Planting on 20 km of busy streets reaches about 63% of trips.</li></ol></div>
-      <div class="card"><h3>Limitations and next steps</h3><ul style="margin:6px 0 0;padding-left:22px;font-size:17px">
-        <li>RWGPS riders differ from Indego riders; reweight by trip distance, time and location.</li>
-        <li>Choice sets: generated routes miss half of chosen routes; test other generation methods.</li>
-        <li>Canopy measures shade potential; add tree height and sun position for time-specific shade.</li>
-        <li>Use travel time instead of length and allow preferences to vary across riders.</li>
-        <li>Evaluate scenarios with predicted route changes instead of fixed routes.</li></ul></div>
+        <li>Public GPS rides give observed routes for station pairs that carry a third of summer 2026 Indego trips.</li>
+        <li id="concl-shade">Tree shade on bike-share trips is lowest around midday, when it is hottest.</li>
+        <li>Riders value bike facilities consistently; tree shade gains weight in hot hours.</li>
+        <li id="concl-plant">New trees on 20 km of busy streets would reach about 62% of trips.</li></ol></div>
+      <div class="card"><h3>Limitations</h3><ul style="margin:6px 0 0;padding-left:22px;font-size:17px">
+        <li>RWGPS riders differ from Indego riders; routes should be reweighted by trip distance, time and location.</li>
+        <li>Generated alternatives miss about half of chosen routes, so the shade estimates depend on the choice set.</li>
+        <li>Tree heights are model estimates (about ± 5 m per tree); crowns are treated as solid with 20% light transmission.</li>
+        <li>Scenarios hold routes fixed; they do not predict how riders respond to new shade.</li></ul></div>
     </div>
-    <p class="rv d2" style="margin-top:28px">Code: <a href="https://github.com/kwk1001/philly-cycling-heat-thesis">github.com/kwk1001/philly-cycling-heat-thesis</a> · technical report: <a href="../report.html">report.html</a> · thesis proposal: <a href="../thesis-proposal/">slides</a></p>
+    <p class="rv d2" style="margin-top:28px">Code: <a href="https://github.com/kwk1001/philly-cycling-heat-thesis">GitHub repository</a> · technical report on map matching and route sets: <a href="../report.html">report.html</a></p>
   </div>
 </section>
 
 <footer class="site-foot">
-  Data: <a href="https://www.rideindego.com/about/data/">Indego trip data</a> · <a href="https://ridewithgps.com">Ride with GPS</a> public rides (aggregated; individual examples sampled and trimmed) · <a href="https://opendataphilly.org/datasets/bike-network/">City of Philadelphia Bike Network</a> · PASDA / University of Vermont land cover 2018 · NOAA GHCNh, Philadelphia International Airport · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.
+  Data: <a href="https://www.rideindego.com/about/data/">Indego trip data</a> · <a href="https://ridewithgps.com">Ride with GPS</a> public rides (aggregated; individual examples sampled and trimmed) · <a href="https://opendataphilly.org/datasets/bike-network/">City of Philadelphia Bike Network</a> · PASDA / University of Vermont land cover 2018 · <a href="https://registry.opendata.aws/dataforgood-fb-forestsv2/">Meta / WRI canopy height v2</a> · <a href="https://www.fisheries.noaa.gov/inport/item/70168">2022 City of Philadelphia lidar (NOAA)</a> · NOAA GHCNh, Philadelphia International Airport · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.
 </footer>
 
 <div class="bar" role="toolbar" aria-label="Presentation">
@@ -345,24 +369,28 @@ def viterbi(ce, cd, cs, straight):
         path[t - 1] = back[t, path[t]]
     return path
 </script>
-<script type="text/plain" id="code-canopy">
-with rasterio.open(LC) as r:                       # 0.5 ft land cover, EPSG:2272
-    H, W = r.height // FACTOR, r.width // FACTOR   # read the 1:8 overview (4 ft cells)
-    arr = r.read(1, out_shape=(H, W))
-    tr = r.transform * r.transform.scale(r.width / W, r.height / H)
-valid, canopy = (arr >= 1) & (arr <= 7), arr == 1
+<script type="text/plain" id="code-treeshade">
+def shadow_mask(H, az, el):
+    """H: tree height grid (m). True where the ground is in a tree's shadow."""
+    out = np.zeros(H.shape, bool)
+    t = math.tan(math.radians(el))
+    dx, dy = math.sin(math.radians(az)), -math.cos(math.radians(az))   # one step toward the sun
+    for k in range(1, int(H.max() / t / RES) + 1):
+        c, r = int(round(k * dx)), int(round(k * dy))
+        ray = k * RES * t                       # height of the sun's ray k cells away
+        # a tree k cells toward the sun that is taller than the ray shades this cell
+        np.logical_or(out, shift(H, r, c) > ray, out=out)
+    return out
 
-for e, c in zip(ed.edge_id.values, ed.coords_utm.values):
-    pts, nrm = densify(c, STEP_M)                  # a point every 2 m and the unit normal
-    for o in OFFSETS_M:                            # 0, +-2.5, +-5, +-7.5, +-10 m across
-        q = pts + nrm * o
-        ...
-col, row = ~tr * to_ft.transform(X, Y)             # UTM metres -> raster cells
-df = pd.DataFrame({"edge_id": eid, "v": valid[row, col], "c": canopy[row, col]})
-canopy10 = df[df.v].groupby("edge_id").c.mean()
+T = np.where((tree_cover >= 50) & (H_building == 0), meta_chm, 0)   # tree heights on a 2 m grid
+for m in (6, 7, 8):
+    for hr in range(7, 20):
+        az, el = sun(datetime(2026, m, 15, hr, 30, tzinfo=EDT))      # NOAA solar position
+        shaded = shadow_mask(T, az, el) | (T > 0)                     # cast shadow or under a crown
+        tree_shade[:, m, hr] = (1 - TAU) * mean_by_edge(shaded[row, col])   # TAU = 0.2 through crowns
 </script>
 
 <script src="vendor/leaflet.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

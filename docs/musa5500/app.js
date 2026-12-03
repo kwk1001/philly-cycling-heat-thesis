@@ -307,48 +307,65 @@ function whenVisible(node, fn) {
   draw();
 })();
 
-/* ================================================================ canopy sampling diagram */
-(() => {
-  const svg = $('#canopy-svg'); if (!svg) return;
-  const pxm = 9.6, cy = 150, x0 = 40, x1 = 520;
-  el('rect', { x: 0, y: 0, width: 560, height: 290, fill: '#f7f9fb', rx: 10 }, svg);
-  const trees = [[120, 70, 34], [300, 238, 30], [430, 62, 40], [470, 236, 26], [205, 232, 20]];
-  trees.forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: '#b9d9a6', opacity: .9 }, svg));
-  el('rect', { x: x0, y: cy - 34, width: x1 - x0, height: 68, fill: '#e1e6eb' }, svg);
-  el('line', { x1: x0, y1: cy, x2: x1, y2: cy, stroke: '#8796a5', 'stroke-width': 2, 'stroke-dasharray': '10 6' }, svg);
-  let n = 0, c = 0;
-  [-10, -7.5, -5, -2.5, 0, 2.5, 5, 7.5, 10].forEach(o => {
-    const y = cy + o * pxm;
-    for (let x = x0 + 4; x < x1; x += 2 * pxm) {
-      const on = trees.some(([tx, ty, r]) => (x - tx) ** 2 + (y - ty) ** 2 <= r * r);
-      n++; c += on;
-      el('circle', { cx: x, cy: y, r: 3.2, fill: on ? C.canopy : '#fff', stroke: on ? C.canopy : '#8796a5', 'stroke-width': 1.2 }, svg);
-    }
-  });
-  el('line', { x1: 530, y1: cy - 10 * pxm, x2: 530, y2: cy + 10 * pxm, stroke: '#55697c', 'stroke-width': 1.5 }, svg);
-  text(svg, 536, cy - 10 * pxm + 6, '+10 m', { style: 'font:12px var(--sans);fill:#55697c' });
-  text(svg, 536, cy + 10 * pxm, '−10 m', { style: 'font:12px var(--sans);fill:#55697c' });
-  text(svg, x0, 284, `Street segment · points every 2 m · ${c} of ${n} on canopy → canopy share ${Math.round(c / n * 100)}%`, { style: 'font:13px var(--sans);fill:#24384a' });
-})();
-
 /* ================================================================ data-driven sections */
+const hh = h => `${h}:30`;
+function stepper(range, out, n, onStep, play, ms = 900) {
+  const r = $(range); if (!r) return;
+  const show = () => { const k = +r.value; onStep(k); };
+  r.oninput = show;
+  let tm = null; const btn = play && $(play);
+  if (btn) btn.onclick = () => {
+    if (tm) { clearInterval(tm); tm = null; btn.textContent = '▶ Play'; return; }
+    btn.textContent = '❚❚ Pause';
+    if (+r.value >= +r.max) r.value = r.min;
+    tm = setInterval(() => { if (+r.value >= +r.max) { clearInterval(tm); tm = null; btn.textContent = '▶ Play'; return; } r.value = +r.value + 1; show(); }, ms);
+  };
+  show();
+}
+
 load('site').then(S => {
   const dates = S.weekly.date.map(d => new Date(d));
   lineChart($('#ch-weekly'), {
-    title: 'Indego trips per day, weekly average', note: 'All bike types; e-bike trips shown from mid-2018.', h: 360,
+    title: 'Indego trips per day, weekly average', note: 'All bike types; e-bike trips shown from mid-2018.', h: 250,
     x: dates, xfmt: d => 'Week of ' + d.toISOString().slice(0, 10), xticks: [2016, 2018, 2020, 2022, 2024, 2026].map(y => [new Date(`${y}-01-01`), String(y)]),
     series: [{ name: 'All trips', color: C.indego, values: S.weekly.total }, { name: 'E-bike trips', color: C.alt, values: S.weekly.electric.map((v, i) => dates[i] < new Date('2018-06-01') ? null : v) }],
   });
   const fn = $('#funnel'), top = S.funnel[0][1];
   fn.innerHTML = S.funnel.map(([l, v]) => `<div class="f"><div class="barf"><i data-w="${(v / top * 100).toFixed(1)}"></i><span>${l}</span></div><b>${fmt(v)}</b></div>`).join('');
   whenVisible(fn, () => $$('i', fn).forEach((b, k) => setTimeout(() => b.style.width = b.dataset.w + '%', k * 180)));
-  const fk = S.fac_km, facName = { protected: 'Protected', buffered: 'Buffered', conventional: 'Painted lane', shared: 'Shared / sharrow', trail: 'Off-street trail', bike_path: 'Bike-permitted path' };
-  hbars($('#ch-fac'), { title: 'Bike facilities on the network, km of segments', note: `${fmt(fk.reduce((s, r) => s + r[1], 0))} km with a facility (city layer, OSM, or both).`, rows: fk.map(r => facName[r[0]] || r[0]), series: [{ name: 'km', color: C.rwgps, values: fk.map(r => r[1]) }], labelW: 150 });
+  const fk = S.fac_km;
+  hbars($('#ch-fac'), { title: 'Network km with a bike facility', note: `${fmt(fk.reduce((s, r) => s + r[1], 0))} km in total (city layer, OpenStreetMap, or both).`, rows: fk.map(r => FAC[r[0]] ? FAC[r[0]][0] : r[0]), series: [{ name: 'km', color: C.rwgps, values: fk.map(r => r[1]) }], labelW: 150 });
   const mm = S.mm;
-  set('#wrongfac', mm.fac_wrong_trips_pct + '%');
-  set('#mm-kpis', kp(fmt(mm.inputs.trips), 'summer-2026 rides matched') + kp(mm.qa[2] + '%', 'of GPS points matched to a segment') + kp(mm.qa[3] + ' m', 'mean GPS offset') + kp(`${mm.params.sigma} / ${mm.params.beta} m`, 'estimated σ / β'));
+  set('#wrongfac', Math.round(mm.fac_wrong_trips_pct) + '%');
+  set('#mm-kpis', kp(fmt(mm.inputs.trips), 'summer 2026 rides matched') + kp(mm.qa[2] + '%', 'of GPS points matched to a segment') + kp(mm.qa[3] + ' m', 'mean GPS offset') + kp(`${mm.params.sigma} / ${mm.params.beta} m`, 'estimated σ / β'));
   const sp = S.sp;
   set('#sp-kpis', kp(fmt(sp.n), 'station-to-station routes, summer 2026') + kp(fmt(sp.users), 'riders') + kp(sp.det_med.toFixed(2), 'median length relative to the shortest legal route'));
+  const all = S.rfac[S.rfac.length - 1];
+  set('#rx-n', fmt(all[1])); set('#rx-det', Math.round((all[9] - 1) * 100) + '%'); set('#rx-fac', `${pct(all[3])} vs ${pct(all[4])}`);
+});
+
+/* ---------------------------------------------------------------- Indego stations and bike facilities */
+const FAC = { protected: ['Protected', '#0b6b4f'], buffered: ['Buffered', '#25a073'], conventional: ['Painted lane', '#79c39b'], shared: ['Shared lane', '#d39c2f'], trail: ['Off-street trail', '#2563b8'], bike_path: ['Bike-permitted path', '#8db3e2'] };
+load('extras').then(X => {
+  const yearOf = m => +X.months[m].slice(0, 4);
+  set('#st-now', fmt(X.active[X.active.length - 1])); set('#st-first', fmt(X.active[0]));
+  const YC = y => y <= 2018 ? '#173d65' : y <= 2022 ? '#3f7fc4' : '#93bde6';
+  whenVisible($('#st-map'), () => {
+    const map = L.map('st-map', { scrollWheelZoom: false, preferCanvas: true }).setView([39.957, -75.168], 12); tiles().addTo(map);
+    const mk = X.stations.map(([la, lo, m0, m1]) => ({ y0: yearOf(m0), y1: yearOf(m1), c: L.circleMarker([la, lo], { radius: 4.5, weight: 1, color: '#fff', fillColor: YC(yearOf(m0)), fillOpacity: .95 }) }));
+    const lay = L.layerGroup().addTo(map);
+    stepper('#st-year', null, 0, () => {
+      const y = +$('#st-year').value; $('#st-out').textContent = y; lay.clearLayers();
+      let n = 0; mk.forEach(s => { if (s.y0 <= y && s.y1 >= y) { s.c.setStyle({ fillColor: s.y0 === y && y > 2016 ? C.heat : YC(s.y0) }); s.c.addTo(lay); n++; } });
+      set('#st-key', `<span><b>${n}</b>&nbsp;stations active in ${y}</span><span><i style="background:${C.heat};height:9px;width:9px;border-radius:50%"></i>opened that year</span>` + [[2016, '2016–18'], [2019, '2019–22'], [2023, '2023–26']].map(([v, l]) => `<span><i style="background:${YC(v)};height:9px;width:9px;border-radius:50%"></i>opened ${l}</span>`).join(''));
+    }, '#st-play', 800);
+  });
+  whenVisible($('#fac-map'), () => {
+    const map = L.map('fac-map', { scrollWheelZoom: false, preferCanvas: true }).setView([39.955, -75.17], 13); tiles().addTo(map);
+    const r = L.canvas({ padding: .3 });
+    Object.entries(X.fac).forEach(([k, list]) => list.forEach(c => L.polyline(pairs(c), { renderer: r, color: (FAC[k] || ['', '#888'])[1], weight: k === 'protected' || k === 'trail' ? 3 : 2.2, opacity: .95 }).addTo(map)));
+    set('#fac-key', Object.entries(FAC).map(([k, [n, c]]) => `<span><i style="background:${c}"></i>${n}</span>`).join(''));
+  });
 });
 
 whenVisible($('#mm-map'), () => load('matching').then(M => {
@@ -366,104 +383,169 @@ whenVisible($('#mm-map'), () => load('matching').then(M => {
   pick.onchange = () => draw(+pick.value); draw(0);
 }));
 
-whenVisible($('#rx-map'), () => load('routes').then(R => {
-  const map = L.map('rx-map', { scrollWheelZoom: false }).setView([39.955, -75.17], 14); tiles().addTo(map);
-  const layer = L.layerGroup().addTo(map), pick = $('#rx-pick');
-  const ods = R.ods.map((o, i) => ({ ...o, i })).sort((a, b) => b.indego - a.indego);
-  const def = ods.find(o => o.o === '3475' && o.d === '3051') || ods[0];
-  pick.innerHTML = ods.map(o => `<option value="${o.i}" ${o === def ? 'selected' : ''}>${o.on} → ${o.dn} (${fmt(o.indego)} trips)</option>`).join('');
-  const geom = ids => ids.filter(e => R.edges[e]).map(e => pairs(R.edges[e]));
-  let sel = 0;
-  const draw = idx => {
-    const o = R.ods[idx]; layer.clearLayers(); const all = [];
-    all.push(L.polyline(geom(o.sp.e), { color: C.alt, weight: 4, dashArray: '7 7', opacity: .95 }).addTo(layer));
-    const cls = o.cl.slice(0, 4);
-    cls.forEach((c, k) => { const pl = L.polyline(geom(c.e), { color: C.rwgps, weight: 3 + 9 * c.share, opacity: k === sel ? .95 : .35 }).addTo(layer); pl.on('click', () => { sel = k; draw(idx); }); all.push(pl); });
-    [o.o, o.d].forEach((s, k) => { const p = R.stations[s]; if (p) L.circleMarker([p[0], p[1]], { radius: 7, color: '#fff', weight: 2, fillColor: C.indego, fillOpacity: 1 }).bindTooltip((k ? 'D · ' : 'O · ') + p[2]).addTo(layer); });
-    map.fitBounds(L.featureGroup(all).getBounds(), { padding: [30, 30] });
-    set('#rx-head', `<b>${o.on} → ${o.dn}</b>${fmt(o.indego)} Indego trips · ${fmt(o.users)} RWGPS riders`);
-    set('#rx-routes', cls.map((c, k) => `<button type="button" data-k="${k}" aria-pressed="${k === sel}"><i style="background:${C.rwgps}"></i>Route ${k + 1} · ${fmt(c.len)} m<span class="s">${pct(c.share)} of riders</span></button>`).join('') + `<button type="button" disabled aria-pressed="true"><i style="background:${C.alt}"></i>Shortest legal route · ${fmt(o.sp.len)} m<span class="s">reference</span></button>`);
-    $$('#rx-routes button[data-k]').forEach(b => b.onclick = () => { sel = +b.dataset.k; draw(idx); });
-    const c = cls[sel] || cls[0], s = o.sp;
-    const rows = [['Bike facility', c.fac, s.fac], ['Arterial, no facility', c.art, s.art], ['Tree canopy', c.can, s.can]];
-    set('#rx-bars', `<div class="small">Route ${sel + 1} <span style="color:${C.rwgps}">■</span> vs shortest <span style="color:${C.alt}">■</span></div>` + rows.map(([n, a, b]) => `<div class="row"><span>${n}</span><div class="t"><i style="width:${a * 100}%;background:${C.rwgps}"></i></div><span class="v">${pct(a)}</span></div><div class="row"><span></span><div class="t"><i style="width:${b * 100}%;background:${C.alt}"></i></div><span class="v">${pct(b)}</span></div>`).join(''));
-  };
-  pick.onchange = () => { sel = 0; draw(+pick.value); };
-  draw(def.i);
-}));
+load('routes').then(R => {
+  const ex = R.ods.find(o => o.o === '3475' && o.d === '3051');
+  if (ex) {
+    const c = ex.cl[0], s = ex.sp;
+    set('#ex-trips', fmt(ex.indego));
+    set('#ex-sp-h', `Shortest legal route · ${fmt(s.len)} m`); set('#ex-sp', `${pct(s.fac)} bike facility · ${pct(s.ts)} tree shade`);
+    set('#ex-cl-h', `Most common recorded route · ${fmt(c.len)} m · ${pct(c.share)} of riders`); set('#ex-cl', `${pct(c.fac)} bike facility · ${pct(c.ts)} tree shade`);
+  }
+  whenVisible($('#rx-map'), () => {
+    const map = L.map('rx-map', { scrollWheelZoom: false }).setView([39.955, -75.17], 14); tiles().addTo(map);
+    const layer = L.layerGroup().addTo(map), pick = $('#rx-pick');
+    const ods = R.ods.map((o, i) => ({ ...o, i })).sort((a, b) => b.indego - a.indego);
+    const def = ods.find(o => o.o === '3475' && o.d === '3051') || ods[0];
+    pick.innerHTML = ods.map(o => `<option value="${o.i}" ${o === def ? 'selected' : ''}>${o.on} → ${o.dn} (${fmt(o.indego)} trips)</option>`).join('');
+    const geom = ids => ids.filter(e => R.edges[e]).map(e => pairs(R.edges[e]));
+    let sel = 0;
+    const draw = idx => {
+      const o = R.ods[idx]; layer.clearLayers(); const all = [];
+      all.push(L.polyline(geom(o.sp.e), { color: C.alt, weight: 4, dashArray: '7 7', opacity: .95 }).addTo(layer));
+      const cls = o.cl.slice(0, 4);
+      cls.forEach((c, k) => { const pl = L.polyline(geom(c.e), { color: C.rwgps, weight: 3 + 9 * c.share, opacity: k === sel ? .95 : .35 }).addTo(layer); pl.on('click', () => { sel = k; draw(idx); }); all.push(pl); });
+      [o.o, o.d].forEach((s, k) => { const p = R.stations[s]; if (p) L.circleMarker([p[0], p[1]], { radius: 7, color: '#fff', weight: 2, fillColor: C.indego, fillOpacity: 1 }).bindTooltip((k ? 'D · ' : 'O · ') + p[2]).addTo(layer); });
+      map.fitBounds(L.featureGroup(all).getBounds(), { padding: [30, 30] });
+      set('#rx-head', `<b>${o.on} → ${o.dn}</b>${fmt(o.indego)} Indego trips · ${fmt(o.users)} RWGPS riders`);
+      set('#rx-routes', cls.map((c, k) => `<button type="button" data-k="${k}" aria-pressed="${k === sel}"><i style="background:${C.rwgps}"></i>Route ${k + 1} · ${fmt(c.len)} m<span class="s">${pct(c.share)} of riders</span></button>`).join('') + `<button type="button" disabled aria-pressed="true"><i style="background:${C.alt}"></i>Shortest legal route · ${fmt(o.sp.len)} m<span class="s">reference</span></button>`);
+      $$('#rx-routes button[data-k]').forEach(b => b.onclick = () => { sel = +b.dataset.k; draw(idx); });
+      const c = cls[sel] || cls[0], s = o.sp;
+      const rows = [['Bike facility', c.fac, s.fac], ['Arterial, no facility', c.art, s.art], ['Tree shade, July day', c.ts, s.ts]];
+      set('#rx-bars', `<div class="small">Route ${sel + 1} <span style="color:${C.rwgps}">■</span> vs shortest <span style="color:${C.alt}">■</span></div>` + rows.map(([n, a, b]) => `<div class="row"><span>${n}</span><div class="t"><i style="width:${(a || 0) * 100}%;background:${C.rwgps}"></i></div><span class="v">${pct(a)}</span></div><div class="row"><span></span><div class="t"><i style="width:${(b || 0) * 100}%;background:${C.alt}"></i></div><span class="v">${pct(b)}</span></div>`).join(''));
+    };
+    pick.onchange = () => { sel = 0; draw(+pick.value); };
+    draw(def.i);
+  });
+});
 
-/* ---------------------------------------------------------------- canopy, route choice, planning */
-const CAN = [[5, '#e3efd9'], [15, '#b4d69c'], [30, '#79b764'], [50, '#3f8e3c'], [101, '#1d5c27']];
-const canColor = v => CAN.find(([t]) => v < t)[1];
+/* ---------------------------------------------------------------- tree shade, route choice, planting */
+const TS = [[5, '#f1ede2'], [15, '#cfe0b8'], [30, '#93c27c'], [50, '#4f9447'], [101, '#1d5c27']];
+const tsColor = v => TS.find(([t]) => v < t)[1];
 
 Promise.all([load('pilots'), load('layers')]).then(([P, Ly]) => {
-  /* ---- RQ1 */
-  const r1 = P.rq1, s1 = r1.summary, S2 = s1.specs.S2;
-  set('#rq1-n', fmt(s1.hours));
-  set('#rq1-kpis', kp(S2.peak_t.toFixed(0) + ' °C', `peak, ${pct(S2.peak_irr - 1)} above 24 °C`) + kp('−' + pct(1 - S2.irr_35_vs_peak[0]), `at 35 °C vs the peak (95% CI ${pct(1 - S2.irr_35_vs_peak[2])}–${pct(1 - S2.irr_35_vs_peak[1])})`) + kp('−' + pct(1 - s1.rain_now.light), 'in an hour with light rain'));
-  const host1 = $('#ch-rq1'), per = r1.period;
-  const draw1 = k => {
-    if (k === 0) bandChart(host1, { title: 'Hourly departures relative to 24 °C', note: 'Incidence-rate ratio with 95% confidence interval.', xlab: 'hourly air temperature, °C', refLabel: '24 °C', series: [{ name: 'Preferred model', color: C.heat, x: r1.curves.S2.t, y: r1.curves.S2.irr, lo: r1.curves.S2.lo, up: r1.curves.S2.up }] });
-    if (k === 1) bandChart(host1, { title: 'Robustness to the controls', note: 'Daily rain only (grey) vs hourly weather (orange) vs comparing hours within the same day (blue).', xlab: 'hourly air temperature, °C', refLabel: '24 °C', series: [['S1', 'Daily rain, month + year', C.grey], ['S2', 'Hourly weather, week × year', C.heat], ['S3', 'Day fixed effects', C.indego]].map(([s, n, c]) => ({ name: n, color: c, x: r1.curves[s].t, y: r1.curves[s].irr, lo: r1.curves[s].lo, up: r1.curves[s].up })) });
-    if (k === 2) bandChart(host1, { title: 'By time of day', note: 'Each curve covers the temperatures observed in that period; mornings rarely exceed 30 °C.', xlab: 'hourly air temperature, °C', series: [['morning', 'Morning 6–9', C.indego], ['midday', 'Midday 10–15', C.heat], ['evening', 'Evening 16–19', C.alt]].map(([p, n, c]) => ({ name: n, color: c, x: per[p].t, y: per[p].irr, lo: per[p].lo, up: per[p].up })) });
-  };
-  seg(host1, ['Preferred model', 'Robustness', 'Time of day'], draw1); draw1(0);
+  const T = P.tree, r3 = P.rq3, hours = T.hours;
+  const sunAt = h => T.sun_jul.find(s => s.hour === h);
 
-  /* ---- canopy */
-  const r3 = P.rq3;
-  set('#can-kpis', kp(pct(P.can_network), 'canopy within 10 m, whole network') + kp(pct(r3.canopy_trip_km), 'canopy along Indego trips, weighted by trip-km'));
-  const cc = P.can_class;
-  hbars($('#ch-canclass'), { title: 'Canopy within 10 m, by street type', rows: cc.g, series: [{ name: 'canopy', color: C.canopy, values: cc.canopy }], xfmt: v => pct(v), max: .6, labelW: 160 });
+  /* ---- side-view diagram: the sun is on the right, the street lies on the shadow side of the tree */
+  (() => {
+    const svg = $('#ts-diag'); if (!svg) return;
+    const s = 15, gy = 250, xt = 540, Ht = 14, Hb = 4.5, rc = 3.2, pts = [2, 4.5, 7, 9.5, 12];
+    const X = m => xt - m * s, Y = m => gy - m * s, cl = v => Math.max(8, Math.min(612, v));
+    const draw = h => {
+      const el0 = sunAt(h).elevation, t = Math.tan(el0 * Math.PI / 180), ux = Math.cos(el0 * Math.PI / 180), uy = Math.sin(el0 * Math.PI / 180);
+      const lo = Hb / t - rc, hi = Ht / t + rc;                      // cast shadow of the crown, metres from the trunk
+      const shaded = d => d <= rc || (d >= lo && d <= hi);
+      svg.innerHTML = '';
+      el('rect', { x: 0, y: 0, width: 620, height: 300, fill: '#f7f9fb', rx: 10 }, svg);
+      el('rect', { x: X(13.5), y: gy, width: X(.5) - X(13.5), height: 12, fill: '#dfe4e9' }, svg);
+      el('line', { x1: 8, y1: gy, x2: 612, y2: gy, stroke: '#8796a5', 'stroke-width': 1.5 }, svg);
+      [[0, -rc], [Math.max(lo, rc), Math.min(hi, 40)]].forEach(([d0, d1]) => { if (d1 > d0) el('rect', { x: cl(X(d1)), y: gy - 5, width: cl(X(d0 === 0 ? -rc : d0)) - cl(X(d1)), height: 5, fill: '#1f4e4a', opacity: .5 }, svg); });
+      // rays from the sun grazing the crown top (far end of the shadow) and the crown base (near end)
+      [hi, lo].forEach(d => {
+        const x0 = X(d); let xa = x0, ya = gy;
+        if (xa < 8) { ya = gy - (8 - x0) * t; xa = 8; }
+        let xb = 612, yb = gy - (612 - x0) * t;
+        if (yb < 8) { yb = 8; xb = x0 + (gy - 8) / t; }
+        if (ya > 8) el('line', { x1: xa, y1: ya, x2: xb, y2: yb, stroke: '#e0a33a', 'stroke-width': 1.4, 'stroke-dasharray': '5 4' }, svg);
+      });
+      el('rect', { x: X(.25), y: Y(Hb), width: .5 * s, height: Hb * s, fill: '#7a5a3c' }, svg);
+      el('ellipse', { cx: X(0), cy: Y((Ht + Hb) / 2), rx: rc * s, ry: (Ht - Hb) / 2 * s, fill: '#68a058', opacity: .95 }, svg);
+      let n = 0;
+      pts.forEach(p => { const on = shaded(p); n += on; el('circle', { cx: X(p), cy: gy + 6, r: 6, fill: on ? '#1f4e4a' : '#fff', stroke: on ? '#1f4e4a' : C.heat, 'stroke-width': 2 }, svg); });
+      el('circle', { cx: 596, cy: Math.max(24, Y(Ht) - (596 - X(0)) * t), r: 12, fill: '#f2b233' }, svg);
+      text(svg, 586, Math.max(24, Y(Ht) - (596 - X(0)) * t) + 30, `sun ${el0.toFixed(0)}°`, { style: 'font:600 13px var(--sans);fill:#8a5a00', 'text-anchor': 'middle' });
+      text(svg, X(rc) - 8, Y(Ht) + 18, `tree, ${Ht} m`, { style: 'font:600 13px var(--sans);fill:#3f6e34', 'text-anchor': 'end' });
+      text(svg, 14, gy + 36, `5 sample points across the street · ${n} shaded → tree shade ${n} / 5 × 0.8 = ${Math.round(n / 5 * 80)}%`, { style: 'font:13px var(--sans);fill:#24384a' });
+      text(svg, 14, 24, 'Side view across the street', { style: 'font:12.5px var(--sans);fill:#55697c' });
+    };
+    $$('#ts-diag-tabs button').forEach(b => b.onclick = () => { $$('#ts-diag-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(+b.dataset.h); });
+    draw(13);
+  })();
 
-  /* ---- RQ2 */
+  /* ---- July day frames */
+  stepper('#ts-range', null, 0, k => {
+    const h = hours[k], s = sunAt(h);
+    $('#ts-img').src = `assets/treeshade/jul15_${String(h).padStart(2, '0')}.webp`;
+    $('#ts-time').textContent = hh(h);
+    set('#ts-sun', `${hh(h)} · sun ${s.elevation.toFixed(0)}° high, from ${s.azimuth.toFixed(0)}°`);
+  }, '#ts-play', 900);
+  hours.forEach(h => { const i = new Image(); i.src = `assets/treeshade/jul15_${String(h).padStart(2, '0')}.webp`; });
+  lineChart($('#ch-tshour'), { title: 'Tree shade on the street network, 15 July', note: 'Share of sunlight blocked by trees, all segments weighted by length.', h: 260, x: hours, xfmt: hh, xticks: [7, 10, 13, 16, 19].map(h => [h, hh(h)]), yfmt: v => pct(v), ymax: .4,
+    series: [{ name: 'Street network', color: C.canopy, values: T.network_by_hour, width: 2.6 }] });
+  const V = T.validation;
+  set('#tv-n', fmt(V.cells)); set('#tv-meta', V.meta_median.toFixed(1)); set('#tv-lidar', V.lidar_median.toFixed(1)); set('#tv-mae', V.mae_lidar_ge2.toFixed(1));
+
+  /* ---- 4.1 shade on trips */
+  const hp = r3.hour_profile;
+  set('#a1-obs', pct(r3.share_observed_routes));
+  set('#ts-kpis', kp(pct(r3.tree_shade_day_trip_km), 'tree shade along daytime trips, weighted by trip-km') + kp(pct(r3.tree_shade_hot_trip_km), 'along trips in hot hours (≥ 30 °C)'));
+  lineChart($('#ch-tstrip'), { title: 'Tree shade by departure hour', note: 'Indego trips (trip-km weighted, June–August) vs the whole network (15 July).', h: 260, x: hp.hour, xfmt: hh, xticks: [7, 10, 13, 16, 19].map(h => [h, hh(h)]), yfmt: v => pct(v), ymax: .4,
+    series: [{ name: 'Indego trips', color: C.indego, values: hp.shaded, width: 2.6 }, { name: 'Street network', color: C.canopy, values: T.network_by_hour }] });
+  const mid = hp.shaded[hp.hour.indexOf(13)], am = hp.shaded[0];
+  set('#concl-shade', `Tree shade along bike-share trips falls from ${pct(am)} at 7:30 to ${pct(mid)} at 13:30, the hottest part of the day.`);
+
+  /* ---- 4.3 route choice */
   const r2 = P.rq2, s2 = r2.summary, D = s2.designs;
   set('#rq2-n', fmt(D.main.obs)); set('#rq2-r', fmt(D.main.fits.M1.riders)); set('#rq2-ods', fmt(s2.sample.ods));
   set('#rq2-hotshare', pct(s2.sample.hot_share)); set('#rq2-cover', pct(s2.generator_coverage.any_generated));
   const w = d => D[d].fits.M1.wtp_m_per_10pp.fac_share[0];
-  set('#rq2-wtp', `${fmt(Math.round(w('observed') / 10) * 10)}–${fmt(Math.round(w('main') / 10) * 10)} m`);
+  const ws = ['main', 'observed'].map(w).sort((a, b) => a - b);
+  set('#rq2-wtp', `${fmt(Math.round(ws[0] / 10) * 10)}–${fmt(Math.round(ws[1] / 10) * 10)} m`);
   const dn = { main: ['Main: observed + generated', C.rwgps], standard: ['Standard: own route + generated', C.alt], observed: ['Observed routes only', C.grey] };
   const coef = (d, m, t) => r2.coef.find(c => c.design === d && c.model === m && c.term === t);
   const terms = [['M1', 'len_km', 'Length (per km)', 1], ['M1', 'fac_share', 'Bike facility', .1], ['M1', 'art_nofac_share', 'Arterial, no facility', .1],
-    ['M3', 'canopy', 'Tree canopy', .1], ['M3', 'canopy_hot', 'Canopy × hot hour', .1]];
+    ['M3', 'tree_t', 'Tree shade', .1], ['M3', 'tree_t_hot', 'Tree shade × hot hour', .1]];
   forest($('#ch-rq2'), {
     title: 'Effect on route utility (per +10 percentage points; length per km)', note: 'Coefficients with 95% CI, standard errors clustered by rider. Positive = more likely to be chosen.',
     rows: terms.map(t => t[2]), xfmt: v => v.toFixed(1), labelW: 170,
     groups: Object.entries(dn).map(([k, [n, c]]) => ({ name: n, color: c, values: terms.map(([m, t, , sc]) => { const x = coef(k, m, t); return x ? [x.coef * sc, x.se * sc] : null; }) })),
   });
-  const hz = ['main', 'standard', 'observed'].map(d => coef(d, 'M3', 'canopy_hot'));
-  if (!hz.every(c => c && c.coef > 0)) set('#rq2-hot-take', 'Canopy × hot hour: ' + hz.map((c, i) => `${['main', 'standard', 'observed'][i]} ${c.coef.toFixed(2)} (SE ${c.se.toFixed(2)})`).join(', ') + '.');
+  const ds = ['main', 'standard', 'observed'], hz = ds.map(d => coef(d, 'M3', 'tree_t_hot'));
+  if (hz.every(Boolean)) {
+    const pos = hz.filter(c => c.coef > 0).length, sig = hz.filter(c => c.coef > 0 && c.z > 1.96).length;
+    const words = ['none', 'one', 'two', 'all three'];
+    set('#rq2-hot-take', pos === 3 ? `Tree shade × hot hour is positive in all three designs and significant at the 5% level in ${words[sig]}: in hot hours, riders give more weight to shade.`
+      : 'Tree shade × hot hour: ' + hz.map((c, i) => `${ds[i]} ${c.coef.toFixed(2)} (z ${c.z.toFixed(1)})`).join(', ') + '.');
+  }
 
-  /* ---- RQ3 */
+  /* ---- 4.4 planting */
   const A = r3.A, B = r3.B;
-  set('#rq3-obs', pct(r3.share_observed_routes));
-  set('#rq3-a', `Hot-hour trip-km under canopy rises from <b>${pct(r3.canopy_hot_trip_km, 1)}</b> to <b>${pct(A.canopy_hot_after, 1)}</b>; <b>${pct(A.share_trips_touching)}</b> of trips use at least one of these segments. Main streets: ${A.top_streets.slice(0, 5).map(s => s.street).join(', ')}.`);
-  set('#rq3-b', `Such a route exists for <b>${pct(B.share_hot_trips_shadier)}</b> of hot-hour trips (median +${Math.round(B.canopy_gain_median * 100)} points of canopy, ${Math.round((B.len_ratio_median - 1) * 100)}% longer). These routes have ${pct(B.fac_cool_mean)} bike facility, against ${pct(B.fac_main_mean)} on current routes. Streets without a facility on them: ${B.top_streets.slice(0, 5).map(s => s.street).join(', ')}.`);
-  set('#concl-plant', `Raising canopy on 20 km of busy streets reaches ${pct(A.share_trips_touching)} of trips.`);
+  set('#rq3-hot', pct(r3.hot_daytime_trip_share));
+  set('#rq3-a', `Tree shade along hot-hour trips rises from <b>${pct(r3.tree_shade_hot_trip_km, 1)}</b> to <b>${pct(A.tree_shade_hot_after, 1)}</b>; <b>${pct(A.share_trips_touching)}</b> of trips use at least one of these segments. Main streets: ${A.top_streets.slice(0, 5).map(s => s.street).join(', ')}.`);
+  set('#rq3-b', `Such a route exists for <b>${pct(B.share_hot_trips_shadier)}</b> of hot-hour trips (median +${Math.round(B.shade_gain_median * 100)} points of shade, ${Math.round((B.len_ratio_median - 1) * 100)}% longer). These routes have ${pct(B.fac_cool_mean)} bike facility, against ${pct(B.fac_main_mean)} on current routes. Streets on them without a facility: ${B.top_streets.slice(0, 5).map(s => s.street).join(', ')}.`);
+  set('#concl-plant', `New trees on ${A.km} km of busy streets would raise shade on hot-hour trips from ${pct(r3.tree_shade_hot_trip_km)} to ${pct(A.tree_shade_hot_after)} and reach ${pct(A.share_trips_touching)} of trips.`);
 
   layers(P, Ly);
 });
 
 function layers(P, Ly) {
   const cols = Object.fromEntries(Ly.cols.map((c, i) => [c, i]));
-  const rows = Ly.rows.map(r => ({ id: r[cols.edge_id], can: r[cols.canopy], sun: r[cols.unshaded_hot], plant: r[cols.picked], link: r[cols.link] }));
+  const rows = Ly.rows.map(r => ({ id: r[cols.edge_id], ts: r[cols.tree_jul], sun: r[cols.unshaded_hot], plant: r[cols.picked], link: r[cols.link] }));
   const geo = id => pairs(Ly.edges[id]);
   const renderer = () => L.canvas({ padding: .3 });
-
-  whenVisible($('#can-map'), () => {
-    const map = L.map('can-map', { scrollWheelZoom: false, preferCanvas: true }).setView([39.953, -75.172], 14); tiles().addTo(map);
-    const r = renderer();
-    rows.forEach(e => L.polyline(geo(e.id), { renderer: r, color: canColor(e.can), weight: e.can >= 30 ? 3.2 : 2.2, opacity: .95 }).addTo(map));
-    set('#can-key', CAN.map(([t, c], i) => `<span><i style="background:${c};height:7px"></i>${i ? CAN[i - 1][0] : 0}–${t > 100 ? 100 : t}%</span>`).join('') + '<span class="small">tree canopy within 10 m of the segment</span>');
-  });
+  const hours = Ly.hours;
 
   const loaded = rows.filter(e => e.sun > 0).map(e => e.sun).sort((a, b) => a - b);
   const q = p => loaded[Math.floor(p * (loaded.length - 1))], qs = [q(.5), q(.8), q(.95)];
   const ramp = ['#f4dcc0', '#e6a96a', '#c8620a', '#7a3505'], lc = v => ramp[qs.filter(t => v > t).length];
-  whenVisible($('#sun-map'), () => {
-    const map = L.map('sun-map', { scrollWheelZoom: false, preferCanvas: true }).setView([39.952, -75.168], 14); tiles().addTo(map);
-    const r = renderer();
-    rows.forEach(e => { if (e.sun > 0) L.polyline(geo(e.id), { renderer: r, color: lc(e.sun), weight: 1.5 + qs.filter(t => e.sun > t).length, opacity: .9 }).addTo(map); });
-    set('#sun-key', ramp.map((c, i) => `<span><i style="background:${c};height:7px"></i>${['up to median', 'to 80th pct', 'to 95th pct', 'top 5%'][i]}</span>`).join('') + '<span class="small">trip-km without canopy on hot hours (≥ 30 °C), summer 2026</span>');
+  whenVisible($('#ts-map'), () => {
+    const map = L.map('ts-map', { scrollWheelZoom: false, preferCanvas: true }).setView([39.952, -75.168], 14); tiles().addTo(map);
+    const r = renderer(), lines = rows.map(e => ({ e, pl: L.polyline(geo(e.id), { renderer: r, weight: 2.2, opacity: .95 }) }));
+    const lay = L.layerGroup().addTo(map);
+    let mode = 'shade', k = +$('#ts-map-range').value;
+    const draw = () => {
+      lay.clearLayers();
+      $('#ts-hour-ctl').style.visibility = mode === 'shade' ? 'visible' : 'hidden';
+      if (mode === 'shade') {
+        lines.forEach(({ e, pl }) => { const v = e.ts[k]; pl.setStyle({ color: tsColor(v), weight: v >= 30 ? 3.2 : 2.2 }); pl.addTo(lay); });
+        set('#ts-key', TS.map(([t, c], i) => `<span><i style="background:${c};height:7px"></i>${i ? TS[i - 1][0] : 0}–${t > 100 ? 100 : t}%</span>`).join('') + `<span class="small">sunlight blocked by trees, 15 July ${hh(hours[k])}</span>`);
+      } else {
+        lines.forEach(({ e, pl }) => { if (e.sun > 0) { pl.setStyle({ color: lc(e.sun), weight: 1.5 + qs.filter(t => e.sun > t).length }); pl.addTo(lay); } });
+        set('#ts-key', ramp.map((c, i) => `<span><i style="background:${c};height:7px"></i>${['up to median', 'to 80th pct', 'to 95th pct', 'top 5%'][i]}</span>`).join('') + '<span class="small">trip-km without tree shade in hot hours, summer 2026</span>');
+      }
+    };
+    stepper('#ts-map-range', null, 0, v => { k = v; $('#ts-map-time').textContent = hh(hours[k]); draw(); });
+    $$('#ts-map-tabs button').forEach(b => b.onclick = () => { $$('#ts-map-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); mode = b.dataset.k; draw(); });
   });
 
   whenVisible($('#rq3-map'), () => {
@@ -476,7 +558,7 @@ function layers(P, Ly) {
         else if (e.sun > 0 || e.link) L.polyline(geo(e.id), { renderer: r, color: e.link ? C.alt : '#cdd5dc', weight: e.link ? 4.5 : 1.5, opacity: e.link ? 1 : .7 }).addTo(layer);
       });
       set('#rq3-key', k === 'plant' ? `<span><i style="background:#1d5c27;height:7px"></i>top ${P.rq3.A.km} km for planting</span><span class="small">grey: other segments used by Indego trips</span>`
-        : `<span><i style="background:${C.alt};height:7px"></i>streets on more shaded alternatives without a bike facility</span>`);
+        : `<span><i style="background:${C.alt};height:7px"></i>streets on more shaded routes without a bike facility</span>`);
     };
     $$('#rq3-tabs button').forEach(b => b.onclick = () => { $$('#rq3-tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(b.dataset.k); });
     draw('plant');
@@ -499,7 +581,7 @@ function layers(P, Ly) {
       [G.o, G.d].forEach(s => { const p = Ly.stations[s]; if (p) L.circleMarker([p[0], p[1]], { radius: 8, color: '#fff', weight: 2, fillColor: C.indego, fillOpacity: 1 }).bindTooltip(p[2]).addTo(layer); });
       if (all.length) map.fitBounds(L.featureGroup(all).getBounds(), { padding: [30, 30] });
       $$('#gen-steps button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
-      set('#gen-table', '<thead><tr><th>Route</th><th class="n">m</th><th class="n">Facility</th><th class="n">Canopy</th></tr></thead><tbody>' + G.alts.filter((a, i) => a.kind !== 'observed' || i < 2).map(a => `<tr class="${steps[k].f(a) ? 'hl' : ''}"><td><span style="color:${a.kind === 'observed' ? C.rwgps : C.alt}">■</span> ${name(a)}</td><td class="n">${fmt(a.len)}</td><td class="n">${pct(a.fac)}</td><td class="n">${pct(a.can)}</td></tr>`).join('') + '</tbody>');
+      set('#gen-table', '<thead><tr><th>Route</th><th class="n">m</th><th class="n">Facility</th><th class="n">Tree shade</th></tr></thead><tbody>' + G.alts.filter((a, i) => a.kind !== 'observed' || i < 2).map(a => `<tr class="${steps[k].f(a) ? 'hl' : ''}"><td><span style="color:${a.kind === 'observed' ? C.rwgps : C.alt}">■</span> ${name(a)}</td><td class="n">${fmt(a.len)}</td><td class="n">${pct(a.fac)}</td><td class="n">${pct(a.ts)}</td></tr>`).join('') + '</tbody>');
     };
     set('#gen-steps', steps.map(s => `<button type="button">${s.label}</button>`).join(''));
     $$('#gen-steps button').forEach((b, i) => b.onclick = () => { k = i; draw(); });
