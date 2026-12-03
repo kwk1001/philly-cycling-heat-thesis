@@ -10,7 +10,8 @@ const NS = 'http://www.w3.org/2000/svg';
 const fmt = (v, d = 0) => v == null || Number.isNaN(v) ? '–' : Number(v).toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d });
 const pct = (v, d = 0) => v == null || Number.isNaN(v) ? '–' : (v * 100).toFixed(d) + '%';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const load = n => fetch(`data/${n}.json`).then(r => r.json());
+const DATA_V = 8;   // bump when data/*.json change, so browsers do not reuse cached files
+const load = n => fetch(`data/${n}.json?v=${DATA_V}`).then(r => r.json());
 function el(tag, attrs = {}, parent) { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; }
 function text(parent, x, y, s, attrs = {}) { const t = el('text', { x, y, ...attrs }, parent); t.textContent = s; return t; }
 const set = (sel, html) => { const n = $(sel); if (n) n.innerHTML = html; };
