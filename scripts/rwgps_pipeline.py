@@ -59,7 +59,9 @@ from zoneinfo import ZoneInfo
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "data" / "rwgps"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thesis_paths import RWGPS_DIR  # noqa: E402
+BASE = RWGPS_DIR
 DB_PATH = BASE / "state.sqlite"
 TCX_DIR = BASE / "tcx"
 # compact tracks (time, lat, lon, ele; ~10 KB per trip); override with RWGPS_TRK_DIR

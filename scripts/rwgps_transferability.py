@@ -31,7 +31,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rwgps_mapmatch import EDGES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-RW = ROOT / "data/rwgps"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thesis_paths import RWGPS_DIR  # noqa: E402
+RW = RWGPS_DIR
 TRIM, MIN_U, N_PERM = 150.0, 3, 20
 SLOW_KMH = 18.0
 SPORT = {"cycling:road", "cycling:gravel", "cycling:mountain", "cycling:cyclocross", "cycling:track"}

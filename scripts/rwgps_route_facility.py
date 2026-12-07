@@ -34,6 +34,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rwgps_mapmatch import EDGES, NET_NAME, bike_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thesis_paths import RWGPS_DIR  # noqa: E402
 CLASSES = ["protected", "buffered", "conventional", "shared", "trail", "bike_path"]
 LOWSTRESS = ["protected", "buffered", "trail", "bike_path"]
 ARTERIAL = {"trunk", "primary", "secondary", "trunk_link", "primary_link", "secondary_link"}
@@ -110,7 +112,7 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--anchor", default="75")
     a = ap.parse_args()
-    rdir = ROOT / f"data/rwgps/routes/{a.tag}_a{a.anchor}"
+    rdir = RWGPS_DIR / f"routes/{a.tag}_a{a.anchor}"
     ed = pd.read_parquet(EDGES, columns=["u", "v", "length_m", "highway", "oneway", "oneway:bicycle", "junction",
                                          "cycleway", "cycleway:left", "cycleway:right", "cycleway:both"])
     bdir = bike_dir(ed)

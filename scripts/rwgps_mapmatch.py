@@ -54,8 +54,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thesis_paths import RWGPS_DIR  # noqa: E402
 OSM_DIR = ROOT / "data" / "reference" / "osm"
-RW = ROOT / "data" / "rwgps"
+RW = RWGPS_DIR
 NET_NAME = os.environ.get("RWGPS_NET", "main")      # network profile = folder under data/reference/osm
 NET_DIR = OSM_DIR / NET_NAME
 EDGES = NET_DIR / "edges.parquet"

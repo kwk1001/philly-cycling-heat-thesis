@@ -51,6 +51,8 @@ if sys_path not in sys.path:
 from rwgps_mapmatch import bike_dir  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thesis_paths import RWGPS_DIR  # noqa: E402
 from rwgps_mapmatch import EDGES  # noqa: E402  (network profile chosen by RWGPS_NET)
 ANCHOR_R, VISIT_GAP_M = 75.0, 200.0           # ANCHOR_R is set by --anchor
 SPUR_M, LOOP_M = 60.0, 250.0
@@ -371,20 +373,46 @@ def main():
     ap.add_argument("--tag", default="v2")
     ap.add_argument("--anchor", type=float, default=75.0)
     args = ap.parse_args()
-    global ANCHOR_R
-    ANCHOR_R = args.anchor
     Y = args.year
-    out = ROOT / f"data/rwgps/routes/{args.tag}_a{args.anchor:g}"
-    out.mkdir(parents=True, exist_ok=True)
+    st = pd.read_parquet(RWGPS_DIR / f"derived/stations_{Y}.parquet")
+    build(label=Y, anchor=args.anchor, st=st, out=RWGPS_DIR / f"routes/{args.tag}_a{args.anchor:g}",
+          od=indego_summer_od(Y),
+          walks_file=RWGPS_DIR / f"matched/walks_{Y}_{args.tag}.parquet",
+          traversals_file=RWGPS_DIR / f"matched/traversals_{Y}_{args.tag}.parquet",
+          trips_file=RWGPS_DIR / f"points/trips_{Y}.parquet",
+          groups_file=RWGPS_DIR / f"derived/trip_group_{Y}.parquet")
 
+
+def indego_summer_od(Y):
+    """Indego OD demand, summer of year Y, eligible flows between distinct stations (keys = station ids)."""
+    ind = pd.read_parquet(ROOT / "data/indego/trips.parquet",
+                          columns=["start_time_local", "start_station_id", "end_station_id", "eligible_flow",
+                                   "flag_same_station"], filters=[("year", "=", Y)])
+    ind = ind[ind.start_time_local.dt.month.between(6, 8) & ind.eligible_flow & ~ind.flag_same_station]
+    return ind.groupby([ind.start_station_id.astype(str).rename("o"),
+                        ind.end_station_id.astype(str).rename("d")]).size().rename("indego_trips").reset_index()
+
+
+def build(label, anchor, st, out, od, walks_file, traversals_file, trips_file, groups_file, report=True):
+    """Route sets for one batch of matched trips.
+
+    st     anchors: station_id (str key used for o/d), x, y (EPSG:32618)
+    od     Indego demand to attach: o, d, indego_trips (same keys as st.station_id)
+    label  suffix of the output files in out (e.g. the year)
+    """
+    global ANCHOR_R
+    ANCHOR_R = anchor
+    Y = label
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
     net = Net()
-    st = pd.read_parquet(ROOT / f"data/rwgps/derived/stations_{Y}.parquet")
+    st = st.copy()
     st["station_id"] = st.station_id.astype(str)
-    wf = ROOT / f"data/rwgps/matched/walks_{Y}_{args.tag}.parquet"
+    wf = Path(walks_file)
     if wf.exists():
         w = pd.read_parquet(wf)
     else:
-        tv = pd.read_parquet(ROOT / f"data/rwgps/matched/traversals_{Y}_{args.tag}.parquet",
+        tv = pd.read_parquet(traversals_file,
                              columns=["trip_id", "part", "chain", "edge_id", "dir", "t_enter", "t_exit", "filled",
                                       "cover_m"])
         log(f"{len(tv):,} traversals")
@@ -445,8 +473,8 @@ def main():
     log("anchor-to-anchor shortest paths done")
 
     # attributes of the observation
-    tr = pd.read_parquet(ROOT / f"data/rwgps/points/trips_{Y}.parquet", columns=["trip_id", "user_hash"])
-    grp = pd.read_parquet(ROOT / f"data/rwgps/derived/trip_group_{Y}.parquet")
+    tr = pd.read_parquet(trips_file, columns=["trip_id", "user_hash"])
+    grp = pd.read_parquet(groups_file)
     sp = sp.merge(tr, on="trip_id", how="left")
     sp["grp"] = sp.trip_id.map(grp.partners).fillna(0).values > 0
     loc = pd.to_datetime(sp.t_o, unit="s", utc=True).dt.tz_convert("America/New_York")
@@ -456,13 +484,6 @@ def main():
     routes["o"], routes["d"] = st.station_id.values[routes.o.values], st.station_id.values[routes.d.values]
     sp["w"] = 1.0 / sp.groupby(["o", "d", "user_hash"]).trip_id.transform("size")
 
-    # Indego OD demand, summer, eligible flows between distinct stations
-    ind = pd.read_parquet(ROOT / "data/indego/trips.parquet",
-                          columns=["start_time_local", "start_station_id", "end_station_id", "eligible_flow",
-                                   "flag_same_station"], filters=[("year", "=", Y)])
-    ind = ind[ind.start_time_local.dt.month.between(6, 8) & ind.eligible_flow & ~ind.flag_same_station]
-    od = ind.groupby([ind.start_station_id.astype(str).rename("o"),
-                      ind.end_station_id.astype(str).rename("d")]).size().rename("indego_trips").reset_index()
     sid = pd.Series(np.arange(len(st)), index=st.station_id)
     od = od[od.o.isin(sid.index) & od.d.isin(sid.index)]
 
@@ -537,6 +558,8 @@ def main():
     sp.drop(columns=["run", "row_o", "row_d"]).to_parquet(out / f"subpaths_{Y}.parquet", index=False)
     routes.to_parquet(out / f"routes_{Y}.parquet", index=False)
     log("written to", out)
+    if not report:
+        return
 
     # ------------------------------------------------------------------ report
     ok = sp.det_sp.notna() & np.isfinite(sp.det_sp)

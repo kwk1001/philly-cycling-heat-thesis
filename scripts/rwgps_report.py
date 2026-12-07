@@ -28,8 +28,10 @@ from rwgps_mapmatch import DROP_FOOTWAY, DROP_SERVICE, bike_dir  # noqa: E402
 from shp_reader import read_dbf  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thesis_paths import RWGPS_DIR  # noqa: E402
 OSM = ROOT / "data/reference/osm"
-RW = ROOT / "data/rwgps"
+RW = RWGPS_DIR
 OUT = ROOT / "result/07_rwgps_mapmatch/maps/report.html"
 TF = Transformer.from_crs(32618, 4326, always_xy=True)
 TU = Transformer.from_crs(4326, 32618, always_xy=True)

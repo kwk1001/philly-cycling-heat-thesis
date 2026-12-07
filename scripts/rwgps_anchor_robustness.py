@@ -16,6 +16,9 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thesis_paths import RWGPS_DIR  # noqa: E402
 TRIM = 150.0
 
 
@@ -48,11 +51,11 @@ def main():
     ap.add_argument("--tag", default="v2")
     ap.add_argument("--ref", default="75")
     args = ap.parse_args()
-    base = ROOT / "data/rwgps/routes"
+    base = RWGPS_DIR / "routes"
     from rwgps_mapmatch import EDGES
     ed = pd.read_parquet(EDGES, columns=["length_m", "coords_utm"])
     mid, L = edge_mid(ed), ed.length_m.values
-    st = pd.read_parquet(ROOT / "data/rwgps/derived/stations_2026.parquet")
+    st = pd.read_parquet(RWGPS_DIR / "derived/stations_2026.parquet")
     stxy = st.assign(station_id=st.station_id.astype(str)).set_index("station_id")[["x", "y"]]
     dirs = sorted(base.glob(f"{args.tag}_a*"), key=lambda p: float(p.name.split("_a")[1]))
     ref = od_edge_shares(base / f"{args.tag}_a{args.ref}", mid, stxy)

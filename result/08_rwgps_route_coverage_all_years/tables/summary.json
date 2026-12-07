@@ -1,0 +1,153 @@
+{
+ "locations": 360,
+ "subpaths": 9477959,
+ "users": 6637,
+ "rwgps_trips_with_subpaths": 238909,
+ "ods_with_subpaths": 81575,
+ "ods_users_ge3": 54026,
+ "indego_location_ods": 83497,
+ "indego_trips_mapped": 9387229,
+ "pooled_coverage_all": {
+  "od_pairs": 83497.0,
+  "indego_trips": 9387229.0,
+  "trips_users_ge1": 0.8902,
+  "trips_users_ge3": 0.7837,
+  "trips_users_ge5": 0.6992,
+  "trips_users_ge10": 0.5503,
+  "trips_solo_ge3": 0.7817,
+  "trips_same_year_ge3": 0.0,
+  "pairs_users_ge3": 0.5194
+ },
+ "coverage_by_year": {
+  "2016": {
+   "trips_users_ge1": 0.922,
+   "trips_users_ge3": 0.8171,
+   "trips_users_ge10": 0.5756,
+   "trips_same_year_ge3": 0.0474
+  },
+  "2017": {
+   "trips_users_ge1": 0.9232,
+   "trips_users_ge3": 0.8211,
+   "trips_users_ge10": 0.5817,
+   "trips_same_year_ge3": 0.0952
+  },
+  "2018": {
+   "trips_users_ge1": 0.9193,
+   "trips_users_ge3": 0.8151,
+   "trips_users_ge10": 0.5786,
+   "trips_same_year_ge3": 0.1552
+  },
+  "2019": {
+   "trips_users_ge1": 0.9041,
+   "trips_users_ge3": 0.7995,
+   "trips_users_ge10": 0.5528,
+   "trips_same_year_ge3": 0.211
+  },
+  "2020": {
+   "trips_users_ge1": 0.8847,
+   "trips_users_ge3": 0.7829,
+   "trips_users_ge10": 0.5516,
+   "trips_same_year_ge3": 0.334
+  },
+  "2021": {
+   "trips_users_ge1": 0.8874,
+   "trips_users_ge3": 0.7893,
+   "trips_users_ge10": 0.5603,
+   "trips_same_year_ge3": 0.348
+  },
+  "2022": {
+   "trips_users_ge1": 0.8857,
+   "trips_users_ge3": 0.7866,
+   "trips_users_ge10": 0.5584,
+   "trips_same_year_ge3": 0.3893
+  },
+  "2023": {
+   "trips_users_ge1": 0.8834,
+   "trips_users_ge3": 0.7784,
+   "trips_users_ge10": 0.5508,
+   "trips_same_year_ge3": 0.4152
+  },
+  "2024": {
+   "trips_users_ge1": 0.8768,
+   "trips_users_ge3": 0.7698,
+   "trips_users_ge10": 0.5444,
+   "trips_same_year_ge3": 0.452
+  },
+  "2025": {
+   "trips_users_ge1": 0.8757,
+   "trips_users_ge3": 0.7611,
+   "trips_users_ge10": 0.5265,
+   "trips_same_year_ge3": 0.4518
+  },
+  "2026": {
+   "trips_users_ge1": 0.8718,
+   "trips_users_ge3": 0.7541,
+   "trips_users_ge10": 0.5185,
+   "trips_same_year_ge3": 0.4759
+  }
+ },
+ "route_change": {
+  "2016–19": {
+   "comparisons": 14271,
+   "tv_median": 0.5343,
+   "tv_null_median": 0.4058,
+   "share_p_lt_05": 0.3009,
+   "share_same_top_cluster": 0.6177,
+   "tv_trip_weighted": 0.4063,
+   "share_p_lt_05_trip_weighted": 0.2102
+  },
+  "2020–22": {
+   "comparisons": 26925,
+   "tv_median": 0.5744,
+   "tv_null_median": 0.3333,
+   "share_p_lt_05": 0.5863,
+   "share_same_top_cluster": 0.5629,
+   "tv_trip_weighted": 0.4457,
+   "share_p_lt_05_trip_weighted": 0.4944
+  },
+  "2023–24": {
+   "comparisons": 27531,
+   "tv_median": 0.5455,
+   "tv_null_median": 0.3308,
+   "share_p_lt_05": 0.551,
+   "share_same_top_cluster": 0.6009,
+   "tv_trip_weighted": 0.4326,
+   "share_p_lt_05_trip_weighted": 0.4411
+  },
+  "2025–26": {
+   "comparisons": 29076,
+   "tv_median": 0.5463,
+   "tv_null_median": 0.2835,
+   "share_p_lt_05": 0.6697,
+   "share_same_top_cluster": 0.5911,
+   "tv_trip_weighted": 0.4432,
+   "share_p_lt_05_trip_weighted": 0.5791
+  }
+ },
+ "params": {
+  "tag": "allv6",
+  "anchor_m": 75.0,
+  "loc_merge_m": 50.0,
+  "group_m": 300.0,
+  "group_s": 600,
+  "sparse_s": 30.0,
+  "periods": {
+   "2016–19": [
+    2016,
+    2019
+   ],
+   "2020–22": [
+    2020,
+    2022
+   ],
+   "2023–24": [
+    2023,
+    2024
+   ],
+   "2025–26": [
+    2025,
+    2026
+   ]
+  }
+ }
+}

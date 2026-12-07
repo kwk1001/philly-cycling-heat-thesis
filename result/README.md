@@ -34,6 +34,7 @@
 - [05 夏季数据审计](05_summer_od_anomalies/reports/data_audit.md)
 - [06 RWGPS 轨迹验证与限制](06_rwgps_summer_2026/reports/findings_and_limitations.md)
 - [07 OD 面板可行性诊断：结果与建议](07_od_panel_feasibility/reports/findings_and_recommendations.md)
+- [08 全部年份 RWGPS 路线对 Indego OD 的覆盖与跨年变化](08_rwgps_route_coverage_all_years/README.md)
 
 ## 标准化数据
 
