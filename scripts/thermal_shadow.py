@@ -259,33 +259,7 @@ def main():
     pd.DataFrame(sunpos, columns=["month", "hour", "azimuth", "elevation", "grid_building_shadow", "grid_tree_shadow_only"]).to_csv(
         ROOT / "result/09_musa_pilots/tables/sun_positions.csv", index=False)
 
-    # web frames: July 15 shadows around City Hall, one image per hour
-    from PIL import Image
-    cx, cy = Transformer.from_crs(4326, 32618, always_xy=True).transform(-75.1636, 39.9524)
-    c0, r0 = (~tr * (cx - 1600, cy + 1000))
-    c0, r0 = int(c0), int(r0)
-    w_, h_ = int(3200 / RES), int(2000 / RES)
-    M = 250
-    sl = (slice(r0 - M, r0 + h_ + M), slice(c0 - M, c0 + w_ + M))
-    crop = (slice(M, M + h_), slice(M, M + w_))
-    Hc, Tc = H[sl], T[sl]
-    canc = (cf[r0:r0 + h_, c0:c0 + w_] >= 50)
-    Hc0 = H[r0:r0 + h_, c0:c0 + w_]
-    fr = ROOT / "docs/musa5500/assets/shadow"
-    fr.mkdir(parents=True, exist_ok=True)
-    for hr in HOURS:
-        az, el = sun(datetime(2026, 7, 15, hr, 30, tzinfo=timezone(timedelta(hours=-4))).astimezone(timezone.utc))
-        Sb = shadow_mask(Hc, az, el)[crop]
-        St = shadow_mask(Tc, az, el)[crop]
-        img = np.empty(Hc0.shape + (3,), np.uint8)
-        img[:] = (246, 244, 238)
-        img[canc] = (150, 196, 122)
-        ts = St & ~Sb & (Hc0 == 0)
-        img[ts] = (img[ts] * 0.62 + np.array([40, 96, 88]) * 0.38).astype(np.uint8)
-        bs = Sb & (Hc0 == 0)
-        img[bs] = (img[bs] * 0.42 + np.array([28, 48, 82]) * 0.58).astype(np.uint8)
-        img[Hc0 > 0] = (214, 208, 196)
-        Image.fromarray(img).save(fr / f"jul15_{hr:02d}.webp", quality=80)
+    # web frames of tree shade: scripts/tree_shade_frames.py
     print(f"done {time.time() - t0:.0f}s", flush=True)
 
 

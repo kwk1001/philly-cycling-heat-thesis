@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from thesis_paths import RWGPS_DIR  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs/musa5500"
+OUT = ROOT / "docs"
 N_ROUTES = 1400
 K = math.cos(math.radians(39.95))
 WIDTH = 1800

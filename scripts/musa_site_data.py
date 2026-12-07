@@ -1,4 +1,4 @@
-"""Build the small JSON files behind the MUSA 5500 project page (docs/musa5500/).
+"""Build the small JSON files behind the MUSA 5500 project page (docs/).
 
 Inputs are only aggregate tables already in result/ plus the data block embedded in the
 public report (docs/report.html, built with `rwgps_report.py --public`). Nothing here reads
@@ -19,7 +19,7 @@ from thesis_paths import RWGPS_DIR  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "result"
-OUT = ROOT / "docs" / "musa5500" / "data"
+OUT = ROOT / "docs" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
 
 

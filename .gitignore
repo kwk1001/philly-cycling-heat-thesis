@@ -19,4 +19,4 @@ GIS/
 *.pdf
 
 # public, aggregate-only data behind the MUSA project page
-!docs/musa5500/data/
+!docs/data/

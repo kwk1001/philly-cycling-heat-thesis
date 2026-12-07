@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "docs/musa5500/data/extras.json"
+OUT = ROOT / "docs/data/extras.json"
 
 
 def main():

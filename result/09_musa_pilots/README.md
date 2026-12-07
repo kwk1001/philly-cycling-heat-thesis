@@ -1,6 +1,6 @@
 # 09 · MUSA 5500 试点分析：街道树冠与骑行行为
 
-网页：[docs/musa5500](../../docs/musa5500/index.html)（GitHub Pages：`/musa5500/`）。表格在 `tables/`，大文件在 `data/reference/thermal/`（不进 Git）。
+网页：[docs](../../docs/index.html)（GitHub Pages 根目录）。表格在 `tables/`，大文件在 `data/reference/thermal/`（不进 Git）。
 
 研究范围：只考虑植被遮阴（街道树冠）与骑行行为。建筑阴影脚本（[thermal_shadow.py](../../scripts/thermal_shadow.py)、[buildings_download.py](../../scripts/buildings_download.py)）保留在仓库中，但目前不用于网页和模型。
 

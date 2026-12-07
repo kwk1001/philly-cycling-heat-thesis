@@ -2,7 +2,7 @@
 
 Uses the 2 m tree grid written by thermal_shadow.py (data/reference/thermal/tree_grid_meta.npz) and the same
 sun position and ray-marching functions. Buildings are drawn as footprints for orientation only.
-Output docs/musa5500/assets/treeshade/jul15_HH.webp
+Output docs/assets/treeshade/jul15_HH.webp
 
     python scripts/tree_shade_frames.py
 """
@@ -41,7 +41,7 @@ def main():
     geoms = geoms[shapely.intersects(geoms, shapely.box(bx0, by1 - h * res, bx0 + w * res, by1))]
     bld = rasterize(((gg, 1) for gg in geoms), out_shape=(h, w), transform=from_origin(bx0, by1, res, res),
                     fill=0, dtype="uint8").astype(bool)
-    out = ROOT / "docs/musa5500/assets/treeshade"
+    out = ROOT / "docs/assets/treeshade"
     out.mkdir(parents=True, exist_ok=True)
     for hr in HOURS:
         az, el = sun(datetime(2026, 7, 15, hr, 30, tzinfo=timezone(timedelta(hours=-4))).astimezone(timezone.utc))
