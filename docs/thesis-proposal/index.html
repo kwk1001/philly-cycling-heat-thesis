@@ -590,9 +590,12 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq2-choice-table small{display:block;margin:3px 0 0;font-size:14px;line-height:1.2;font-weight:400;color:var(--muted)}
 .rq2-choice-next{margin-top:18px}
 .rq2-recap-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-block:auto;padding-bottom:42px}
-.rq2-recap-flow article{background:#edf5f4;border-top:3px solid #438579;padding:24px 22px}
-.rq2-recap-flow h3{font-size:25px;margin-bottom:10px}
-.rq2-recap-flow p{font-size:19px;line-height:1.3;margin:0}
+.rq2-recap-flow article{background:#edf5f4;border-top:3px solid #438579;padding:20px 17px}
+.rq2-recap-flow h3{font-size:23px;margin:0 0 12px}
+.rq2-recap-visual{height:186px;display:grid;place-items:center;overflow:hidden;background:#fff;margin-bottom:14px}
+.rq2-recap-map{display:block;width:100%;height:186px;object-fit:cover}
+.rq2-recap-match{max-width:186px;object-position:98% center}
+.rq2-recap-flow p{font-size:18px;line-height:1.33;margin:0}
 .js [data-stage-state="future"]{visibility:hidden}
 .js [data-stage-state="past"]{filter:grayscale(1);opacity:.45}
 @media print{
@@ -1046,11 +1049,23 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">6 of 6 · From candidate routes to estimates</span></div>
   <h2 class="new-title" id="rq2-recap-h">From Matched Routes to Choice Probabilities</h2>
   <div class="rq2-recap-flow">
-    <article><h3>Recover the chosen route</h3><p>Match a recorded ride to a directed Indego pair.</p></article>
-    <article><h3>Build the comparison</h3><p>Add feasible routes and score time, cycling conditions, heat, and overlap.</p></article>
-    <article><h3>Fit the model</h3><p>Estimate weights from the chosen routes and calculate choice probabilities.</p></article>
+    <article>
+      <h3>Recover the ridden route</h3>
+      <div class="rq2-recap-visual"><img class="rq2-recap-map rq2-recap-match" src="assets/pilot-trajectory-stages.webp" width="1631" height="408" alt="The extracted path between two stations is highlighted on the matched ride."></div>
+      <p>Match a recorded ride to a directed Indego pair.</p>
+    </article>
+    <article>
+      <h3>Build the choice set</h3>
+      <div class="rq2-recap-visual"><img class="rq2-recap-map" src="assets/musa-lemon-choice.webp" width="1165" height="588" alt="Four alternative paths between Lemon Hill West and 23rd and Fairmount."></div>
+      <p>Add feasible routes and measure time, cycling conditions, thermal exposure, and overlap.</p>
+    </article>
+    <article>
+      <h3>Fit the model</h3>
+      <div class="rq2-recap-visual"><img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="A route’s choice probability is its exponentiated utility divided by the sum over the choice set."></div>
+      <p>Estimate weights from observed choices and predict a probability for each route.</p>
+    </article>
   </div>
-  <footer class="foot"></footer>
+  <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
   <aside class="speaker"><p>Recover the chosen route, build its comparison set, and fit the model. The estimated choice probabilities are the input to the intervention analysis.</p></aside>
 </section>
 
@@ -1123,23 +1138,23 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 </section>
 
 <section class="slide" id="limitations" data-time="20" data-section="VII. Scope and Research Plan" aria-labelledby="limitations-h">
-  <div class="slide-header"><span class="chapter">VII. Scope and Research Plan</span><span class="topic">Interpretation and limitations</span></div>
-  <h2 id="limitations-h" class="new-title">Limits of the Analysis</h2>
+  <div class="slide-header"><span class="chapter">VII. Scope and Research Plan</span><span class="topic">Limits of the evidence</span></div>
+  <h2 id="limitations-h" class="new-title">Inferred Routes and Fixed Demand Limit the Findings</h2>
   <div class="limitations-grid">
     <article>
-      <h3>Route observations</h3>
+      <h3>Indego paths are inferred from public rides</h3>
       <p>Indego records trip endpoints. Station-to-station routes are inferred from public rides that pass both docks, often during longer rides.</p>
     </article>
     <article>
-      <h3>Transfer to bike-share riders</h3>
+      <h3>Preference transfer depends on the rider sample</h3>
       <p>Preferences come from Ride with GPS users. Applying them to Indego assumes similar trade-offs. Sparse winter route observations may limit the precision of cold-weather estimates.</p>
     </article>
     <article>
-      <h3>Thermal exposure estimates</h3>
+      <h3>Personal thermal stress varies by rider</h3>
       <p>Modeled street conditions characterize route exposure. Individual thermal stress also depends on speed, clothing, and physiology.</p>
     </article>
     <article>
-      <h3>Scenario assumptions</h3>
+      <h3>Scenario maps assume fixed trip counts</h3>
       <p>The model estimates associations between route characteristics and choices. The maps project potential benefits of specific street changes, assuming fixed trip counts and stable route preferences.</p>
     </article>
   </div>
