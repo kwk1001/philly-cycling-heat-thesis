@@ -536,7 +536,11 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .priority-grid h3{font-size:20px;color:var(--blue-deep);margin:0 0 6px}
 .priority-grid img{width:100%;height:auto}
 .priority-grid p{font-size:16px;line-height:1.28;margin:7px 0 0}
-.priority-output{font-size:15px;line-height:1.25;color:var(--muted);margin:11px 0 0}
+.priority-evaluation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.priority-evaluation>div{border-top:2px solid var(--line);padding-top:8px}
+.priority-evaluation strong,.priority-evaluation span{display:block}
+.priority-evaluation strong{font-size:16px;color:var(--blue-deep)}
+.priority-evaluation span{font-size:15px;line-height:1.25;color:var(--muted);margin-top:3px}
 #rq3-priorities .foot::after{margin-inline-start:auto}
 @media(max-width:720px) and (orientation:portrait){
  .slide.rq-divider{justify-content:flex-start;min-height:calc(100dvh - 60px);padding:80px var(--inset) 42px}
@@ -544,7 +548,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .rq-divider h2{font-size:clamp(34px,9vw,49px)}
  .rq-divider h2 span{font-size:18px}
  .rq-divider p{font-size:22px}
- .priority-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .priority-grid,.priority-evaluation{grid-template-columns:minmax(0,1fr);gap:16px}
  .priority-example{margin:18px 0 0}
  .js .priority-grid>div:where([data-stage-state="past"],[data-stage-state="future"]){display:none}
 }
@@ -651,7 +655,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <div class="map-column">
       <div class="map-intro">
         <h3 class="figure-heading">Neighborhood heat exposure varies</h3>
-        <p>The city flags both as hot spots. Hunting Park has a heat relief plan. Point Breeze was selected for sidewalk shade stations.</p>
+        <p>Hunting Park and Point Breeze are among the city’s hotter neighborhoods.</p>
       </div>
       <figure class="figure">
         <img src="assets/philadelphia-heat.webp?v=2" width="1120" height="624" alt="Map of Philadelphia’s census tract heat exposure index with Hunting Park and Point Breeze labeled.">
@@ -664,7 +668,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <div class="map-column">
       <div class="map-intro">
         <h3 class="figure-heading">Indego use grew as the network expanded</h3>
-        <p>Riders made more than <strong>1.3 million trips in 2025</strong>. The September snapshots show network growth and busy stations.</p>
+        <p>Indego recorded more than <strong>1.3 million trips in 2025</strong>. Its public trip records report start and end stations and departure times.</p>
       </div>
       <figure class="figure network-figure">
         <img id="network-map" src="assets/network-2025.webp?v=2" width="1120" height="624" alt="September 2025 Indego departures by station, with an overview and a Center City close-up.">
@@ -682,19 +686,19 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <a href="https://github.com/kwk1001/philly-cycling-heat-thesis/blob/main/result/02_network_evolution/tables/station_month_panel.csv">Indego station-month audit</a>
     <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
   </span></footer>
-  <aside class="speaker"><p>The city’s extreme heat guide identifies Hunting Park and Point Breeze among its hotter neighborhoods. Both have a history of heat response. Hunting Park’s plan came out in 2019, while the Philadelphia Inquirer reported in 2023 on plans for sidewalk shade stations in Point Breeze and three other neighborhoods. The map shows a relative tract exposure index combining surface temperature and other environmental indicators. On the right, the same September departure scale shows growth and station-level activity. The Center City inset distinguishes closely spaced stations. Philadelphia provides a case for other cities expanding bike share under hotter conditions.</p></aside>
+  <aside class="speaker"><p>Use the city heat index to show relative neighborhood exposure. On the right, the September departure maps show how station activity expanded. Indego gives us trip endpoints, so the next slide turns to public rides to illustrate paths between those endpoints.</p></aside>
 </section>
 
 <section class="slide" id="route-tradeoffs" data-time="54" data-section="I. Introduction and Research Motivation" aria-labelledby="route-tradeoffs-h">
   <div class="slide-header"><span class="chapter">I. Introduction and Research Motivation</span><span class="topic">Street-scale motivation</span></div>
   <h2 id="route-tradeoffs-h" class="new-title">The Same Trip Can Have Very Different Routes</h2>
-  <p class="route-pair">Lemon Hill West to 23rd &amp; Fairmount</p>
+  <p class="route-pair">Lemon Hill West → 23rd &amp; Fairmount</p>
   <div class="route-visuals">
     <figure class="figure route-overview">
       <img src="assets/lemon-hill-comparison.webp" alt="Map of two bicycle routes from Lemon Hill West to 23rd and Fairmount. The shortest legal path is orange, the most common matched path is blue, and tree canopy is green.">
       <figcaption>
-        <div class="legend case-key"><span><i class="key short"></i>Shortest legal path</span><span><i class="key common"></i>Most common matched path</span><span><i class="key canopy"></i>Tree canopy, 2018</span></div>
-        The photos show one segment of each path. Statistics cover the full route.
+        <div class="legend case-key"><span><i class="key short"></i>Shortest legal path</span><span><i class="key common"></i>Most common route in matched public rides</span><span><i class="key canopy"></i>Tree canopy, 2018</span></div>
+        Photos show one segment of each route. Statistics cover the full route.
       </figcaption>
     </figure>
     <figure class="figure street-scene">
@@ -712,7 +716,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <figure class="figure street-scene">
       <img src="assets/shaded-trail.webp" alt="A paved trail beside the roadway, with nearby trees shading parts of the path.">
       <figcaption>
-        <h3><i class="key common" aria-hidden="true"></i>Most common matched path</h3>
+        <h3><i class="key common" aria-hidden="true"></i>Most common route in matched public rides</h3>
         <p>This stretch follows a trail separated from traffic, with shade from nearby trees.</p>
         <dl class="scene-metrics">
           <div><dt>Route length</dt><dd>1,099 m</dd></div>
@@ -728,7 +732,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
     <span>Street View imagery © Google Maps</span>
   </span></footer>
-  <aside class="speaker"><p>This directed pair had 154 recorded Indego rides in the project’s summer 2026 audit. The blue line represents the most common matched public route cluster, supported by 61 distinct Ride with GPS users. The orange line is the shortest path with legal travel directions in the project network. Use the two street-level views to show what the alternatives feel like on the ground. One pictured stretch puts the rider on Fairmount Avenue without a marked bike lane, while the other follows a separated trail with trees nearby. The whole-route measures show the distance and facility trade-off. Use that trade-off to ask what Philadelphia could change, then advance to the main research question.</p></aside>
+  <aside class="speaker"><p>Read the pair from Lemon Hill West to 23rd and Fairmount. The blue route comes from matched Ride with GPS tracks. The orange route is the shortest legal route by distance. Use the two views to show why people face different riding conditions even between the same two docks.</p></aside>
 </section>
 
 <section class="slide question opening-question" id="main-question" data-time="35" data-section="I. Introduction and Research Motivation" aria-labelledby="main-question-h">
@@ -757,7 +761,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 <section class="slide" id="literature-scales" data-time="33" data-section="II. Literature Review" aria-labelledby="literature-scales-h">
   <div class="slide-header"><span class="chapter">II. Literature Review</span><span class="topic">Thermal Exposure Across Scales</span></div>
   <h2 id="literature-scales-h" class="new-title">Measuring Heat Exposure Along Cycling Routes</h2>
-  <div class="content-split"><div class="steps"><div><h3>From city weather to street heat</h3><p>Citywide air temperature describes the weather. In Philadelphia, <strong>Li et al. (2023)</strong> found a weak correlation between land surface temperature at <strong>≈100 m</strong> and mean radiant temperature at <strong>1 m</strong> over roads and open spaces (<i>r</i> = 0.15).</p></div>
+  <div class="content-split"><div class="steps"><div><h3>From city weather to street heat</h3><p>Air temperature describes background weather. In Philadelphia, <strong>Li et al. (2023)</strong> found a weak correlation between land surface temperature at <strong>≈100 m</strong> and mean radiant temperature at <strong>1 m</strong> over roads and open spaces (<i>r</i> = 0.15).</p></div>
 <div><h3>From street heat to trip exposure</h3><p><strong>Li and Wang (2021)</strong> combined time-specific microclimate maps with time-stamped Global Positioning System (GPS) traces to estimate the conditions encountered along each run.</p></div>
 <div class="thesis-gap"><h3>Comparable measures for cycling routes</h3><p>These studies establish ways to map street heat and estimate individual exposure. Evidence remains limited on how much exposure differs between complete cycling routes for the same trip.</p></div></div>
   <figure class="figure">
@@ -821,16 +825,16 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   
  <div class="design-diagram" aria-describedby="design-key">
   <article class="design-box design-input"><h3>Indego trip records</h3><p>Observed trips, station pairs, and departure times</p></article>
-  <article class="design-box design-input"><h3>Ride with GPS</h3><p>Observed routes from a selective rider sample</p></article>
-  <article class="design-box design-input"><h3>Street environment</h3><p>Network, bicycle facilities, and thermal conditions</p></article>
-  <article class="design-box design-node demand"><b>Research Question 1</b><h3>Travel Needs</h3><p>Where and when trips occur<br>Observed demand by pair, season, and temperature</p></article>
-  <article class="design-box design-node routes"><b>Research Question 2</b><h3>Route Choice and Thermal Exposure</h3><p>Match routes to Indego pairs<br>Estimate how cyclists weigh time, facilities, and thermal exposure</p></article>
-  <article class="design-box design-node improve"><b>Research Question 3</b><h3>Targeted Network Improvements</h3><p>Use observed demand and estimated route preferences to compare interventions</p></article>
+  <article class="design-box design-input"><h3>Ride with GPS</h3><p>Public cycling tracks from a separate rider sample</p></article>
+  <article class="design-box design-input"><h3>Street environment</h3><p>Network, cycling facilities, and route-level thermal conditions</p></article>
+  <article class="design-box design-node demand"><b>Research Question 1</b><h3>Travel Needs</h3><p>Where and when trips occur<br>Observed Indego trip counts by directed station pair and weather condition</p></article>
+  <article class="design-box design-node routes"><b>Research Question 2</b><h3>Route Choice and Thermal Exposure</h3><p>Fit a route-choice model using matched public rides<br>Estimate choice probabilities</p></article>
+  <article class="design-box design-node improve"><b>Research Question 3</b><h3>Targeted Network Improvements</h3><p>Combine observed trip counts and estimated route choices to compare interventions</p></article>
  </div>
- <p class="sr-only" id="design-key">Indego station pairs define where trajectories are matched. Indego trip counts and estimated route preferences feed the intervention analysis.</p>
+ <p class="sr-only" id="design-key">Indego station pairs define where trajectories are matched. Indego trip counts and estimated route choice probabilities feed the intervention analysis.</p>
 
   <footer class="foot"></footer>
-  <aside class="speaker"><p>Indego defines the existing trips and the station pairs that the network needs to serve. Ride with GPS supplies observed route choices, and the street environment describes the alternatives available at the time. Research Question 1 describes travel needs and produces observed volumes by station pair and condition. Research Question 2 estimates route preferences from matched cycling traces. Research Question 3 combines the observed volumes with those preferences to evaluate possible network changes. Hourly city weather classifies conditions for year-round demand analysis. Street microclimate describes exposure along each route in hot and cold conditions.</p></aside>
+  <aside class="speaker"><p>Indego supplies observed trip counts. Ride with GPS supplies observed paths for fitting the model. The network and thermal data describe candidate routes. In the intervention analysis, choice probabilities weight routes within each directed station pair, and trip counts weight the station pairs.</p></aside>
 </section>
 
 <section class="slide rq-divider rq-divider-1" id="rq1-question" data-time="8" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-question-h">
@@ -883,11 +887,11 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 
 <section class="slide" id="rq1-method" data-time="36" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-method-h">
   <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Weather linkage and travel demand analysis</span></div>
-  <h2 class="new-title" id="rq1-method-h">Travel Demand under Varying Thermal Conditions</h2>
+  <h2 class="new-title" id="rq1-method-h">Hourly Indego Departures and Air Temperature</h2>
   <div class="content-split rq1-fit">
     <div class="rq1-spec">
       <h3>Hourly negative binomial regression</h3>
-      <p>Link Indego departures to airport air temperature by local hour across all seasons.</p>
+      <p>Planned analysis across all seasons. Link citywide departures to airport air temperature by local hour.</p>
       <div class="rq1-equation">
         <img class="equation" src="assets/eq-demand.svg?v=2" width="372" height="36" alt="The log of expected departures in hour h equals a spline of temperature, plus calendar and precipitation controls, plus the log of active stations.">
       </div>
@@ -897,114 +901,63 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
         <div><dt><math aria-label="control variables"><msubsup><mi mathvariant="bold">x</mi><mi>h</mi><mi mathvariant="normal">T</mi></msubsup><mi mathvariant="bold">γ</mi></math></dt><dd>Adjusts for daily rain, hour by day type, month, and year.</dd></div>
         <div><dt><math aria-label="log station offset"><mi>log</mi><mo>⁡</mo><msub><mi>A</mi><mrow><mi>m</mi><mo>(</mo><mi>h</mi><mo>)</mo></mrow></msub></math></dt><dd>Offset accounts for the number of active stations that month.</dd></div>
       </dl>
-      <p class="rq1-estimand"><strong>Estimate</strong> how expected hourly departures vary with temperature, relative to 24 °C, at the same calendar, rain, and station availability conditions.</p>
+      <p class="rq1-estimand"><strong>Citywide output:</strong> expected departure rate relative to 24 °C. Observed station-pair trip counts will weight the planning scenarios.</p>
     </div>
     <figure class="figure rq1-response">
-      <h3>Hourly Demand vs. Temperature</h3>
+      <h3>Summer Pilot · Citywide Departures</h3>
       <p>Incidence rate ratio relative to 24 °C</p>
       <img src="assets/rq1-temperature-response.webp" width="1433" height="994" alt="Preliminary estimated incidence rate ratio by hourly temperature, with a 95 percent confidence band and a reference ratio of 1 at 24 degrees Celsius.">
-      <figcaption>Summer pilot, 2022–2026. The thesis will fit the model year-round, including winter.</figcaption>
+      <figcaption>Summer observations, 2022–2026. The curve is an adjusted association.</figcaption>
     </figure>
   </div>
   <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">National Oceanic and Atmospheric Administration weather observations</a></span></footer>
-  <aside class="speaker"><p>Link departures and airport temperature by local hour. Fit a citywide negative binomial model so the variance can exceed the mean. The spline estimates a flexible association. Controls account for daily precipitation, different hourly patterns on weekdays and weekends or holidays, seasonal differences, and changes across years. The monthly active-station offset accounts for system size. The curve illustrates how the model reports expected departure rates relative to 24 degrees Celsius with a 95 percent confidence interval. The displayed fit is a summer pilot. For the thesis, use the full annual temperature range, including winter, and compare observed trips by station pair across seasons.</p></aside>
+  <aside class="speaker"><p>The plot is a summer pilot for the city as a whole with 24 degrees Celsius as the reference. The proposal extends the model year-round. Observed counts by directed station pair and condition, computed from Indego records, feed the scenario analysis.</p></aside>
 </section>
 
 <section class="slide rq-divider rq-divider-2" id="rq2-question" data-time="8" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-question-h">
   <img src="assets/route-question-hd.webp" alt="" class="rq-photo">
   <h2 id="rq2-question-h"><span>Research Question 2</span> Route Choice and Thermal Exposure</h2>
-  <p>To what extent do thermally favorable alternatives align with cyclists’ estimated route-choice preferences, and how do travel time and cycling conditions shape their relative attractiveness?</p>
-  <aside class="speaker"><p>To what extent do thermally favorable alternatives align with cyclists’ estimated route-choice preferences, and how do travel time and cycling conditions shape their relative attractiveness?</p></aside>
-</section>
-
-<section class="slide" id="rq2-model" data-stages="2" data-time="55" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-model-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">1 of 6 · Model and interpretation</span></div>
-  <h2 class="new-title" id="rq2-model-h">What Makes a Lower-Exposure Route Attractive?</h2>
-  <div class="rq2-model-grid">
-    <div class="rq2-utility" data-stage-from="1" data-stage-to="1">
-      <h3>Route utility · Path-Size Logit</h3>
-      <div class="rq1-equation rq2-equation">
-        <math aria-label="Route utility equals weighted travel time, other route attributes and path size, plus thermal exposure multiplied by the baseline coefficient and the adjustments for hot or cold conditions.">
-          <mtable columnalign="left" rowspacing=".35em">
-            <mtr><mtd><msub><mi>V</mi><mi>ir</mi></msub><mo>=</mo><msub><mi>β</mi><mi>T</mi></msub><msub><mi>T</mi><mi>ir</mi></msub><mo>+</mo><msubsup><mi mathvariant="bold">β</mi><mi>X</mi><mi mathvariant="normal">T</mi></msubsup><msub><mi mathvariant="bold">X</mi><mi>ir</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">PS</mi></msub><mi>ln</mi><mo>⁡</mo><mo>(</mo><msub><mi mathvariant="normal">PS</mi><mi>ir</mi></msub><mo>)</mo></mtd></mtr>
-            <mtr><mtd><mspace width="2.05em"/><mo>+</mo><msub><mi>H</mi><mi>ir</mi></msub><mo>(</mo><msub><mi>β</mi><mi>H</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">hot</mi></msub><msub><mi mathvariant="normal">Hot</mi><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">cold</mi></msub><msub><mi mathvariant="normal">Cold</mi><mi>i</mi></msub><mo>)</mo></mtd></mtr>
-          </mtable>
-        </math>
-      </div>
-      <p class="rq2-estimation-label">For each matched Ride with GPS segment <i>i</i>, compare routes serving the same directed Indego station pair. Estimate the weights from the observed choice (<i>y</i><sub>ir</sub> = 1 for the chosen route, 0 for the other routes).</p>
-      <dl class="rq1-terms rq2-terms">
-        <div><dt><i>T</i><sub>ir</sub></dt><dd>Estimated travel time on route <i>r</i>.</dd></div>
-        <div><dt><i>H</i><sub>ir</sub></dt><dd>Route-level thermal exposure at departure time.</dd></div>
-        <div><dt>Hot<sub>i</sub>, Cold<sub>i</sub></dt><dd>Weather indicators. Both are zero in the reference conditions.</dd></div>
-        <div><dt><b><i>X</i></b><sub>ir</sub></dt><dd>Cycling facilities, traffic stress, grade, and crossings.</dd></div>
-        <div><dt>ln <i>PS</i><sub>ir</sub></dt><dd>Adjusts for street segments shared with other routes.</dd></div>
-      </dl>
-      <div class="rq2-probability">
-        <img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="The probability of choosing route r equals its exponentiated utility divided by the sum over all feasible routes in the choice set.">
-        <div><h4>Choice probability</h4><p>Compare route <i>r</i> with all feasible alternatives in <i>R</i><sub>i</sub>, the choice set for ride <i>i</i>.</p></div>
-      </div>
-    </div>
-    <div class="rq2-reading" data-stage-from="2">
-      <h3>How to interpret the model</h3>
-      <div class="rq2-heat-reading">
-        <h4>How thermal exposure changes choice odds</h4>
-        <p>Hold travel time, cycling conditions, and route overlap fixed. A negative exposure coefficient means higher exposure is associated with lower choice odds. <i>β</i><sub>H</sub> is the coefficient in reference conditions. Add <i>β</i><sub>hot</sub> in hot weather or <i>β</i><sub>cold</sub> in cold weather.</p>
-      </div>
-      <h4>Explain why a lower-exposure route can rank lower</h4>
-      <p class="rq2-example-note">Illustrative hot-weather example. Routes A and B serve the same station pair and have the same overlap adjustment.</p>
-      <table class="rq2-tradeoffs" aria-label="Illustrative utility comparison of routes A and B">
-        <thead><tr><th scope="col">Route A vs. Route B</th><th scope="col">Contribution to utility difference</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">4 °C lower mean radiant temperature</th><td>+0.40</td></tr>
-          <tr><th scope="row">2 extra minutes</th><td>−0.50</td></tr>
-          <tr><th scope="row">Less bikeway coverage</th><td>−0.30</td></tr>
-        </tbody>
-        <tfoot><tr><th scope="row">Net difference · A ranks lower</th><td>−0.40</td></tr></tfoot>
-      </table>
-      <p class="rq2-example-note rq2-odds-note">The utility difference is the log of the predicted odds of choosing A over B.</p>
-    </div>
-  </div>
-  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a></span></footer>
-  <aside class="speaker"><p>Compare the chosen route with feasible routes for the same directed origin–destination pair (OD pair). The course project tested whether the shade association changed in hot hours. The thesis tests whether the exposure association differs in hot and cold conditions. Weather is shared by the alternatives; the interaction lets that weather change the weight on each route’s exposure.</p><p>Advance to the interpretation. Hold travel time, cycling conditions and overlap fixed to read the exposure coefficient. Then combine the attributes to explain the overall ranking. In this hypothetical hot-weather example, A gains 0.40 from its lower mean radiant temperature. The extra time and lower bikeway coverage together cost 0.80, so A ranks lower.</p></aside>
+  <p>Among feasible routes, how do riders weigh thermal exposure, travel time, and cycling conditions? How do these trade-offs vary with the weather?</p>
+  <aside class="speaker"><p>Preview the distinction between routes that riders can use and the trade-offs that make one more likely to be chosen. Begin with the records that show where and how people rode.</p></aside>
 </section>
 
 <section class="slide" id="rq2-overview" data-time="34" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-overview-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">2 of 6 · Data sources</span></div>
-  <h2 class="new-title" id="rq2-overview-h">Bridging the Gap Between Demand and Trajectories</h2>
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">1 of 6 · Data sources</span></div>
+  <h2 class="new-title" id="rq2-overview-h">What the Two Rider Samples Show</h2>
   <div class="two-samples">
-    <div><h3>Indego</h3><p>Observed demand by directed station pair and departure time.</p></div>
-    <div><h3>Ride with GPS (RWGPS)</h3><p>Time-stamped trajectories show the routes taken by a selective sample of riders.</p></div>
+    <div><h3>Indego</h3><p>Observed trip counts, start and end stations, and departure times.</p></div>
+    <div><h3>Ride with GPS</h3><p>Time-stamped public tracks show routes taken by a separate rider sample.</p></div>
   </div>
   <figure class="figure method-compare rq2-comparison">
-    <div class="rq2-graphic-labels"><h3>Indego trip endpoints</h3><h3>Ride with GPS rider density</h3><h3>Departure time profiles</h3></div>
+    <div class="rq2-graphic-labels"><h3>Indego trip endpoints</h3><h3>Distinct public riders per cell</h3><h3>Hourly departure shares</h3></div>
     <img src="assets/rq2-demand-and-trajectories.webp" width="2496" height="737" alt="Two maps at the same extent show Indego endpoint counts and distinct Ride with GPS riders crossing each 100-meter grid cell. A line chart compares each sample's share of departures by hour.">
-    <figcaption>Summer 2026. The maps share an extent. Grid cells show distinct riders passing through, with a minimum of 3 riders per 100 m cell. Hourly shares are calculated within each sample.</figcaption>
+    <figcaption>Summer 2026. The maps share an extent. The track map shows cells with at least 3 distinct riders per 100 m cell. Each line shows the hourly departure share within its own sample.</figcaption>
   </figure>
   <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://ridewithgps.com/">Ride with GPS</a></span></footer>
-  <aside class="speaker"><p>Indego tells us when and between which stations people travel. The grid records distinct Ride with GPS riders crossing each cell. These routes extend through parts of the city where Indego station demand is less concentrated. The hourly plot compares timing as a share within each sample. Before transferring a route-choice relationship, check how closely matched rides resemble the trips the analysis aims to represent in geography, distance and departure time.</p></aside>
+  <aside class="speaker"><p>The plots show differences in geography and departure profiles. Check coverage by time, geography, and trip length before applying estimates from the public sample to Indego trips. The next slide turns the tracks into directed station-pair route evidence.</p></aside>
 </section>
 
 <section class="slide" id="rq2-matching" data-time="39" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-matching-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">3 of 6 · Match trajectories to station pairs</span></div>
-  <h2 class="new-title" id="rq2-matching-h">From GPS Trajectories to OD Route Proxies</h2>
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">2 of 6 · Match public rides to station pairs</span></div>
+  <h2 class="new-title" id="rq2-matching-h">Observed Routes for Indego Station Pairs</h2>
   <div class="trajectory-labels">
-    <div><strong>1. Read the trajectory</strong><span>Use recorded points in time order</span></div>
+    <div><strong>1. Read the recorded track</strong><span>Use recorded points in time order</span></div>
     <div><strong>2. Match to the network</strong><span>Recover the sequence of links ridden</span></div>
-    <div><strong>3. Anchor to stations</strong><span>Find passes near both docks in order</span></div>
-    <div><strong>4. Extract the subpath</strong><span>Keep the segment between docks</span></div>
+    <div><strong>3. Find station passes</strong><span>Find passes near both docks in order</span></div>
+    <div><strong>4. Extract the route segment</strong><span>Keep the segment between docks</span></div>
   </div>
   <figure class="figure matching-figure">
     <img src="assets/pilot-trajectory-stages.webp" width="1631" height="408" alt="An observed ride is shown as recorded points, matched street links, passages within 75 meters of two stations, and an extracted 675-meter path from station 3212 to 3165.">
     <figcaption>One recorded ride at the same extent in all four panels. The extracted path between the station anchors is 675 m.</figcaption>
   </figure>
-  <p class="historical-coverage">Pooling recorded rides across years expands route coverage. Of 9.39 million mapped Indego trips from 2016 to 2026, <strong>78.4%</strong> were between station pairs supported by at least three distinct matched riders in the correct direction.</p>
+  <p class="historical-coverage"><strong>Route coverage pilot:</strong> <strong>78.4% of 9.39 million mapped Indego trips</strong> recorded from 2016 to 2026 were on directed station pairs supported by at least three distinct matched public riders.</p>
   <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>Map-match each recorded trajectory to the directed network. Find locations where it passes near two Indego stations in the required travel direction and retain the segment between those locations. Pooling across available years reveals repeated route evidence for more of the historical demand. Keep the ride date and hour to check network changes, assign matched thermal conditions, and assess sample coverage by season.</p></aside>
+  <aside class="speaker"><p>Match each public track to the network, locate passes near two docks in the travel direction, then keep the segment between them. The coverage result is weighted by observed Indego trips on supported directed station pairs.</p></aside>
 </section>
 
 <section class="slide" id="rq2-exposure" data-time="42" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-exposure-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">4 of 6 · Measure route attributes</span></div>
-  <h2 class="new-title" id="rq2-exposure-h">Characterizing the Cycling and Thermal Environment</h2>
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">3 of 6 · Measure route attributes</span></div>
+  <h2 class="new-title" id="rq2-exposure-h">Measuring What Riders Encounter Along a Route</h2>
   <div class="method-columns rq2-attributes">
     <article>
       <img src="assets/musa-network.webp" alt="Directed street and path network in central Philadelphia." class="attribute-image">
@@ -1018,40 +971,91 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     </article>
     <article>
       <img src="assets/musa-canopy.webp" alt="Street edges with darker green where surrounding tree canopy is greater." class="attribute-image">
-      <h3>Thermal exposure</h3>
-      <ul><li>Air temperature and wind</li><li>Solar radiation and shade, with seasonal canopy</li><li>Time-weighted mean radiant temperature along the route</li></ul>
+      <h3>Route-level thermal exposure</h3>
+      <ul><li>Background air temperature and wind</li><li>Street-level sun and shade from trees and buildings</li><li>Candidate measure: time-weighted mean radiant temperature</li></ul>
     </article>
   </div>
-  <p class="compact-detail rq2-attribute-note">Compare every candidate at the same departure time. In winter, account for leaf-off canopy, low sun, and wind exposure.</p>
+  <p class="compact-detail rq2-attribute-note">Compare routes at the same departure time. Canopy helps estimate where and when shade falls. Account for winter sunlight, seasonal foliage, and wind exposure.</p>
   <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>Construct link attributes first and summarize them for each route. Travel time is the main time cost. Distance supports route generation and diagnostics. Link direction and connectivity define feasible movement. Facility continuity, traffic stress, grade and crossings can explain route preferences beyond time and heat. Use the time of day, sun position, tree canopy and built form to estimate shade and radiation. A time-weighted mean radiant temperature is a candidate exposure measure. Air temperature and wind also characterize ambient conditions. Represent seasonal foliage and sun angles, and assess winter sun and wind exposure. Use the same weather and departure time for all routes in a choice set.</p></aside>
+  <aside class="speaker"><p>Compute route characteristics at a common departure time. The proposed first exposure measure averages mean radiant temperature over ride time. Nearby canopy is an input for modeling shade. Background air temperature and wind provide additional context, especially when comparing winter conditions.</p></aside>
 </section>
 
 <section class="slide" id="rq2-alternatives" data-time="46" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-alternatives-h">
-  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">5 of 6 · Build the choice set</span></div>
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">4 of 6 · Build the choice set</span></div>
   <h2 class="new-title" id="rq2-alternatives-h">Constructing Route Choice Sets</h2>
-  <p class="rq2-choice-purpose">Compare the route taken with feasible alternatives between the same two docks.</p>
+  <p class="rq2-choice-purpose">Compare the route in a matched public ride with feasible alternatives for the same directed station pair.</p>
   <div class="content-split illustration-first choice-detail rq2-choice-detail">
     <figure class="figure">
-      <h3>Lemon Hill West to 23rd &amp; Fairmount</h3>
+      <h3>Lemon Hill West → 23rd &amp; Fairmount</h3>
       <img src="assets/musa-lemon-choice.webp" width="1165" height="588" alt="A mapped example with a blue observed trail, amber shortest legal path, purple facility-rich observed path, and a dashed teal detour from the network search.">
-      <figcaption>Pale green marks links with at least 30% nearby canopy.</figcaption>
+      <figcaption>Pale green marks links with at least 30% nearby tree canopy.</figcaption>
     </figure>
     <div>
       <table class="route-list choices-pilot rq2-choice-table">
-        <thead><tr><th scope="col">Route and construction</th><th scope="col">Length</th><th scope="col">Facility</th><th scope="col">Canopy</th></tr></thead>
+        <thead><tr><th scope="col">Route and construction</th><th scope="col">Length</th><th scope="col">Bikeway</th><th scope="col">Canopy</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><i class="choice-dot trail"></i> Observed trail <small>Extract the path riders took between the docks.</small></th><td>1,099 m</td><td>84%</td><td>36.8%</td></tr>
+          <tr><th scope="row"><i class="choice-dot trail"></i> Matched public route <small>Extract the path ridden between the docks.</small></th><td>1,099 m</td><td>84%</td><td>36.8%</td></tr>
           <tr><th scope="row"><i class="choice-dot shortest"></i> Shortest legal path <small>Minimize distance on links that allow cycling.</small></th><td>804 m</td><td>47%</td><td>18.5%</td></tr>
-          <tr><th scope="row"><i class="choice-dot facilities"></i> Facility-rich observed route <small>Retain a recorded path with more bikeway coverage.</small></th><td>1,004 m</td><td>91%</td><td>39.1%</td></tr>
+          <tr><th scope="row"><i class="choice-dot facilities"></i> Matched route with more bikeway <small>Retain a recorded path with more bikeway coverage.</small></th><td>1,004 m</td><td>91%</td><td>39.1%</td></tr>
           <tr><th scope="row"><i class="choice-dot generated"></i> Network-generated detour <small>Raise the cost of previously used links and search again for a distinct path.</small></th><td>1,108 m</td><td>12%</td><td>16.7%</td></tr>
         </tbody>
       </table>
     </div>
   </div>
-  <p class="compact-detail rq2-choice-next"><strong>Lower-exposure candidate.</strong> Search for a route with less modeled exposure at the same departure time, within a detour limit. Screen candidates for legal access and near-duplicates.</p>
+  <p class="compact-detail rq2-choice-next"><strong>Feasible alternatives:</strong> use legal, connected links within a detour limit. Remove near-duplicates. Search for a thermally favorable option using modeled conditions at the same departure time.</p>
   <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>A choice model needs the chosen route plus plausible options that the rider could have taken. In this directed pair, the blue trail is a commonly observed proxy. The shortest legal route is found by minimizing distance on the directed cycling network and was also used by riders in this example. The purple path is an observed corridor with more facility coverage. The teal route is a distinct candidate found by rerunning the path search after raising the costs of links used by earlier searches. It does not target canopy or heat. For the thesis, use estimated time-specific heat to construct a separate lower-exposure alternative within a detour bound. Retain the observed proxy, screen near-duplicates, and track remaining overlap for the model.</p></aside>
+  <aside class="speaker"><p>The matched public route is the observed choice. The other rows illustrate where candidate routes come from. Screen them for bicycle access, connectivity, and a plausible detour. The displayed canopy values describe tree cover. For the thesis, model exposure at departure and use it to generate a thermally favorable option.</p></aside>
+</section>
+
+<section class="slide" id="rq2-model" data-stages="2" data-time="55" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-model-h">
+  <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">5 of 6 · Estimate route trade-offs</span></div>
+  <h2 class="new-title" id="rq2-model-h">What Makes a Feasible Route More Attractive?</h2>
+  <div class="rq2-model-grid">
+    <div class="rq2-utility" data-stage-from="1" data-stage-to="1">
+      <h3>Proposed Path-Size Logit model</h3>
+      <div class="rq1-equation rq2-equation">
+        <math aria-label="Route utility equals weighted travel time, other route attributes and path size, plus thermal exposure multiplied by the baseline coefficient and the adjustments for hot or cold conditions.">
+          <mtable columnalign="left" rowspacing=".35em">
+            <mtr><mtd><msub><mi>V</mi><mi>ir</mi></msub><mo>=</mo><msub><mi>β</mi><mi>T</mi></msub><msub><mi>T</mi><mi>ir</mi></msub><mo>+</mo><msubsup><mi mathvariant="bold">β</mi><mi>X</mi><mi mathvariant="normal">T</mi></msubsup><msub><mi mathvariant="bold">X</mi><mi>ir</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">PS</mi></msub><mi>ln</mi><mo>⁡</mo><mo>(</mo><msub><mi mathvariant="normal">PS</mi><mi>ir</mi></msub><mo>)</mo></mtd></mtr>
+            <mtr><mtd><mspace width="2.05em"/><mo>+</mo><msub><mi>H</mi><mi>ir</mi></msub><mo>(</mo><msub><mi>β</mi><mi>H</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">hot</mi></msub><msub><mi mathvariant="normal">Hot</mi><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">cold</mi></msub><msub><mi mathvariant="normal">Cold</mi><mi>i</mi></msub><mo>)</mo></mtd></mtr>
+          </mtable>
+        </math>
+      </div>
+      <p class="rq2-estimation-label">One choice is a matched public ride segment <i>i</i>. Compare the route ridden with feasible alternatives for the same directed Indego station pair.</p>
+      <dl class="rq1-terms rq2-terms">
+        <div><dt><i>T</i><sub>ir</sub></dt><dd>Estimated travel time on route <i>r</i>.</dd></div>
+        <div><dt><i>H</i><sub>ir</sub></dt><dd>Proposed exposure measure: time-weighted mean radiant temperature along the route (°C).</dd></div>
+        <div><dt>Hot<sub>i</sub>, Cold<sub>i</sub></dt><dd>Hot and cold weather indicators. Both equal zero under reference conditions.</dd></div>
+        <div><dt><b><i>X</i></b><sub>ir</sub></dt><dd>Cycling facilities, traffic stress, grade, and crossings.</dd></div>
+        <div><dt>ln <i>PS</i><sub>ir</sub></dt><dd>Adjusts for street segments shared with other routes.</dd></div>
+      </dl>
+      <div class="rq2-probability">
+        <img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="The probability of choosing route r equals its exponentiated utility divided by the sum over all feasible routes in the choice set.">
+        <div><h4>Choice probability</h4><p>Compare route <i>r</i> with all feasible alternatives in <i>R</i><sub>i</sub>, the choice set for ride <i>i</i>.</p></div>
+      </div>
+    </div>
+    <div class="rq2-reading" data-stage-from="2">
+      <h3>How to interpret the model</h3>
+      <div class="rq2-heat-reading">
+        <h4>How to read the exposure coefficient</h4>
+        <p>Hold travel time, cycling conditions, and route overlap fixed. A negative exposure coefficient associates a higher value of the exposure measure with lower choice odds. <i>β</i><sub>H</sub> is the coefficient in reference conditions. Add <i>β</i><sub>hot</sub> in hot weather or <i>β</i><sub>cold</sub> in cold weather.</p>
+      </div>
+      <h4>Why a cooler route can rank lower</h4>
+      <p class="rq2-example-note">Hypothetical hot-weather example. Both routes serve the same directed station pair and have the same overlap adjustment.</p>
+      <table class="rq2-tradeoffs" aria-label="Illustrative utility comparison of routes A and B">
+        <thead><tr><th scope="col">Route A vs. Route B</th><th scope="col">Contribution to utility difference</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">4 °C lower mean radiant temperature</th><td>+0.40</td></tr>
+          <tr><th scope="row">2 extra minutes</th><td>−0.50</td></tr>
+          <tr><th scope="row">Less bikeway coverage</th><td>−0.30</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Net difference · A ranks lower</th><td>−0.40</td></tr></tfoot>
+      </table>
+      <p class="rq2-example-note rq2-odds-note">The utility difference is the log of the predicted odds of choosing A over B.</p>
+    </div>
+  </div>
+  <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a></span></footer>
+  <aside class="speaker"><p>Each observation comes from a matched public ride. The alternatives have already passed the feasibility screen. The model estimates how riders weigh travel time, facilities, and modeled thermal exposure, accounting for overlap. Mean radiant temperature is the first exposure measure to test, and the hot and cold interactions allow different weights by weather condition.</p><p>On the second view, use the hypothetical example to show how a route that is cooler can have lower estimated utility once time and bikeway coverage enter the comparison.</p></aside>
 </section>
 
 <section class="slide" id="rq2-recap" data-time="26" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-recap-h">
@@ -1061,17 +1065,17 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <article>
       <h3>Recover the ridden route</h3>
       <div class="rq2-recap-visual"><img class="rq2-recap-map rq2-recap-match" src="assets/pilot-trajectory-stages.webp" width="1631" height="408" alt="The extracted path between two stations is highlighted on the matched ride."></div>
-      <p>Match a recorded ride to a directed Indego pair.</p>
+      <p>Extract a matched public route for a directed Indego station pair.</p>
     </article>
     <article>
       <h3>Build the choice set</h3>
       <div class="rq2-recap-visual"><img class="rq2-recap-map" src="assets/musa-lemon-choice.webp" width="1165" height="588" alt="Four alternative paths between Lemon Hill West and 23rd and Fairmount."></div>
-      <p>Add feasible routes and measure time, cycling conditions, thermal exposure, and overlap.</p>
+      <p>Screen feasible alternatives and measure time, cycling conditions, thermal exposure, and overlap.</p>
     </article>
     <article>
       <h3>Fit the model</h3>
       <div class="rq2-recap-visual"><img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="A route’s choice probability is its exponentiated utility divided by the sum over the choice set."></div>
-      <p>Estimate weights from observed choices and predict a probability for each route.</p>
+      <p>Fit the model to matched public rides and predict a choice probability for each route.</p>
     </article>
   </div>
   <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
@@ -1081,49 +1085,53 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 <section class="slide rq-divider rq-divider-3" id="rq3-question" data-time="8" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-question-h">
   <img src="assets/shade-example-hd.webp" alt="" class="rq-photo">
   <h2 id="rq3-question-h"><span>Research Question 3</span> Targeted Network Improvements</h2>
-  <p>Where and how could targeted improvements to Philadelphia’s cycling network provide more thermally favorable and practically usable routes for existing bike-share travel across different thermal conditions?</p>
-  <aside class="speaker"><p>Where and how could targeted improvements to Philadelphia’s cycling network provide more thermally favorable and practically usable routes for existing bike-share travel across different thermal conditions?</p></aside>
+  <p>Which cycling network improvements could most reduce adverse thermal exposure for existing Indego trips, given estimated route choices?</p>
+  <aside class="speaker"><p>Use both earlier outputs together. Indego gives observed trip counts. The route-choice model gives probabilities for feasible routes under the tested conditions.</p></aside>
 </section>
 
 <section class="slide" id="rq3-overview" data-time="46" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-overview-h">
   <div class="slide-header"><span class="chapter">VI. Targeted Network Improvements</span><span class="topic">1 of 2 · Candidate network changes</span></div>
   <h2 class="new-title" id="rq3-overview-h">From Route-Choice Evidence to Planning Interventions</h2>
  <div class="method-columns">
-  <article><img src="assets/shade-example-hd.webp" alt="A cycle path under a continuous canopy of trees." ><h3>Thermal Environment</h3><p>Add shade to exposed links on routes that people are already likely to use.</p></article>
-  <article><img src="assets/facility-example-hd.webp" alt="A bicycle lane protected by a concrete barrier." ><h3>Cycling Facilities</h3><p>Upgrade facilities where they could make a lower-exposure route more attractive.</p></article>
-  <article><img src="assets/connection-example-hd.webp" alt="Design illustration of bicycle connections through an intersection." ><h3>Connectivity</h3><p>Close a gap that makes a lower-exposure route unreachable or too indirect.</p></article>
+  <article><img src="assets/shade-example-hd.webp" alt="A cycle path under a continuous canopy of trees." ><h3>Shade</h3><p>Change modeled thermal exposure on links riders are likely to use.</p></article>
+  <article><img src="assets/facility-example-hd.webp" alt="A bicycle lane protected by a concrete barrier." ><h3>Cycling facilities</h3><p>Improve cycling conditions so riders are more likely to choose a thermally favorable route.</p></article>
+  <article><img src="assets/connection-example-hd.webp" alt="Design illustration of bicycle connections through an intersection." ><h3>Connectivity</h3><p>Open a feasible route or shorten a detour to a thermally favorable one.</p></article>
  </div>
- <p class="compact-detail"><strong>Start from the street segments used by existing trips.</strong> Estimate where exposure is high on routes riders tend to use, and where time, facilities, or missing links limit the use of cooler alternatives.</p>
+ <p class="compact-detail"><strong>In the model:</strong> update route exposure for shade, cycling attributes for facilities, and the feasible choice set for missing links.</p>
   <footer class="foot">Illustrative reference images supplied for the proposal.</footer>
-  <aside class="speaker"><p>The route evidence points to two mechanisms. Some popular routes could become cooler if the exposed links are shaded. Other opportunities come from making an existing cool route safer or creating a more direct connection. These are edits to distinct inputs in the same route-choice model. The pictures illustrate the intervention categories and do not identify selected sites in Philadelphia.</p></aside>
+  <aside class="speaker"><p>Describe the three model inputs that change. Shade changes route exposure. Facilities change the attractiveness of a feasible route. Connectivity changes which routes are feasible and can change travel time.</p></aside>
 </section>
 
 <section class="slide" id="rq3-priorities" data-stages="3" data-time="46" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-priorities-h">
   <div class="slide-header"><span class="chapter">VI. Targeted Network Improvements</span><span class="topic">2 of 2 · Scenario evaluation</span></div>
-  <h2 class="new-title" id="rq3-priorities-h">Proposed Maps of Intervention Priorities</h2>
+  <h2 class="new-title" id="rq3-priorities-h">How Candidate Improvements Will Be Ranked</h2>
   <figure class="figure priority-example">
     <figcaption><strong>Illustrative scenarios.</strong> Each pair shows what would change at a candidate site.</figcaption>
     <div class="priority-grid">
       <div data-stage-from="1" data-stage-to="1">
         <h3>Shade existing routes</h3>
         <img src="assets/priority-example-shade.webp?v=2" width="1440" height="832" alt="Before and after the same street: the bicycle route stays in place, and new trees cast shade over it.">
-        <p>Lower heat exposure along a route that cyclists already use.</p>
+        <p>Update exposure on the same street segments.</p>
       </div>
       <div data-stage-from="2" data-stage-to="2">
         <h3>Upgrade cycling facilities</h3>
         <img src="assets/priority-example-facilities.webp?v=2" width="1440" height="832" alt="Before and after the same shaded street: a gap that sends cyclists into traffic is replaced by a continuous bike lane with physical separators.">
-        <p>Make an existing cooler route more attractive by adding protection.</p>
+        <p>Update cycling conditions and route choice probabilities.</p>
       </div>
       <div data-stage-from="3" data-stage-to="3">
         <h3>Close network gaps</h3>
         <img src="assets/priority-example-connections.webp?v=2" width="1440" height="832" alt="Before and after a connection to a shaded trail: the same two endpoints are linked by a detour in the first map and a new direct crossing in the second.">
-        <p>Give riders a more direct way to reach the cooler trail.</p>
+        <p>Update the feasible routes and their travel times.</p>
       </div>
     </div>
-    <p class="priority-output"><strong>Priority maps:</strong> Rank each type by predicted exposure benefit across existing trips. Check winter effects separately.</p>
+    <div class="priority-evaluation">
+      <div><strong>1. Estimate exposure change per trip</strong><span>Compare before and after using route choice probabilities.</span></div>
+      <div><strong>2. Weight by observed Indego trips</strong><span>Keep trip counts fixed across scenarios.</span></div>
+      <div><strong>3. Rank sites within each type</strong><span>Rank by summer heat exposure reduction. Report winter sun and wind separately.</span></div>
+    </div>
   </figure>
   <footer class="foot"></footer>
-  <aside class="speaker"><p>The diagrams show three hypothetical interventions. On the left, the route stays in place and new trees reduce its exposure. In the middle, a protected lane fills a gap on an already cooler street. On the right, a new crossing creates a direct link to a shaded trail. For each candidate, compare baseline and intervention conditions, update feasible routes, choice probabilities, and exposure as needed, and weight the predicted reduction by observed Indego trips. The final maps rank candidate sites within each intervention type. Compare summer heat relief with winter changes in sun and wind exposure before interpreting priorities.</p></aside>
+  <aside class="speaker"><p>For a site, recompute expected route exposure using each scenario’s choice probabilities. Weight the per-trip change by observed Indego trip counts for that directed station pair and condition. Keep those counts fixed across scenarios. Rank comparable summer interventions by their expected benefit, then report winter sun and wind separately.</p></aside>
 </section>
 
 <section class="slide" id="expected-findings" data-time="15" data-section="VII. Scope and Research Plan" aria-labelledby="expected-findings-h">
@@ -1134,10 +1142,10 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <div><h3>Travel profiles by thermal condition</h3><p>Map where and when existing trips occur and which station pairs stay active in hot and cold conditions.</p></div>
  </article><article>
   <img src="assets/shaded-trail.webp" alt="A bicycle path near trees and separated from motor traffic">
-  <div><h3>Route choices and thermal trade-offs</h3><p>Show where lower-exposure routes are already competitive and where travel time or cycling conditions limit their appeal.</p></div>
+  <div><h3>Route choices and thermal trade-offs</h3><p>Estimate when a route with more favorable thermal conditions is likely to be chosen.</p></div>
  </article><article>
   <img src="assets/fairmount-avenue.webp" alt="A broad Philadelphia street with a gap in marked cycling facilities">
-  <div><h3>Priority locations for targeted improvements</h3><p>Map where shade, better facilities, or new links could reduce summer heat exposure, and assess winter effects.</p></div>
+  <div><h3>Priority locations for targeted improvements</h3><p>Rank sites by potential summer heat exposure reduction for existing trips and report winter effects separately.</p></div>
  </article><article>
   <img src="assets/shade-example-hd.webp" alt="A path shaded by rows of mature trees">
   <div><h3>Extend the approach to walking</h3><p>Use pedestrian trip data and a network of sidewalks and crossings to assess how shade and detours shape route choice and where improvements could reduce heat exposure.</p></div>
@@ -1151,8 +1159,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <h2 id="limitations-h" class="new-title">Inferred Routes and Fixed Demand Limit the Findings</h2>
   <div class="limitations-grid">
     <article>
-      <h3>Indego paths are inferred from public rides</h3>
-      <p>Indego records trip endpoints. Station-to-station routes are inferred from public rides that pass both docks, often during longer rides.</p>
+      <h3>Public rides provide route proxies</h3>
+      <p>Indego records trip endpoints. Matched public rides provide observed paths between those stations.</p>
     </article>
     <article>
       <h3>Preference transfer depends on the rider sample</h3>
@@ -1164,7 +1172,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     </article>
     <article>
       <h3>Scenario maps assume fixed trip counts</h3>
-      <p>The model estimates associations between route characteristics and choices. The maps project potential benefits of specific street changes, assuming fixed trip counts and stable route preferences.</p>
+      <p>The maps compare plausible route shifts and exposure for existing trips, assuming fixed trip counts and stable route preferences.</p>
     </article>
   </div>
   <footer class="foot"></footer>
