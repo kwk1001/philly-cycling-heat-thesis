@@ -7,7 +7,7 @@
 <title>Thermal Exposure and Cycling Environment Planning in Philadelphia | Thesis Proposal</title>
 <style>
 :root{
-  --ink:#182e43;--text:#243443;--muted:#4d6277;--paper:#fff;--shell:#eaf0f5;
+  --ink:#182e43;--text:#425566;--muted:#4d6277;--paper:#fff;--shell:#eaf0f5;
   --blue:#1d4f83;--blue-deep:#173d65;--blue-mid:#3970a6;--blue-light:#e8f0f8;
   --line:#cfdeeb;--teal:#147573;--warm:#a55709;--violet:#665099;
   --sans:'Aptos','Segoe UI','Helvetica Neue',Arial,sans-serif
@@ -316,13 +316,13 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .route-evidence .plot-bar.other{background:#367f78}
 .route-evidence .plot-bar b{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);font-size:14px;color:var(--ink)}
 .route-evidence .plot-scale{display:flex;justify-content:space-between;margin:0 27px 0 129px;padding-top:3px;border-top:1px solid #8da6bb;font-size:12px;color:var(--muted)}
-.rq-rows{display:grid;gap:15px;margin-top:27px}
-.rq-rows article{display:grid;grid-template-columns:minmax(0,.81fr) minmax(0,1.75fr);gap:24px;align-items:center;border:1px solid #afc5da;border-left:5px solid var(--row-color);padding:16px 21px;--row-color:#3970a6}
-.rq-rows article:nth-child(2){--row-color:#337d79}
-.rq-rows article:nth-child(3){--row-color:#ab733a}
-.rq-rows span{display:block;color:var(--blue-deep);font-size:15px;font-weight:750;margin:0 0 4px}
-.rq-rows h3{font-size:23px;margin:0}
-.rq-rows p{font-size:20px;line-height:1.31;margin:0}
+.rq-goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-block:auto;padding-bottom:34px}
+.rq-goals article{border-top:4px solid var(--goal-color,#3970a6);padding:22px 0 0}
+.rq-goals article:nth-child(2){--goal-color:#337d79}
+.rq-goals article:nth-child(3){--goal-color:#ab733a}
+.rq-goals span{display:block;color:var(--blue-deep);font-size:15px;font-weight:750;margin:0 0 12px}
+.rq-goals h3{font-size:29px;line-height:1.16;margin:0 0 12px}
+.rq-goals p{max-width:29ch;font-size:19px;line-height:1.34;margin:0}
 .method-output,.model-equation,.model-probability{background:#edf4fa;border:1px solid #c1d6e8;padding:19px 22px}
 .method-output p:last-child,.model-probability p:last-child{margin-bottom:0}
 .formula-indent{padding-left:64px}
@@ -392,8 +392,10 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .route-evidence .plot-group{grid-template-columns:83px minmax(0,1fr);gap:8px}
  .route-evidence .plot-scale{margin-left:91px}
  .lit-opening .foot{margin:0;background:#303759}
- .rq-rows article{gap:7px;padding:13px}
- .rq-rows p,.map-method,.simulation-explanation p{font-size:17px}
+ .rq-goals{grid-template-columns:1fr;gap:22px;margin:22px 0;padding-bottom:12px}
+ .rq-goals article{padding-top:13px}
+ .rq-goals h3{font-size:23px;margin-bottom:6px}
+ .rq-goals p,.map-method,.simulation-explanation p{font-size:17px}
  .model-equation,.model-probability,.method-output{padding-inline:11px}
  .formula-indent{padding-left:0}
  .interpretations td,.interpretations th{padding:7px;font-size:15px}
@@ -458,28 +460,18 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .choice-detail .key{flex-shrink:0}
 .choice-detail .legend{gap:4px 12px}
 .choice-detail .compact-detail{font-size:16px}
-.utility-compact{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin:20px 0 0}
-.utility-compact article{padding:13px 15px;background:#edf4fa;min-width:0}
-.utility-compact .formula{margin:6px 0 0;font-size:26px}
-.utility-compact h3,.route-result h3{font-size:20px;margin:0 0 5px}
+.route-result h3{font-size:20px;margin:0 0 5px}
 .route-result{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
 .route-result article{background:#eaf4f1;padding:10px 14px}
 .route-result article+article{background:#fff3e5}
 .route-result p{font-size:17px;line-height:1.26;margin:0}
-.priority-calculation .map-layers{margin-top:17px}
-.priority-calculation .layer-card p{font-size:15px}
-.priority-calculation .layer-card h3{font-size:20px;margin-bottom:5px}
-.priority-calculation .scenario-equation{margin-top:13px;padding:10px 14px}
-.priority-calculation .formula.effect{font-size:24px}
-.priority-calculation .map-method{margin:10px 0 0;font-size:17px}
 @media(max-width:720px) and (orientation:portrait){
- .method-grid,.method-columns,.trajectory-labels,.two-samples,.utility-compact,.route-result{grid-template-columns:1fr}
+ .method-grid,.method-columns,.trajectory-labels,.two-samples,.route-result{grid-template-columns:1fr}
  .design-diagram{grid-template-columns:1fr;gap:9px}
  .design-node.routes,.design-node.improve{grid-column:1;width:100%}
  .design-input::after,.design-node::after,.design-node.demand::before{display:none}
  .choice-detail .figure img{height:auto}
  .trajectory-labels{gap:5px;padding:0}
- .utility-compact .formula,.priority-calculation .formula.effect{font-size:20px;overflow-wrap:anywhere}
 }
 
 .rq-divider{justify-content:center;padding-block:70px;overflow:hidden;background:#f4f7f7}
@@ -493,22 +485,17 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq-divider-3::before{background:linear-gradient(90deg,#f8f6ee 3%,#f8f6eef5 35%,#f8f6eedb 54%,#f8f6ee19 82%,transparent 100%)}
 .rq-divider h2{max-width:745px;font-size:54px;letter-spacing:-.033em;text-wrap:initial}
 .rq-divider h2 span{display:block;font-size:22px;letter-spacing:0;margin-bottom:16px;color:#315b65}
-.rq-divider p{max-width:690px;font-size:28px;line-height:1.31;margin:24px 0 0;color:#223b4c;text-wrap:pretty}
+.rq-divider p{max-width:690px;font-size:28px;line-height:1.31;margin:24px 0 0;color:var(--text);text-wrap:pretty}
 .rq-divider .speaker p{font-size:16px}
-.rq1-demand-grid{display:grid;grid-template-columns:minmax(0,.80fr) minmax(0,.94fr) minmax(0,1.09fr);gap:27px;align-items:start;margin-top:27px}
-.rq1-demand-grid h3,.rq1-fit h3{font-size:22px;margin:0 0 9px;color:var(--blue-deep)}
-.indego-profile>p{font-size:17px;line-height:1.35;margin:0 0 12px}
-.indego-stats{width:100%;border-collapse:collapse;margin-top:18px;font-variant-numeric:tabular-nums;font-size:15px;line-height:1.2}
-.indego-stats caption{text-align:left;font-weight:700;color:var(--blue-deep);font-size:16px;margin-bottom:8px}
-.indego-stats :is(th,td){padding:7px 8px;text-align:right}
-.indego-stats th:first-child{text-align:left}
-.indego-stats thead{background:#eaf2f8;color:var(--blue-deep)}
-.indego-stats tbody th{font-weight:550}
-.indego-stats tbody tr:nth-child(even){background:#f2f7fa}
-.indego-profile .indego-detail{font-size:14px;color:var(--muted);margin:10px 0 0}
-.rq1-demand-grid figcaption,.rq1-fit figcaption{font-size:15px;line-height:1.3;color:var(--muted);margin:6px 0 0}
-.indego-temporal{display:grid;gap:18px}
-.indego-flow img{width:100%;height:auto}
+.rq1-demand-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:50px;align-items:center;margin-top:23px}
+.rq1-demand-grid h3,.rq1-timing-grid h3,.rq1-fit h3{font-size:22px;margin:0 0 9px;color:var(--blue-deep)}
+.indego-profile>p{font-size:20px;line-height:1.36;margin:0 0 17px;max-width:37ch}
+.indego-flow img{width:100%;height:auto;max-height:410px;object-fit:contain}
+.indego-flow{text-align:center}
+.rq1-timing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:38px}
+.rq1-timing-grid img{aspect-ratio:2.34;object-fit:contain}
+.rq1-timing-grid figure>p{font-size:19px;line-height:1.33;margin:16px 0 0;max-width:42ch}
+.rq1-demand-grid figcaption,.rq1-timing-grid figcaption,.rq1-fit figcaption{font-size:15px;line-height:1.3;color:var(--muted);margin:8px 0 0}
 .rq1-fit{margin-top:27px}
 .rq1-spec>p{font-size:18px;line-height:1.33;margin:0}
 .rq1-equation{display:flex;align-items:center;justify-content:center;min-height:65px;margin:14px 0;background:#edf4fa;padding:12px 15px}
@@ -516,11 +503,16 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq1-terms>div{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:baseline;gap:12px}
 .rq1-terms dt{font-size:20px;color:var(--blue-deep);white-space:nowrap}
 .rq1-terms dd{font-size:17px;line-height:1.28;margin:0}
-.rq1-spec .rq1-estimand{margin-top:18px}
+.rq1-spec .rq1-equation{min-height:46px;margin:12px 0;background:#f3f7fa;padding:8px 12px}
+.rq1-spec .rq1-equation img{width:295px}
+.rq1-spec .rq1-terms{gap:7px}
+.rq1-spec .rq1-terms dt{font-size:16px}
+.rq1-spec .rq1-terms dd{font-size:15px}
+.rq1-spec .rq1-estimand{margin-top:16px}
 .rq1-response>p{font-size:16px;color:var(--muted);margin:0 0 6px}
 .content-split>.rq1-response img{display:block;width:100%;height:auto;max-height:375px;object-fit:contain;object-position:left center}
 @media(max-width:720px) and (orientation:portrait){
- .rq1-demand-grid{grid-template-columns:minmax(0,1fr);gap:23px;margin-top:18px}
+ .rq1-demand-grid,.rq1-timing-grid{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:18px}
  .rq1-fit{margin-top:18px}
  .rq1-terms>div{grid-template-columns:83px minmax(0,1fr);gap:8px}
 }
@@ -532,20 +524,13 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .choice-dot.shortest{background:#b46b25}
 .choice-dot.facilities{background:#78539b}
 .choice-dot.generated{background:#167e71}
-.formula-layout h3{margin-bottom:10px}
-.formula-layout article{display:flex;flex-direction:column;min-height:125px}
-.priority-example{margin:14px 0 0}
+.priority-example{margin:auto 0;padding-bottom:28px}
 .priority-example figcaption{color:var(--muted);font-size:16px;margin:0 0 13px}
 .priority-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .priority-grid h3{font-size:20px;color:var(--blue-deep);margin:0 0 6px}
 .priority-grid img{width:100%;height:auto}
 .priority-grid p{font-size:16px;line-height:1.28;margin:7px 0 0}
 .priority-output{font-size:15px;line-height:1.25;color:var(--muted);margin:11px 0 0}
-.scenario-panel{background:#edf4fa;border:1px solid #d1e1ec;margin-top:14px;padding:10px 14px}
-.scenario-panel h3{font-size:19px;margin:0 0 6px}
-.scenario-math{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
-.scenario-math h4{font-size:15px;color:var(--blue-deep);margin:0 0 5px}
-.scenario-panel p{font-size:15px;line-height:1.25;margin:7px 0 0}
 #rq3-priorities .foot::after{margin-inline-start:auto}
 @media(max-width:720px) and (orientation:portrait){
  .slide.rq-divider{justify-content:flex-start;min-height:calc(100dvh - 60px);padding:80px var(--inset) 42px}
@@ -553,36 +538,29 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .rq-divider h2{font-size:clamp(34px,9vw,49px)}
  .rq-divider h2 span{font-size:18px}
  .rq-divider p{font-size:22px}
- .scenario-math{grid-template-columns:minmax(0,1fr)}
- .formula-layout article{min-height:0}
  .priority-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .priority-example{margin:18px 0 0}
+ .js .priority-grid>div:where([data-stage-state="past"],[data-stage-state="future"]){display:none}
 }
 
 .equation{display:block;width:auto;max-width:100%;height:auto}
-.formula-layout .equation{margin:auto}
-.eq-route-utility{width:502px}
 .eq-route-probability{width:218px}
-.eq-scenario-heat{width:242px}
-.eq-demand-weighted-heat{width:326px}
-.scenario-math .equation{margin-inline:auto}
-@media(max-width:720px) and (orientation:portrait){
- .formula-layout .equation{margin:4px auto 0}
- .scenario-math .equation{margin-inline:0}
-}
 .rq2-model-grid{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:34px;margin-top:22px}
-.rq2-model-grid h3,.matching-coverage h3,.rq2-choice-detail h3,.rq2-recap-flow h3{font-size:21px;color:var(--blue-deep)}
-.rq2-equation{min-height:75px;margin:8px 0 11px}
+.rq2-model-grid h3,.rq2-choice-detail h3,.rq2-recap-flow h3{font-size:21px;color:var(--blue-deep)}
+.rq2-equation{min-height:62px;margin:8px 0 11px;font-size:21px}
+.rq2-equation math{margin-inline:auto}
+.rq2-probability sub,.rq2-equation sub{font-size:.72em;line-height:0}
 .rq2-estimation-label{font-size:16px;line-height:1.25;margin:0 0 12px}
 .rq2-terms{gap:8px}
-.rq2-terms>div{grid-template-columns:72px minmax(0,1fr)}
+.rq2-terms>div{grid-template-columns:100px minmax(0,1fr)}
 .rq2-terms dt{font-family:Georgia,serif}
-.rq2-terms sub,.rq2-model-sample sub{font-size:.72em;line-height:0}
+.rq2-terms sub,.rq2-heat-reading sub{font-size:.72em;line-height:0}
 .rq2-probability{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);align-items:center;gap:18px;background:#edf4fa;padding:10px 15px;margin-top:15px}
 .rq2-probability .eq-route-probability{width:158px;margin:auto}
 .rq2-model-grid h4{color:var(--blue-deep);font-size:17px;line-height:1.22;margin:0 0 5px}
 .rq2-probability p,.rq2-reading p{font-size:16px;line-height:1.28;margin:0}
 .rq2-heat-reading{border-left:3px solid #438579;background:#edf5f4;padding:10px 12px;margin:0 0 14px}
-.rq2-reading .rq2-example-note{color:var(--muted);font-size:14px}
+.rq2-reading .rq2-example-note{color:var(--muted);font-size:12px}
 .rq2-tradeoffs{width:100%;border-collapse:collapse;font-size:15px;line-height:1.2;margin-top:8px;font-variant-numeric:tabular-nums}
 .rq2-tradeoffs :is(th,td){padding:6px 9px;text-align:left}
 .rq2-tradeoffs tr>:last-child{text-align:right}
@@ -591,21 +569,11 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq2-tradeoffs tbody tr:nth-child(even){background:#f4f7fa}
 .rq2-tradeoffs tfoot{background:#eaf2f8;font-weight:750;color:var(--blue-deep)}
 .rq2-reading .rq2-odds-note{margin-top:7px}
-.rq2-model-sample{font-size:17px;line-height:1.3;background:#edf5f4;border-left:3px solid #438579;padding:12px 15px;margin:16px 0 0}
 .rq2-comparison{margin-top:23px}
 .rq2-graphic-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;text-align:center;margin-bottom:10px}
 .rq2-graphic-labels h3{font-size:19px;color:var(--blue-deep);line-height:1.18;margin:0}
-.matching-coverage{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:16px;margin-top:17px}
-.matching-coverage article{padding:13px 15px}
-.historical-coverage{background:#eaf4f1;border-left:4px solid #438579}
-.matching-radius{background:#edf4fa}
-.matching-coverage h3{font-size:19px;margin:0 0 5px}
-.matching-coverage p{font-size:16px;line-height:1.26;margin:0}
-.historical-coverage p strong{font-size:25px;color:#205e58}
-.matching-radius dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 0}
-.matching-radius dl div{display:flex;align-items:baseline;gap:7px}
-.matching-radius dt{font-size:14px;color:var(--muted);white-space:nowrap}
-.matching-radius dd{font-size:18px;font-weight:750;color:var(--blue-deep);margin:0}
+.historical-coverage{font-size:20px;line-height:1.35;margin:28px 0 0;max-width:83ch}
+.historical-coverage strong{color:var(--ink)}
 .rq2-attributes{gap:20px;margin-top:25px}
 .rq2-attributes article{padding:14px 15px 19px}
 .rq2-attributes .attribute-image{height:203px}
@@ -621,18 +589,22 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq2-choice-table tbody td{white-space:nowrap}
 .rq2-choice-table small{display:block;margin:3px 0 0;font-size:14px;line-height:1.2;font-weight:400;color:var(--muted)}
 .rq2-choice-next{margin-top:18px}
-.rq2-recap-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.rq2-recap-flow article{background:#edf5f4;border-top:3px solid #438579;padding:14px 16px}
-.rq2-recap-flow h3{margin-bottom:7px}
-.rq2-recap-flow p{font-size:17px;line-height:1.3;margin:0}
-.rq2-recap-equations article{min-height:144px}
-.rq2-recap-equations .eq-route-probability{width:179px}
+.rq2-recap-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-block:auto;padding-bottom:42px}
+.rq2-recap-flow article{background:#edf5f4;border-top:3px solid #438579;padding:24px 22px}
+.rq2-recap-flow h3{font-size:25px;margin-bottom:10px}
+.rq2-recap-flow p{font-size:19px;line-height:1.3;margin:0}
+.js [data-stage-state="future"]{visibility:hidden}
+.js [data-stage-state="past"]{filter:grayscale(1);opacity:.45}
+@media print{
+ .js [data-stage-state]{visibility:visible!important;filter:none!important;opacity:1!important}
+}
 #rq2-recap .foot::after{margin-inline-start:auto}
 @media(max-width:720px) and (orientation:portrait){
- .rq2-model-grid,.matching-coverage,.content-split.rq2-choice-detail,.rq2-recap-flow{grid-template-columns:minmax(0,1fr);gap:16px}
+ .rq2-model-grid,.content-split.rq2-choice-detail,.rq2-recap-flow{grid-template-columns:minmax(0,1fr);gap:16px}
+ .rq2-recap-flow{margin-top:22px;padding-bottom:20px}
+ .js .rq2-reading[data-stage-state="future"]{display:none}
  .rq2-probability{gap:10px;padding-inline:10px}
  .rq2-graphic-labels h3{font-size:12px}
- .matching-radius dl div{display:block}
  .rq2-choice-table th,.rq2-choice-table td{padding-inline:4px;font-size:13px}
  .rq2-choice-table small{font-size:12px}
 }
@@ -647,7 +619,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <img class="cover-photo" src="assets/indego-cover.webp" alt="Indego cyclists riding in direct daylight by Philadelphia City Hall.">
   <div class="cover-copy">
     <h1 id="title-h">Thermal Exposure and Cycling Environment Planning in Philadelphia</h1>
-    <p class="lede">Planning for lower thermal exposure on existing bike-share trips</p>
+    <p class="lede">Planning for existing bike-share trips across seasons</p>
     <p class="byline"><strong>Weikang Kong</strong><br>University of Pennsylvania · Weitzman School of Design<br>Advisor · Xiaojiang Li</p>
   </div>
   <aside class="speaker"><p>Introduce the thesis as a planning question about trips people already make. In the photo, riders are directly exposed to outdoor conditions along a Philadelphia street. The photo establishes the setting for studying exposure across the ride.</p></aside>
@@ -657,9 +629,9 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <div class="slide-header"><span class="chapter">I. Introduction and Research Motivation</span><span class="topic">Main research question</span></div>
   
   <img class="question-photo" src="assets/indego-cover.webp" alt="">
-  <h2 class="q" id="main-question-h">How can Philadelphia’s cycling network better accommodate existing bike-share travel needs under varying thermal conditions by providing routes that <em>reduce adverse thermal exposure</em> while remaining <em>practically feasible</em>?</h2>
+  <h2 class="q" id="main-question-h">How can Philadelphia’s cycling network better accommodate existing bike-share travel across seasons by providing routes that <em>reduce adverse thermal exposure</em> while remaining <em>practically feasible</em>?</h2>
   <footer class="foot">Philadelphia · Indego bike share</footer>
-  <aside class="speaker"><p>Read the question. “Existing bike-share travel needs” refers to trips observed in Indego records. A practical route also has to work for the rider in terms of travel time, cycling infrastructure, and connections. The thesis studies these pieces together.</p></aside>
+  <aside class="speaker"><p>Read the question. “Existing bike-share travel needs” refers to trips observed in Indego records. A practical route also has to work for the rider in terms of travel time, cycling infrastructure, and connections. The thesis includes winter. In hot weather, shade can reduce exposure. In winter, sun and shelter from wind may make a route more comfortable.</p></aside>
 </section>
 
 <section class="slide" id="urban-mobility" data-time="48" data-section="I. Introduction and Research Motivation" aria-labelledby="urban-mobility-h">
@@ -819,10 +791,14 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>The Amsterdam audit identifies existing lanes that could benefit from shade. Tartu added connections, including a university corridor and shared-use crossings, and compared the share of bike-share trips using those links before and after construction. Hong Kong offers another precedent: Ma and colleagues combined modeled pedestrian heat stress with estimated route use to identify streets for renewal. Comparing these benefits for existing bike-share trips remains an open planning question.</p></aside>
 </section>
 
-<section class="slide" id="research-design" data-time="42" data-section="III. Research Design" aria-labelledby="research-design-h">
+<section class="slide" id="research-design" data-time="34" data-section="III. Research Design" aria-labelledby="research-design-h">
   <div class="slide-header"><span class="chapter">III. Research Design</span><span class="topic">Research questions</span></div>
   <h2 id="research-design-h" class="new-title">Existing Trips, Route Trade-offs, and Network Priorities</h2>
-  <div class="rq-rows"><article><div><span>Research Question 1</span><h3>Existing bike-share travel needs</h3></div><p>Where and when does existing Indego bike-share travel occur, and how do its spatial and temporal patterns vary with temperature and seasonal thermal conditions?</p></article><article><div><span>Research Question 2</span><h3>Route choice and thermal exposure</h3></div><p>To what extent do thermally favorable alternatives align with cyclists’ estimated route-choice preferences, and how do travel time and cycling conditions shape their relative attractiveness?</p></article><article><div><span>Research Question 3</span><h3>Targeted improvements and planning priorities</h3></div><p>Where and how could targeted improvements to Philadelphia’s cycling network provide more thermally favorable and practically usable routes for existing bike-share travel across different thermal conditions?</p></article></div>
+  <div class="rq-goals">
+    <article><span>Research Question 1</span><h3>Map existing bike-share trips</h3><p>Where and when do trips occur across seasons and temperatures?</p></article>
+    <article><span>Research Question 2</span><h3>Estimate route trade-offs</h3><p>How do riders weigh thermal exposure, travel time, and cycling conditions?</p></article>
+    <article><span>Research Question 3</span><h3>Prioritize network improvements</h3><p>Where could shade, better facilities, or new links benefit existing trips?</p></article>
+  </div>
   <footer class="foot"></footer>
   <aside class="speaker"><p>The units of analysis change across questions. Research Question 1 characterizes the trips already made, then records volumes for directed origin and destination pairs under each condition. Research Question 2 tests which routes are attractive and how thermal exposure fits into the trade-off. Research Question 3 applies those estimates to the existing trips and compares the benefits of changes to the network.</p></aside>
 </section>
@@ -835,14 +811,14 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <article class="design-box design-input"><h3>Indego trip records</h3><p>Observed trips, station pairs, and departure times</p></article>
   <article class="design-box design-input"><h3>Ride with GPS</h3><p>Observed routes from a selective rider sample</p></article>
   <article class="design-box design-input"><h3>Street environment</h3><p>Network, bicycle facilities, and thermal conditions</p></article>
-  <article class="design-box design-node demand"><b>Research Question 1</b><h3>Travel Needs</h3><p>Where and when trips occur<br>Observed demand by pair and thermal condition</p></article>
-  <article class="design-box design-node routes"><b>Research Question 2</b><h3>Route Choice and Thermal Exposure</h3><p>Match routes to Indego pairs<br>Estimate how cyclists weigh time, facilities, and heat</p></article>
+  <article class="design-box design-node demand"><b>Research Question 1</b><h3>Travel Needs</h3><p>Where and when trips occur<br>Observed demand by pair, season, and temperature</p></article>
+  <article class="design-box design-node routes"><b>Research Question 2</b><h3>Route Choice and Thermal Exposure</h3><p>Match routes to Indego pairs<br>Estimate how cyclists weigh time, facilities, and thermal exposure</p></article>
   <article class="design-box design-node improve"><b>Research Question 3</b><h3>Targeted Network Improvements</h3><p>Use observed demand and estimated route preferences to compare interventions</p></article>
  </div>
  <p class="sr-only" id="design-key">Indego station pairs define where trajectories are matched. Indego trip counts and estimated route preferences feed the intervention analysis.</p>
 
   <footer class="foot"></footer>
-  <aside class="speaker"><p>Indego defines the existing trips and the station pairs that the network needs to serve. Ride with GPS supplies observed route choices, and the street environment describes the alternatives available at the time. Research Question 1 describes travel needs and produces observed volumes by station pair and condition. Research Question 2 estimates route preferences from matched cycling traces. Research Question 3 combines the observed volumes with those preferences to evaluate possible network changes. Hourly city weather classifies conditions for demand analysis, while street microclimate describes exposure along a route.</p></aside>
+  <aside class="speaker"><p>Indego defines the existing trips and the station pairs that the network needs to serve. Ride with GPS supplies observed route choices, and the street environment describes the alternatives available at the time. Research Question 1 describes travel needs and produces observed volumes by station pair and condition. Research Question 2 estimates route preferences from matched cycling traces. Research Question 3 combines the observed volumes with those preferences to evaluate possible network changes. Hourly city weather classifies conditions for year-round demand analysis. Street microclimate describes exposure along each route in hot and cold conditions.</p></aside>
 </section>
 
 <section class="slide rq-divider rq-divider-1" id="rq1-question" data-time="8" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-question-h">
@@ -852,46 +828,45 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>Where and when does existing Indego bike-share travel occur, and how do its spatial and temporal patterns vary with temperature and seasonal thermal conditions?</p></aside>
 </section>
 
-<section class="slide" id="rq1-demand" data-time="36" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-demand-h">
-  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Indego trips and descriptive analysis</span></div>
-  <h2 class="new-title" id="rq1-demand-h">Where and When Do Indego Trips Occur?</h2>
+<section class="slide" id="rq1-demand" data-time="22" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-demand-h">
+  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Where trips occur</span></div>
+  <h2 class="new-title" id="rq1-demand-h">Where Do Indego Trips Occur?</h2>
   <div class="rq1-demand-grid">
     <div class="indego-profile">
       <h3>Indego trip records</h3>
-      <p><strong>10.30 million trips</strong> from January 2016 through September 2026, with departure times, endpoints, bike type, and recorded durations.</p>
-      <p>Match stations to their historical locations and count each direction separately.</p>
-      <table class="indego-stats">
-        <caption>Mean distance and duration, Jan to Sep 2025</caption>
-        <thead><tr><th scope="col">Station pair by bike type</th><th scope="col">km</th><th scope="col">min</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">E-bike · 1 to 5 trips</th><td>3.58</td><td>28.5</td></tr>
-          <tr><th scope="row">E-bike · 100+ trips</th><td>1.37</td><td>9.7</td></tr>
-          <tr><th scope="row">Standard · 1 to 5 trips</th><td>3.08</td><td>28.0</td></tr>
-          <tr><th scope="row">Standard · 100+ trips</th><td>1.08</td><td>10.5</td></tr>
-        </tbody>
-      </table>
-      <p class="indego-detail">Trip-weighted means. Distance is straight-line between stations. Same-station trips are excluded.</p>
+      <p><strong>10.30 million trips</strong> from January 2016 through September 2026, with departure times, start and end stations, bike type, and recorded duration.</p>
+      <p>Locate stations as they existed at the time of each trip and count trips separately in each direction.</p>
+      <p>The map shows where summer trips tend to end or begin. Compare the same pattern across seasons, including winter.</p>
     </div>
     <figure class="figure indego-flow">
       <h3>Net arrivals by census tract</h3>
       <img src="assets/rq1-net-flows.webp?v=2" width="963" height="998" alt="Philadelphia census tracts colored teal for net bike-share inflows and orange for net outflows, with small dots marking active Indego station locations.">
-      <figcaption>Arrivals minus departures, June to August 2026. Dots mark active Indego station locations.</figcaption>
+      <figcaption>Arrivals minus departures, June to August 2026. Dots mark active stations.</figcaption>
     </figure>
-    <div class="indego-temporal">
-      <figure class="figure">
-        <h3>Departures by weekday and hour</h3>
-        <img src="assets/rq1-weekday-hour.webp" width="1104" height="470" alt="Heatmap of the share of summer Indego departures by weekday and local hour, with strong late-afternoon activity.">
-        <figcaption>Share of summer 2026 departures.</figcaption>
-      </figure>
-      <figure class="figure">
-        <h3>Seasonal pattern in trip volume</h3>
-        <img src="assets/rq1-seasonal-demand.webp" width="1104" height="458" alt="Weekly average daily Indego trips from 2016 through September 2026, showing recurring seasonal fluctuations.">
-        <figcaption>Trips per covered day, averaged by week.</figcaption>
-      </figure>
-    </div>
   </div>
   <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau tract boundaries</a></span></footer>
-  <aside class="speaker"><p>Indego provides observed trips with timestamps, station endpoints, bike type, and duration. Assign each endpoint to the station location in use at the time, then count trips for each direction of a station pair. The map aggregates arrivals and departures by tract. The table illustrates how distance and duration can be summarized by bike type and trip frequency. The weekly demand series and weekday-by-hour heatmap show the time scales we can compare before linking departures to weather.</p></aside>
+  <aside class="speaker"><p>Indego gives us station endpoints and departure times. We match trips to the station locations in use at the time. On this map, positive net arrivals mean more trips end in a tract than begin there. Show the summer example, then explain that we will compare these patterns across seasons.</p></aside>
+</section>
+
+<section class="slide" id="rq1-timing" data-time="22" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-timing-h">
+  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">When trips occur</span></div>
+  <h2 class="new-title" id="rq1-timing-h">When Do Indego Trips Occur?</h2>
+  <div class="rq1-timing-grid">
+    <figure class="figure">
+      <h3>Departures by day and hour</h3>
+      <img src="assets/rq1-weekday-hour.webp" width="1104" height="470" alt="Heatmap showing weekday morning and stronger late-afternoon peaks, with weekend departures spread across daytime hours.">
+      <figcaption>Share of departures, June to August 2026.</figcaption>
+      <p>Weekdays show a morning peak and a stronger late-afternoon peak. Weekend departures are spread across the day.</p>
+    </figure>
+    <figure class="figure">
+      <h3>Seasonal variation in ridership</h3>
+      <img src="assets/rq1-seasonal-demand.webp" width="1104" height="458" alt="Weekly average daily Indego trips from 2016 through September 2026, with repeated winter declines and higher peaks in recent years.">
+      <figcaption>Daily trips averaged by week, January 2016 to September 2026.</figcaption>
+      <p>Ridership falls each winter and rises in warmer months. Peaks have generally grown as the system has expanded.</p>
+    </figure>
+  </div>
+  <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a></span></footer>
+  <aside class="speaker"><p>In the summer example, weekday departures peak in the morning and especially in the late afternoon. Weekend activity is spread across the day. Over the longer record, weekly ridership shows recurring winter lows and generally higher peaks in recent years. The next slide explains how we estimate the association with temperature while accounting for the calendar and network size.</p></aside>
 </section>
 
 <section class="slide" id="rq1-method" data-time="36" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-method-h">
@@ -900,7 +875,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <div class="content-split rq1-fit">
     <div class="rq1-spec">
       <h3>Hourly negative binomial regression</h3>
-      <p>Link Indego departures to air temperature at Philadelphia International Airport by local hour.</p>
+      <p>Link Indego departures to airport air temperature by local hour across all seasons.</p>
       <div class="rq1-equation">
         <img class="equation" src="assets/eq-demand.svg?v=2" width="372" height="36" alt="The log of expected departures in hour h equals a spline of temperature, plus calendar and precipitation controls, plus the log of active stations.">
       </div>
@@ -916,11 +891,11 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
       <h3>Hourly Demand vs. Temperature</h3>
       <p>Incidence rate ratio relative to 24 °C</p>
       <img src="assets/rq1-temperature-response.webp" width="1433" height="994" alt="Preliminary estimated incidence rate ratio by hourly temperature, with a 95 percent confidence band and a reference ratio of 1 at 24 degrees Celsius.">
-      <figcaption>Preliminary fit using summer hours from 2022 to 2026.</figcaption>
+      <figcaption>Summer pilot, 2022–2026. The thesis will fit the model year-round, including winter.</figcaption>
     </figure>
   </div>
   <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">National Oceanic and Atmospheric Administration weather observations</a></span></footer>
-  <aside class="speaker"><p>Link departures and airport temperature by local hour. Fit a citywide negative binomial model so the variance can exceed the mean. The spline estimates a flexible association. Controls account for daily precipitation, different hourly patterns on weekdays and weekends or holidays, seasonal differences, and changes across years. The monthly active-station offset accounts for system size. The curve illustrates how the model reports expected departure rates relative to 24 degrees Celsius with a 95 percent confidence interval. The station-pair analysis remains descriptive and compares observed trips across temperature ranges and seasons.</p></aside>
+  <aside class="speaker"><p>Link departures and airport temperature by local hour. Fit a citywide negative binomial model so the variance can exceed the mean. The spline estimates a flexible association. Controls account for daily precipitation, different hourly patterns on weekdays and weekends or holidays, seasonal differences, and changes across years. The monthly active-station offset accounts for system size. The curve illustrates how the model reports expected departure rates relative to 24 degrees Celsius with a 95 percent confidence interval. The displayed fit is a summer pilot. For the thesis, use the full annual temperature range, including winter, and compare observed trips by station pair across seasons.</p></aside>
 </section>
 
 <section class="slide rq-divider rq-divider-2" id="rq2-question" data-time="8" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-question-h">
@@ -930,17 +905,25 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>To what extent do thermally favorable alternatives align with cyclists’ estimated route-choice preferences, and how do travel time and cycling conditions shape their relative attractiveness?</p></aside>
 </section>
 
-<section class="slide" id="rq2-model" data-time="55" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-model-h">
+<section class="slide" id="rq2-model" data-stages="2" data-time="55" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-model-h">
   <div class="slide-header"><span class="chapter">V. Route Choice and Thermal Exposure</span><span class="topic">1 of 6 · Model and interpretation</span></div>
   <h2 class="new-title" id="rq2-model-h">What Makes a Lower-Exposure Route Attractive?</h2>
   <div class="rq2-model-grid">
-    <div class="rq2-utility">
+    <div class="rq2-utility" data-stage-from="1" data-stage-to="1">
       <h3>Route utility · Path-Size Logit</h3>
-      <div class="rq1-equation rq2-equation"><img class="equation eq-route-utility" src="assets/eq-route-utility.svg?v=2" width="461" height="34" alt="Route utility equals the weighted sum of travel time, thermal exposure, other route attributes, and the log of path size."></div>
-      <p class="rq2-estimation-label">Estimate the weights <i>β</i> from observed choices.</p>
+      <div class="rq1-equation rq2-equation">
+        <math aria-label="Route utility equals weighted travel time, other route attributes and path size, plus thermal exposure multiplied by the baseline coefficient and the adjustments for hot or cold conditions.">
+          <mtable columnalign="left" rowspacing=".35em">
+            <mtr><mtd><msub><mi>V</mi><mi>ir</mi></msub><mo>=</mo><msub><mi>β</mi><mi>T</mi></msub><msub><mi>T</mi><mi>ir</mi></msub><mo>+</mo><msubsup><mi mathvariant="bold">β</mi><mi>X</mi><mi mathvariant="normal">T</mi></msubsup><msub><mi mathvariant="bold">X</mi><mi>ir</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">PS</mi></msub><mi>ln</mi><mo>⁡</mo><mo>(</mo><msub><mi mathvariant="normal">PS</mi><mi>ir</mi></msub><mo>)</mo></mtd></mtr>
+            <mtr><mtd><mspace width="2.05em"/><mo>+</mo><msub><mi>H</mi><mi>ir</mi></msub><mo>(</mo><msub><mi>β</mi><mi>H</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">hot</mi></msub><msub><mi mathvariant="normal">Hot</mi><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi mathvariant="normal">cold</mi></msub><msub><mi mathvariant="normal">Cold</mi><mi>i</mi></msub><mo>)</mo></mtd></mtr>
+          </mtable>
+        </math>
+      </div>
+      <p class="rq2-estimation-label">For each matched Ride with GPS segment <i>i</i>, compare routes serving the same directed Indego station pair. Estimate the weights from the observed choice (<i>y</i><sub>ir</sub> = 1 for the chosen route, 0 for the other routes).</p>
       <dl class="rq1-terms rq2-terms">
         <div><dt><i>T</i><sub>ir</sub></dt><dd>Estimated travel time on route <i>r</i>.</dd></div>
-        <div><dt><i>H</i><sub>ir</sub></dt><dd>Thermal exposure along route <i>r</i> at departure time.</dd></div>
+        <div><dt><i>H</i><sub>ir</sub></dt><dd>Route-level thermal exposure at departure time.</dd></div>
+        <div><dt>Hot<sub>i</sub>, Cold<sub>i</sub></dt><dd>Weather indicators. Both are zero in the reference conditions.</dd></div>
         <div><dt><b><i>X</i></b><sub>ir</sub></dt><dd>Cycling facilities, traffic stress, grade, and crossings.</dd></div>
         <div><dt>ln <i>PS</i><sub>ir</sub></dt><dd>Adjusts for street segments shared with other routes.</dd></div>
       </dl>
@@ -949,18 +932,18 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
         <div><h4>Choice probability</h4><p>Compare route <i>r</i> with all feasible alternatives in <i>R</i><sub>i</sub>, the choice set for ride <i>i</i>.</p></div>
       </div>
     </div>
-    <div class="rq2-reading">
+    <div class="rq2-reading" data-stage-from="2">
       <h3>How to interpret the model</h3>
       <div class="rq2-heat-reading">
-        <h4>Read the heat coefficient</h4>
-        <p>A negative <i>β</i><sub>H</sub> would mean higher exposure is associated with lower choice odds when the other route attributes are held fixed. Report the estimate and its confidence interval.</p>
+        <h4>How thermal exposure changes choice odds</h4>
+        <p>Hold travel time, cycling conditions, and route overlap fixed. A negative exposure coefficient means higher exposure is associated with lower choice odds. <i>β</i><sub>H</sub> is the coefficient in reference conditions. Add <i>β</i><sub>hot</sub> in hot weather or <i>β</i><sub>cold</sub> in cold weather.</p>
       </div>
       <h4>Explain why a lower-exposure route can rank lower</h4>
-      <p class="rq2-example-note">Illustrative example. Routes A and B serve the same station pair and have the same overlap adjustment.</p>
+      <p class="rq2-example-note">Illustrative hot-weather example. Routes A and B serve the same station pair and have the same overlap adjustment.</p>
       <table class="rq2-tradeoffs" aria-label="Illustrative utility comparison of routes A and B">
         <thead><tr><th scope="col">Route A vs. Route B</th><th scope="col">Contribution to utility difference</th></tr></thead>
         <tbody>
-          <tr><th scope="row">4 °C lower exposure</th><td>+0.40</td></tr>
+          <tr><th scope="row">4 °C lower mean radiant temperature</th><td>+0.40</td></tr>
           <tr><th scope="row">2 extra minutes</th><td>−0.50</td></tr>
           <tr><th scope="row">Less bikeway coverage</th><td>−0.30</td></tr>
         </tbody>
@@ -969,9 +952,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
       <p class="rq2-example-note rq2-odds-note">The utility difference is the log of the predicted odds of choosing A over B.</p>
     </div>
   </div>
-  <p class="rq2-model-sample">Each directed Indego <strong>origin–destination (OD) pair</strong> defines the routes to compare. For each matched Ride with GPS trip segment <i>i</i>, <i>y</i><sub>ir</sub> equals 1 for the observed route and 0 for the other candidates.</p>
   <footer class="foot"><span class="sources"><a href="https://doi.org/10.1016/j.tra.2012.07.005">Broach et al., 2012</a></span></footer>
-  <aside class="speaker"><p>For each matched ride, compare the route taken with feasible alternatives for the same Indego station pair. The heat coefficient tells us how exposure relates to choice odds when we hold the other attributes fixed. To explain the overall ranking, add the contributions from all the attributes. In this hypothetical example, A gains 0.40 because its mean radiant temperature is four degrees lower. The extra travel time and less bikeway coverage together cost 0.80, so A still ranks lower. If a lower-exposure route is also direct and well served by bikeways, it can rank high. We estimate the weights and uncertainty from observed Ride with GPS choices.</p></aside>
+  <aside class="speaker"><p>Compare the chosen route with feasible routes for the same directed origin–destination pair (OD pair). The course project tested whether the shade association changed in hot hours. The thesis tests whether the exposure association differs in hot and cold conditions. Weather is shared by the alternatives; the interaction lets that weather change the weight on each route’s exposure.</p><p>Advance to the interpretation. Hold travel time, cycling conditions and overlap fixed to read the exposure coefficient. Then combine the attributes to explain the overall ranking. In this hypothetical hot-weather example, A gains 0.40 from its lower mean radiant temperature. The extra time and lower bikeway coverage together cost 0.80, so A ranks lower.</p></aside>
 </section>
 
 <section class="slide" id="rq2-overview" data-time="34" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-overview-h">
@@ -1003,19 +985,9 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <img src="assets/pilot-trajectory-stages.webp" width="1631" height="408" alt="An observed ride is shown as recorded points, matched street links, passages within 75 meters of two stations, and an extracted 675-meter path from station 3212 to 3165.">
     <figcaption>One recorded ride at the same extent in all four panels. The extracted path between the station anchors is 675 m.</figcaption>
   </figure>
-  <div class="matching-coverage">
-    <article class="historical-coverage">
-      <h3>Pooling across years expands route evidence</h3>
-      <p><strong>78.4%</strong> of 9.39 million mapped Indego trips from 2016 to 2026 are on directed pairs with at least 3 distinct matched riders in the pooled sample.</p>
-    </article>
-    <article class="matching-radius">
-      <h3>How close must a ride pass each dock?</h3>
-      <p>Share of summer 2026 Indego trips on pairs with 3+ distinct matched riders. Only trips with docks at least 500 m apart enter this check.</p>
-      <dl><div><dt>50 m</dt><dd>24.1%</dd></div><div><dt>75 m</dt><dd>33.1%</dd></div><div><dt>100 m</dt><dd>43.1%</dd></div></dl>
-    </article>
-  </div>
+  <p class="historical-coverage">Pooling recorded rides across years expands route coverage. Of 9.39 million mapped Indego trips from 2016 to 2026, <strong>78.4%</strong> were between station pairs supported by at least three distinct matched riders in the correct direction.</p>
   <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>Map-match each recorded trajectory to the directed network. Find locations where it passes near two Indego stations in the required travel direction and retain the segment between those locations. Pooling across available years reveals repeated route evidence for more of the historical demand. Keep the ride date and hour to check network changes and assign matched thermal conditions. The radius check uses summer 2026 pairs at least 500 meters apart. Each percentage is the share of Indego trips whose pair has three or more distinct Ride with GPS riders at that radius. A wider radius admits more matches while loosening the correspondence at each endpoint. The historical check includes short trips and describes a different sample.</p></aside>
+  <aside class="speaker"><p>Map-match each recorded trajectory to the directed network. Find locations where it passes near two Indego stations in the required travel direction and retain the segment between those locations. Pooling across available years reveals repeated route evidence for more of the historical demand. Keep the ride date and hour to check network changes, assign matched thermal conditions, and assess sample coverage by season.</p></aside>
 </section>
 
 <section class="slide" id="rq2-exposure" data-time="42" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-exposure-h">
@@ -1035,12 +1007,12 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <article>
       <img src="assets/musa-canopy.webp" alt="Street edges with darker green where surrounding tree canopy is greater." class="attribute-image">
       <h3>Thermal exposure</h3>
-      <ul><li>Air temperature and wind</li><li>Solar radiation, tree and building shade</li><li>Time-weighted mean radiant temperature along the route</li></ul>
+      <ul><li>Air temperature and wind</li><li>Solar radiation and shade, with seasonal canopy</li><li>Time-weighted mean radiant temperature along the route</li></ul>
     </article>
   </div>
-  <p class="compact-detail rq2-attribute-note">Measure the same attributes for every candidate. Compare thermal exposure at the same departure time within each choice set.</p>
+  <p class="compact-detail rq2-attribute-note">Compare every candidate at the same departure time. In winter, account for leaf-off canopy, low sun, and wind exposure.</p>
   <footer class="foot"><span class="sources"><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></span></footer>
-  <aside class="speaker"><p>Construct link attributes first and summarize them for each route. Travel time is the main time cost. Distance supports route generation and diagnostics. Link direction and connectivity define feasible movement. Facility continuity, traffic stress, grade and crossings can explain route preferences beyond time and heat. Use the time of day, sun position, tree canopy and built form to estimate shade and radiation. A time-weighted mean radiant temperature is a candidate exposure measure. Air temperature and wind also characterize ambient conditions. Use the same time and weather inputs to characterize all routes in a choice occasion.</p></aside>
+  <aside class="speaker"><p>Construct link attributes first and summarize them for each route. Travel time is the main time cost. Distance supports route generation and diagnostics. Link direction and connectivity define feasible movement. Facility continuity, traffic stress, grade and crossings can explain route preferences beyond time and heat. Use the time of day, sun position, tree canopy and built form to estimate shade and radiation. A time-weighted mean radiant temperature is a candidate exposure measure. Air temperature and wind also characterize ambient conditions. Represent seasonal foliage and sun angles, and assess winter sun and wind exposure. Use the same weather and departure time for all routes in a choice set.</p></aside>
 </section>
 
 <section class="slide" id="rq2-alternatives" data-time="46" data-section="V. Route Choice and Thermal Exposure" aria-labelledby="rq2-alternatives-h">
@@ -1078,13 +1050,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     <article><h3>Build the comparison</h3><p>Add feasible routes and score time, cycling conditions, heat, and overlap.</p></article>
     <article><h3>Fit the model</h3><p>Estimate weights from the chosen routes and calculate choice probabilities.</p></article>
   </div>
-  <div class="utility-compact formula-layout rq2-recap-equations">
-    <article><h3>Route utility</h3><img class="equation eq-route-utility" src="assets/eq-route-utility.svg?v=2" width="461" height="34" alt="Route utility combines estimated weights for travel time, exposure, other route attributes, and log path size."></article>
-    <article><h3>Probability within the choice set</h3><img class="equation eq-route-probability" src="assets/eq-route-probability.svg?v=2" width="202" height="91" alt="Choice probability is the route's exponentiated utility divided by the sum across candidates."></article>
-  </div>
-  <p class="rq2-model-sample"><strong>Compare predicted choice probability with thermal exposure</strong> for each alternative. Carry the fitted coefficients into Research Question 3 to test how network changes could shift choices and exposure for existing Indego trips.</p>
   <footer class="foot"></footer>
-  <aside class="speaker"><p>The match gives us a chosen route for one station pair. Network routing gives the other feasible options. Once each option has the same attributes, estimate the weights and compare choice probabilities with thermal exposure. The route comparisons identify where a lower-exposure route is already competitive and where time, facilities or connectivity could make a difference. Apply the same estimated weights to intervention scenarios under the transfer assumption.</p></aside>
+  <aside class="speaker"><p>Recover the chosen route, build its comparison set, and fit the model. The estimated choice probabilities are the input to the intervention analysis.</p></aside>
 </section>
 
 <section class="slide rq-divider rq-divider-3" id="rq3-question" data-time="8" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-question-h">
@@ -1107,40 +1074,32 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <aside class="speaker"><p>The route evidence points to two mechanisms. Some popular routes could become cooler if the exposed links are shaded. Other opportunities come from making an existing cool route safer or creating a more direct connection. These are edits to distinct inputs in the same route-choice model. The pictures illustrate the intervention categories and do not identify selected sites in Philadelphia.</p></aside>
 </section>
 
-<section class="slide priority-calculation" id="rq3-priorities" data-time="46" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-priorities-h">
+<section class="slide" id="rq3-priorities" data-stages="3" data-time="46" data-section="VI. Targeted Network Improvements" aria-labelledby="rq3-priorities-h">
   <div class="slide-header"><span class="chapter">VI. Targeted Network Improvements</span><span class="topic">2 of 2 · Scenario evaluation</span></div>
   <h2 class="new-title" id="rq3-priorities-h">Proposed Maps of Intervention Priorities</h2>
   <figure class="figure priority-example">
     <figcaption><strong>Illustrative scenarios.</strong> Each pair shows what would change at a candidate site.</figcaption>
     <div class="priority-grid">
-      <div>
+      <div data-stage-from="1" data-stage-to="1">
         <h3>Shade existing routes</h3>
         <img src="assets/priority-example-shade.webp?v=2" width="1440" height="832" alt="Before and after the same street: the bicycle route stays in place, and new trees cast shade over it.">
         <p>Lower heat exposure along a route that cyclists already use.</p>
       </div>
-      <div>
+      <div data-stage-from="2" data-stage-to="2">
         <h3>Upgrade cycling facilities</h3>
         <img src="assets/priority-example-facilities.webp?v=2" width="1440" height="832" alt="Before and after the same shaded street: a gap that sends cyclists into traffic is replaced by a continuous bike lane with physical separators.">
         <p>Make an existing cooler route more attractive by adding protection.</p>
       </div>
-      <div>
+      <div data-stage-from="3" data-stage-to="3">
         <h3>Close network gaps</h3>
         <img src="assets/priority-example-connections.webp?v=2" width="1440" height="832" alt="Before and after a connection to a shaded trail: the same two endpoints are linked by a detour in the first map and a new direct crossing in the second.">
         <p>Give riders a more direct way to reach the cooler trail.</p>
       </div>
     </div>
-    <p class="priority-output"><strong>Final maps:</strong> Rank candidate sites within each intervention type by the expected reduction in heat exposure.</p>
+    <p class="priority-output"><strong>Priority maps:</strong> Rank each type by predicted exposure benefit across existing trips. Check winter effects separately.</p>
   </figure>
-  <div class="scenario-panel">
-    <h3>How each candidate is ranked</h3>
-    <div class="scenario-math">
-      <div><h4>1. Recalculate expected route exposure</h4><img class="equation eq-scenario-heat" src="assets/eq-scenario-heat.svg?v=2" width="236" height="62" alt="Expected exposure for a station pair and weather condition is the sum of each route's choice probability times its exposure."></div>
-      <div><h4>2. Weight the reduction by observed Indego trips</h4><img class="equation eq-demand-weighted-heat" src="assets/eq-demand-weighted-heat.svg?v=2" width="319" height="61" alt="The benefit is the difference between baseline and intervention expected exposure times observed trip counts, summed over station pairs and conditions."></div>
-    </div>
-    <p>Hold trip counts fixed. Update feasible routes, choice probabilities, and exposure as the intervention requires.</p>
-  </div>
   <footer class="foot"></footer>
-  <aside class="speaker"><p>The diagrams show three hypothetical interventions. On the left, the route stays in place and new trees reduce its exposure. In the middle, a protected lane fills a gap on an already cooler street. On the right, a new crossing creates a direct link to a shaded trail. For each candidate, compare baseline and intervention conditions, update feasible routes, choice probabilities, and exposure as needed, and weight the predicted reduction by observed Indego trips. The final maps rank candidate sites within each intervention type.</p></aside>
+  <aside class="speaker"><p>The diagrams show three hypothetical interventions. On the left, the route stays in place and new trees reduce its exposure. In the middle, a protected lane fills a gap on an already cooler street. On the right, a new crossing creates a direct link to a shaded trail. For each candidate, compare baseline and intervention conditions, update feasible routes, choice probabilities, and exposure as needed, and weight the predicted reduction by observed Indego trips. The final maps rank candidate sites within each intervention type. Compare summer heat relief with winter changes in sun and wind exposure before interpreting priorities.</p></aside>
 </section>
 
 <section class="slide" id="expected-findings" data-time="15" data-section="VII. Scope and Research Plan" aria-labelledby="expected-findings-h">
@@ -1148,13 +1107,13 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <h2 id="expected-findings-h" class="new-title">What the Analysis Can Tell Philadelphia</h2>
   <div class="outcome-rows"><article>
   <img src="assets/indego-cover.webp" alt="Indego riders in Center City">
-  <div><h3>Travel profiles by thermal condition</h3><p>Map where and when existing bike-share trips occur and which station pairs remain active in hotter conditions.</p></div>
+  <div><h3>Travel profiles by thermal condition</h3><p>Map where and when existing trips occur and which station pairs stay active in hot and cold conditions.</p></div>
  </article><article>
   <img src="assets/shaded-trail.webp" alt="A bicycle path near trees and separated from motor traffic">
   <div><h3>Route choices and thermal trade-offs</h3><p>Show where lower-exposure routes are already competitive and where travel time or cycling conditions limit their appeal.</p></div>
  </article><article>
   <img src="assets/fairmount-avenue.webp" alt="A broad Philadelphia street with a gap in marked cycling facilities">
-  <div><h3>Priority locations for targeted improvements</h3><p>Map where shade, facility upgrades, or new connections could deliver the largest exposure reductions for existing trips.</p></div>
+  <div><h3>Priority locations for targeted improvements</h3><p>Map where shade, better facilities, or new links could reduce summer heat exposure, and assess winter effects.</p></div>
  </article><article>
   <img src="assets/shade-example-hd.webp" alt="A path shaded by rows of mature trees">
   <div><h3>Extend the approach to walking</h3><p>Use pedestrian trip data and a network of sidewalks and crossings to assess how shade and detours shape route choice and where improvements could reduce heat exposure.</p></div>
@@ -1168,24 +1127,24 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <h2 id="limitations-h" class="new-title">Limits of the Analysis</h2>
   <div class="limitations-grid">
     <article>
-      <h3>Which routes can we observe?</h3>
-      <p>Indego records trip endpoints. To study the routes between stations, we use recorded rides that pass both docks, sometimes as part of a longer trip.</p>
+      <h3>Route observations</h3>
+      <p>Indego records trip endpoints. Station-to-station routes are inferred from public rides that pass both docks, often during longer rides.</p>
     </article>
     <article>
-      <h3>Whose route preferences do we estimate?</h3>
-      <p>We estimate preferences from Ride with GPS users. Applying them to Indego assumes the two groups weigh time, facilities, and heat similarly. Coverage varies by neighborhood and season.</p>
+      <h3>Transfer to bike-share riders</h3>
+      <p>Preferences come from Ride with GPS users. Applying them to Indego assumes similar trade-offs. Sparse winter route observations may limit the precision of cold-weather estimates.</p>
     </article>
     <article>
-      <h3>What does the heat measure capture?</h3>
-      <p>We estimate heat along the route based on street conditions and time of day. A rider’s heat stress also depends on speed, clothing, and physiology.</p>
+      <h3>Thermal exposure estimates</h3>
+      <p>Modeled street conditions characterize route exposure. Individual thermal stress also depends on speed, clothing, and physiology.</p>
     </article>
     <article>
-      <h3>How should the priority maps be read?</h3>
+      <h3>Scenario assumptions</h3>
       <p>The model estimates associations between route characteristics and choices. The maps project potential benefits of specific street changes, assuming fixed trip counts and stable route preferences.</p>
     </article>
   </div>
   <footer class="foot"></footer>
-  <aside class="speaker"><p>Indego gives us trip endpoints. We estimate route preferences from a separate sample of riders. Street heat estimates describe conditions along the route. The maps show what might happen under specific changes. We’ll check whether priorities hold under different assumptions about routes, exposure, and rider preferences.</p></aside>
+  <aside class="speaker"><p>Indego gives us trip endpoints. We estimate route preferences from a separate sample of riders. Street microclimate estimates describe conditions along the route. Check winter coverage and the uncertainty in cold-weather estimates. The maps show what might happen under specific changes. We’ll check whether priorities hold under different assumptions about routes, exposure, and rider preferences.</p></aside>
 </section>
 
 <section class="slide" id="timeline" data-time="15" data-section="VII. Scope and Research Plan" aria-labelledby="timeline-h">
@@ -1198,7 +1157,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  </div><div class="gantt-row">
   <strong>Indego profiles and route-match pilot</strong><span class="gantt-bar" style="--start:3;--months:1"><span>Demand and matches</span><span class="mobile-period"> · Dec 2026</span></span>
  </div><div class="gantt-row">
-  <strong>Choice sets and thermal estimates</strong><span class="gantt-bar" style="--start:4;--months:1"><span>Integrated route data</span><span class="mobile-period"> · Jan 2027</span></span>
+  <strong>Choice sets and seasonal thermal estimates</strong><span class="gantt-bar" style="--start:4;--months:1"><span>Integrated route data</span><span class="mobile-period"> · Jan 2027</span></span>
  </div><div class="gantt-row">
   <strong>Path-Size Logit estimates and validation</strong><span class="gantt-bar" style="--start:5;--months:1"><span>Model estimates</span><span class="mobile-period"> · Feb 2027</span></span>
  </div><div class="gantt-row">
@@ -1276,23 +1235,21 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   const panelTitle = find('panel-title');
   const panelBody = find('panel-body');
   const mobile = matchMedia('(max-width: 720px) and (orientation: portrait)');
-  let current = 0;
+  let current = -1;
+  let stage = 1;
   let swipeStart = null;
 
   const networkSnapshots = [[2016, 104, 79578], [2019, 138, 93910], [2022, 181, 108826], [2025, 283, 164836]];
-  let activeNetworkStop = null;
   const networkImage = year => 'assets/network-' + year + '.webp?v=2';
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function pauseNetwork() {
-    if (activeNetworkStop) activeNetworkStop();
-  }
-
-  function initNetwork(figure) {
-    const map = figure.querySelector('[data-network-map], #network-map');
-    const yearLabel = figure.querySelector('[data-network-year], #network-year');
-    const stationLabel = figure.querySelector('[data-network-stations], #network-stations');
-    const departureLabel = figure.querySelector('[data-network-departures], #network-departures');
-    const play = figure.querySelector('[data-network-play], #network-play');
+  function initNetwork() {
+    const map = find('network-map');
+    const yearLabel = find('network-year');
+    const stationLabel = find('network-stations');
+    const departureLabel = find('network-departures');
+    const play = find('network-play');
+    const figure = map.closest('figure');
     const yearButtons = [...figure.querySelectorAll('[data-year]')];
     let index = networkSnapshots.length - 1;
     let timer;
@@ -1313,7 +1270,16 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
       window.clearInterval(timer);
       timer = undefined;
       play.textContent = 'Play expansion';
-      activeNetworkStop = null;
+    }
+
+    function start(startIndex) {
+      stop();
+      showYear(startIndex);
+      play.textContent = 'Pause expansion';
+      timer = window.setInterval(() => {
+        showYear(index + 1);
+        if (index === networkSnapshots.length - 1) stop();
+      }, 1100);
     }
 
     yearButtons.forEach((button, i) => button.addEventListener('click', () => {
@@ -1321,20 +1287,17 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
       showYear(i);
     }));
     play.addEventListener('click', () => {
-      const wasPlaying = timer !== undefined;
-      pauseNetwork();
-      if (wasPlaying) return;
-      showYear(index >= networkSnapshots.length - 1 ? 0 : index);
-      play.textContent = 'Pause expansion';
-      activeNetworkStop = stop;
-      timer = window.setInterval(() => {
-        showYear(index + 1);
-        if (index >= networkSnapshots.length - 1) stop();
-      }, 1100);
+      if (timer !== undefined) stop();
+      else start(index === networkSnapshots.length - 1 ? 0 : index);
     });
+    return { start, stop };
   }
 
-  document.querySelectorAll('.network-figure, [data-network]').forEach(initNetwork);
+  const network = initNetwork();
+  for (const [year] of networkSnapshots) {
+    const image = new Image();
+    image.src = networkImage(year);
+  }
 
   function formatTime(seconds) {
     return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
@@ -1355,27 +1318,50 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     frame.style.setProperty('--frame-height', 720 * scale + 'px');
   }
 
-  function showSlide(index, setHash = true) {
-    current = Math.min(Math.max(index, 0), slides.length - 1);
+  const stageCount = slide => Number(slide.dataset.stages || 1);
+
+  function showStage(step) {
+    stage = step;
     const active = slides[current];
-    pauseNetwork();
+    const stages = stageCount(active);
+    for (const item of active.querySelectorAll('[data-stage-from]')) {
+      const from = Number(item.dataset.stageFrom);
+      const to = Number(item.dataset.stageTo || stages);
+      item.dataset.stageState = stage < from ? 'future' : stage > to ? 'past' : 'active';
+    }
+    previous.disabled = current === 0 && stage === 1;
+    next.disabled = current === slides.length - 1 && stage === stages;
+    const announcement = 'Slide ' + (current + 1) + ' of ' + slides.length + '. ' + slideTitle(active);
+    find('announcement').textContent = stages > 1 ? announcement + '. Step ' + stage + ' of ' + stages : announcement;
+  }
+
+  function showSlide(index, setHash = true, direction = 1) {
+    const destination = Math.min(Math.max(index, 0), slides.length - 1);
+    const entering = destination !== current;
+    current = destination;
+    const active = slides[current];
+    if (entering) network.stop();
     slides.forEach((slide, i) => { slide.hidden = i !== current; });
-    previous.disabled = current === 0;
-    next.disabled = current === slides.length - 1;
     find('count').textContent = (current + 1) + ' / ' + slides.length;
     find('section-name').textContent = active.dataset.section;
     find('progress').style.setProperty('--progress', (current + 1) / slides.length * 100 + '%');
-    find('announcement').textContent = 'Slide ' + (current + 1) + ' of ' + slides.length + '. ' + slideTitle(active);
+    showStage(direction < 0 ? stageCount(active) : 1);
     if (setHash && location.hash !== '#' + active.id) {
       // Keep ordinary slide navigation out of the browser's back history.
       history.replaceState(null, '', '#' + active.id);
     }
     viewer.scrollTop = 0;
-    if (active.id === 'philadelphia') {
-      for (const [year] of networkSnapshots) {
-        const image = new Image();
-        image.src = networkImage(year);
-      }
+    if (entering && active.id === 'philadelphia' && !reducedMotion.matches) network.start(0);
+  }
+
+  function navigate(direction) {
+    const targetStage = stage + direction;
+    if (targetStage >= 1 && targetStage <= stageCount(slides[current])) {
+      showStage(targetStage);
+      viewer.scrollTop = 0;
+    } else {
+      const targetSlide = current + direction;
+      if (targetSlide >= 0 && targetSlide < slides.length) showSlide(targetSlide, true, direction);
     }
   }
 
@@ -1478,8 +1464,8 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     const footer = slide.querySelector('.foot');
     if (footer) footer.dataset.number = String(index + 1).padStart(2,'0') + ' / ' + slides.length;
   });
-  previous.addEventListener('click', () => showSlide(current - 1));
-  next.addEventListener('click', () => showSlide(current + 1));
+  previous.addEventListener('click', () => navigate(-1));
+  next.addEventListener('click', () => navigate(1));
   contents.addEventListener('click', openContents);
   notes.addEventListener('click', openNotes);
   full.addEventListener('click', toggleFull);
@@ -1497,12 +1483,12 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
       case 'PageDown':
       case ' ':
         event.preventDefault();
-        showSlide(current + 1);
+        navigate(1);
         break;
       case 'ArrowLeft':
       case 'PageUp':
         event.preventDefault();
-        showSlide(current - 1);
+        navigate(-1);
         break;
       case 'Home':
         event.preventDefault();
@@ -1534,7 +1520,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
     const deltaY = touch.clientY - swipeStart.clientY;
     swipeStart = null;
     if (Math.abs(deltaX) > 65 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
-      showSlide(current + (deltaX < 0 ? 1 : -1));
+      navigate(deltaX < 0 ? 1 : -1);
     }
   }, {passive:true});
   viewer.addEventListener('touchcancel', () => { swipeStart = null; }, {passive:true});
