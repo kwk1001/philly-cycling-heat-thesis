@@ -363,9 +363,9 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .outcome-rows article>div{padding:9px 21px 9px 0}
 .outcome-rows h3{font-size:23px}
 .outcome-rows p{font-size:19px;margin:0;line-height:1.3}
-.limitations-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
-.limitations-grid article{background:#edf4fa;border-left:4px solid #749cbc;padding:22px 24px}
-.limitations-grid h3{color:var(--blue-deep);font-size:24px;margin:0 0 10px}
+.limitations-grid{display:grid;gap:16px;margin-top:28px}
+.limitations-grid article{background:#edf4fa;border-left:4px solid #749cbc;padding:17px 24px}
+.limitations-grid h3{color:var(--blue-deep);font-size:24px;margin:0 0 6px}
 .limitations-grid p{font-size:20px;line-height:1.42;margin:0}
 #limitations .foot::after{margin-inline-start:auto}
 .gantt{--gantt-cols:285px repeat(7,minmax(0,1fr));margin-top:21px}
@@ -401,7 +401,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
  .model-equation,.model-probability,.method-output{padding-inline:11px}
  .formula-indent{padding-left:0}
  .interpretations td,.interpretations th{padding:7px;font-size:15px}
- .limitations-grid{grid-template-columns:minmax(0,1fr);gap:13px;margin-top:18px}
+ .limitations-grid{gap:13px;margin-top:18px}
  .limitations-grid article{padding:14px 15px}
  .limitations-grid h3{font-size:20px;margin-bottom:6px}
  .limitations-grid p{font-size:17px}
@@ -1160,11 +1160,7 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
   <div class="limitations-grid">
     <article>
       <h3>Public rides provide route proxies</h3>
-      <p>Indego records trip endpoints. Matched public rides provide observed paths between those stations.</p>
-    </article>
-    <article>
-      <h3>Preference transfer depends on the rider sample</h3>
-      <p>Preferences come from Ride with GPS users. Applying them to Indego assumes similar trade-offs. Sparse winter route observations may limit the precision of cold-weather estimates.</p>
+      <p>Indego records trip endpoints. Matched Ride with GPS tracks provide route proxies. Applying the model to Indego assumes similar trade-offs between the two rider groups.</p>
     </article>
     <article>
       <h3>Personal thermal stress varies by rider</h3>
