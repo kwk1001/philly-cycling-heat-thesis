@@ -487,11 +487,15 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 .rq-divider h2 span{display:block;font-size:22px;letter-spacing:0;margin-bottom:16px;color:#315b65}
 .rq-divider p{max-width:690px;font-size:28px;line-height:1.31;margin:24px 0 0;color:var(--text);text-wrap:pretty}
 .rq-divider .speaker p{font-size:16px}
-.rq1-demand-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:50px;align-items:center;margin-top:23px}
+.indego-profile{font-size:18px;line-height:1.35;margin:13px 0 0}
+.indego-profile strong{color:var(--ink)}
+.rq1-demand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;margin-top:23px}
 .rq1-demand-grid h3,.rq1-timing-grid h3,.rq1-fit h3{font-size:22px;margin:0 0 9px;color:var(--blue-deep)}
-.indego-profile>p{font-size:20px;line-height:1.36;margin:0 0 17px;max-width:37ch}
-.indego-flow img{width:100%;height:auto;max-height:410px;object-fit:contain}
-.indego-flow{text-align:center}
+.rq1-demand-grid figure{text-align:center}
+.indego-flow img{width:min(100%,366px);margin-inline:auto}
+/* Display only the station map and its legend from the three-panel comparison. */
+.indego-map-crop{position:relative;overflow:hidden;width:min(100%,323px);aspect-ratio:548/644;margin-inline:auto}
+.figure .indego-map-crop img{position:absolute;top:0;left:calc(-100% * 118 / 548);width:calc(100% * 2496 / 548);max-width:none}
 .rq1-timing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:38px}
 .rq1-timing-grid img{aspect-ratio:2.34;object-fit:contain}
 .rq1-timing-grid figure>p{font-size:19px;line-height:1.33;margin:16px 0 0;max-width:42ch}
@@ -832,23 +836,23 @@ html.presenting .slide,:root:fullscreen .slide{box-shadow:none}
 </section>
 
 <section class="slide" id="rq1-demand" data-time="22" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-demand-h">
-  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Where trips occur</span></div>
+  <div class="slide-header"><span class="chapter">IV. Existing Bike-Share Travel Needs</span><span class="topic">Where trips occur · Summer 2026 maps</span></div>
   <h2 class="new-title" id="rq1-demand-h">Where Do Indego Trips Occur?</h2>
+  <p class="indego-profile"><strong>Indego trip records</strong> · 10.30 million trips · January 2016 to September 2026 · Start and end stations and departure time</p>
   <div class="rq1-demand-grid">
-    <div class="indego-profile">
-      <h3>Indego trip records</h3>
-      <p><strong>10.30 million trips</strong> from January 2016 through September 2026, with departure times, start and end stations, bike type, and recorded duration.</p>
-      <p>Locate stations as they existed at the time of each trip and count trips separately in each direction.</p>
-      <p>The map shows where summer trips tend to end or begin. Compare the same pattern across seasons, including winter.</p>
-    </div>
+    <figure class="figure">
+      <h3>Trip Activity by Station</h3>
+      <div class="indego-map-crop"><img src="assets/rq2-demand-and-trajectories.webp" width="2496" height="737" alt="Larger blue circles mark stations with more combined departures and arrivals. The largest circles cluster around Center City."></div>
+      <figcaption>Departures plus arrivals. Larger circles indicate busier stations.</figcaption>
+    </figure>
     <figure class="figure indego-flow">
-      <h3>Net arrivals by census tract</h3>
+      <h3>Net Arrivals by Census Tract</h3>
       <img src="assets/rq1-net-flows.webp?v=2" width="963" height="998" alt="Philadelphia census tracts colored teal for net bike-share inflows and orange for net outflows, with small dots marking active Indego station locations.">
-      <figcaption>Arrivals minus departures, June to August 2026. Dots mark active stations.</figcaption>
+      <figcaption>Arrivals minus departures. Dots mark active stations.</figcaption>
     </figure>
   </div>
   <footer class="foot"><span class="sources"><a href="https://www.rideindego.com/about/data/">Indego trip data</a> <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">U.S. Census Bureau tract boundaries</a></span></footer>
-  <aside class="speaker"><p>Indego gives us station endpoints and departure times. We match trips to the station locations in use at the time. On this map, positive net arrivals mean more trips end in a tract than begin there. Show the summer example, then explain that we will compare these patterns across seasons.</p></aside>
+  <aside class="speaker"><p>Indego gives us station endpoints and departure times. We use the station locations in effect when each trip happened. The left map shows where departures and arrivals concentrate. The right shows where more trips end than begin, or the reverse. A busy tract can have a small net total when arrivals and departures balance. These maps show summer 2026. The thesis compares these patterns across seasons, including winter.</p></aside>
 </section>
 
 <section class="slide" id="rq1-timing" data-time="22" data-section="IV. Existing Bike-Share Travel Needs" aria-labelledby="rq1-timing-h">
